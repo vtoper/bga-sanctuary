@@ -31,11 +31,16 @@ function getPoolSlot(tile: SanctuaryTile): number | null {
 function getTileType(tileId: string): string {
   const prefix = tileId.charAt(0).toUpperCase();
   switch (prefix) {
-    case 'A': return 'animal';
-    case 'B': return 'building';
-    case 'P': return 'project';
-    case 'O': return 'open-area';
-    default: return 'unknown';
+    case 'A':
+      return 'animal';
+    case 'B':
+      return 'building';
+    case 'P':
+      return 'project';
+    case 'O':
+      return 'open-area';
+    default:
+      return 'unknown';
   }
 }
 
@@ -77,7 +82,7 @@ export class Players {
     const poolNode = createDivElement('tile-pool', 'sanctuary-tile-pool');
     const slotsHtml = Array.from(
       { length: MARKET_SLOT_COUNT },
-      (unused, index) => `<div id="pool-slot-${index + 1}" class="pool-slot" data-slot="${index + 1}"></div>`,
+      (unused, index) => `<div id="pool-slot-${index + 1}" class="pool-slot" data-slot="${index + 1}"></div>`
     ).join('');
     poolNode.insertAdjacentHTML('beforeend', `<div class="tile-pool-tiles" id="tile-pool-tiles">${slotsHtml}</div>`);
     // Prepend so market appears at top
@@ -139,7 +144,7 @@ export class Players {
         <div id="player-hand-${player.id}" class="sanctuary-player-hand">
           <div class="player-hand-tiles" id="hand-tiles-${player.id}"></div>
         </div>
-      </div>`,
+      </div>`
     );
 
     document.getElementById('floating-hand-button')?.addEventListener('click', () => {
@@ -421,17 +426,20 @@ export class Players {
    */
   private createTileNode(id: string, cssClass: string, tile: SanctuaryTile): HTMLElement {
     const tileType = getTileType(tile.id);
-    const node = createDivElement(id, `${cssClass} tile-${tileType}`, { id: tile.id, tileId: tile.id });
+    const node = createDivElement(id, `${cssClass} tile-${tileType}`, {
+      id: tile.id,
+      tileId: tile.id,
+    });
     node.title = this.getTileName(tile);
     return node;
   }
 
   // TODO: populate with effect descriptions for each tile ID
   private static readonly TILE_EFFECTS: Record<string, string> = {
-    'A001_Lion_M': 'Predator · Africa. Place in a Rock enclosure of size 3 or more.',
-    'A002_Lion_F': 'Predator · Africa. Place in a Rock enclosure of size 3 or more.',
-    'B101_OutbackArea_N': 'Australian themed area. Provides 2 Rock habitat cells for Australian animals.',
-    'P071_Hydrologist_N': 'Expert. Immediate: gain 3 Water habitat cells on your map.',
+    A001_Lion_M: 'Predator · Africa. Place in a Rock enclosure of size 3 or more.',
+    A002_Lion_F: 'Predator · Africa. Place in a Rock enclosure of size 3 or more.',
+    B101_OutbackArea_N: 'Australian themed area. Provides 2 Rock habitat cells for Australian animals.',
+    P071_Hydrologist_N: 'Expert. Immediate: gain 3 Water habitat cells on your map.',
   };
 
   private buildTileTooltipHtml(tile: SanctuaryTile): string {
@@ -471,7 +479,7 @@ export class Players {
             `<div class="icon-counter empty" id="icon-${player.id}-${icon}" data-icon="${icon}">
               <span class="icon-badge" data-type="${icon}"></span>
               <span class="icon-count">0</span>
-            </div>`,
+            </div>`
         )
         .join('');
       return `<div class="icons-row">${iconsHtml}</div>`;
@@ -492,7 +500,7 @@ export class Players {
       </div>
       <div class="sanctuary-icons-summary">
         ${iconRowsHtml}
-      </div>`,
+      </div>`
     );
 
     // Populate initial icon counts from gamedatas
@@ -514,7 +522,10 @@ export class Players {
   private setupPlayersCounters(gamedatas: SanctuaryGamedatas) {
     for (const playerId in gamedatas.players) {
       const player = gamedatas.players[playerId];
-      const resources: Array<{ key: keyof SanctuaryPlayer; initial: number }> = [
+      const resources: Array<{
+        key: keyof SanctuaryPlayer;
+        initial: number;
+      }> = [
         { key: 'energy', initial: player.energy ?? 0 },
         { key: 'handCount', initial: player.handCount ?? 0 },
         { key: 'pouch', initial: player.pouch ?? 0 },
@@ -542,19 +553,19 @@ export class Players {
     boardNode.insertAdjacentHTML(
       'beforeend',
       `<div class="zoo-map" id="zoo-map-${player.id}">
+        <div class="zoo-map-border" style="border-color:#${player.color}"></div>
         <div class="zoo-map-header">
-          <span class="zoo-map-player-name">${player.name}</span>
-          <div class="pouch-marker" title="${_('Pouch markers')}">
-            <span class="pouch-marker-label">${_('Pouch')}</span>
-            <span class="pouch-marker-value" id="pouch-counter-${player.id}">${player.pouch}</span>
-          </div>
+          <div class="zoo-map-player-name" style="border-color:#${player.color}">${this.bga.players.getFormattedPlayerName(+player.id)}</div>
         </div>
         <div class="zoo-map-board">
           <div class="zoo-board" id="zoo-board-${player.id}"></div>
         </div>
-        <div class="action-bar" id="action-bar-${player.id}"></div>
         <div class="action-cards" id="action-cards-${player.id}"></div>
-      </div>`,
+          <div class="pouch-marker" title="${_('Pouch markers')}">
+            <span class="pouch-marker-label">${_('Pouch')}</span>
+            <span class="pouch-marker-value" id="pouch-counter-${player.id}">${player.pouch}</span>
+          </div>
+      </div>`
     );
 
     this.renderZooMapGrid(player.id);

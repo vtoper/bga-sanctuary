@@ -1,4 +1,4 @@
-@import 'variables';
+@use "_variables" as *;
 
 .sanctuary-player-board {
   display: block;
@@ -6,18 +6,142 @@
 }
 
 .zoo-map {
-  .zoo-map-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 5px;
-    color: #403b2b;
-    font-size: 12px;
-    font-weight: bold;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  border: 4px solid transparent;
+  border-radius: 7px;
+  width: $zooMapWidth + 48px;
+  position: relative;
+  background-image: url("img/sheet_background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  .zoo-map-border {
+    position: absolute;
+    z-index: 3;
+    left: -4px;
+    right: -4px;
+    top: -4px;
+    bottom: -4px;
+    border: 4px solid transparent;
+    border-radius: 7px;
+    box-shadow:
+      inset 0px 0px 10px black,
+      1px 1px 4px black;
+    pointer-events: none;
   }
 
-  .zoo-map-player-name {
-    flex: 1;
+  .zoo-map-header {
+    position: absolute;
+    z-index: 4;
+    top: -19px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+
+    .zoo-map-player-name {
+      background-color: var(--game-bga-player-panel-background);
+      border: 4px solid transparent;
+      border-radius: 5px;
+      padding: 4px 10px;
+      height: 26px;
+      box-shadow: 0px 0px 3px 1px black;
+    }
+  }
+
+  .zoo-map-board {
+    box-sizing: content-box;
+    width: $zooMapWidth;
+    height: $zooMapHeight;
+    padding: 24px 23px 40px 25px;
+    box-shadow: 0px 1px 3px black;
+    position: relative;
+    z-index: 2;
+
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+
+    [data-map="1"] & {
+      background-image: url("img/map-1.jpg");
+    }
+    [data-map="2"] & {
+      background-image: url("img/map-2.jpg");
+    }
+
+    .zoo-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat($zooMapColumns, $cellWidth);
+      grid-template-rows: repeat($zooMapRows, $cellHeight);
+      width: $zooMapWidth;
+      height: $zooMapHeight;
+
+      // Hexagon shape for map cells (flat-top: each cell spans 4 cols × 2 rows)
+      .zoo-map-cell {
+        box-sizing: border-box;
+        clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+
+        // The tint is what makes empty candidate cells findable at a glance, so it stays.
+        // The hover highlight traces the hexagon, so it also shows on cells already
+        // carrying a tile — where the tile image hides any background change.
+        &.playable,
+        &.selectable {
+          cursor: pointer;
+          &:not(.has-tile) {
+            background: #ffe08a;
+          }
+          &:hover {
+            @include hexHighlight($hoverHighlight);
+          }
+        }
+
+        &.selected,
+        &.selected:hover {
+          @include hexHighlight($selectedHighlight);
+          &:not(.has-tile) {
+            background: $selectedHighlight;
+          }
+        }
+
+        &.has-tile {
+          background-size: cover;
+          background-position: center;
+          border-color: #8a7b52;
+
+          // Fallback colors by tile type (shown when image is missing)
+          &.tile-animal {
+            background-color: #6eb87b;
+          }
+          &.tile-building {
+            background-color: #c49a6c;
+          }
+          &.tile-project {
+            background-color: #7ba3c4;
+          }
+          &.tile-open-area {
+            background-color: #d9c9a3;
+          }
+          &.tile-unknown {
+            background-color: #b0b0b0;
+          }
+        }
+      }
+    }
+  }
+
+  // Centered under the map, which is $boardDisplayWidth wide
+  .action-cards {
+    display: flex;
+    justify-content: center;
+    margin-top: -8px;
+
+    .action-card {
+      zoom: 0.66;
+    }
   }
 
   .pouch-marker {
@@ -36,173 +160,6 @@
     border: 2px solid #8a5a20;
     border-radius: 50%;
     color: #3a240d;
-  }
-
-  .zoo-map-board {
-    box-sizing: content-box;
-    width: $zooMapWidth;
-    height: $zooMapHeight;
-    padding: 10px;
-    background-color: #cfead1;
-    border: 4px solid #666246;
-    border-radius: 6px;
-  }
-
-  // Slot strengths, sitting directly on top of the cards. Painted at the card row's exact
-  // width and centered like it, so every zone border meets a card border.
-  .action-bar {
-    width: $boardDisplayWidth;
-    height: $actionBarHeight;
-    margin-top: 8px;
-    background-image: url('img/actionBar.jpg');
-    background-size: $actionCardsRowWidth $actionBarHeight;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-
-  // Centered under the map, which is $boardDisplayWidth wide
-  .action-cards {
-    display: flex;
-    justify-content: center;
-    gap: $actionCardGap;
-    width: $boardDisplayWidth;
-  }
-
-  // One cell of the actionCards.jpg sprite: 4 columns × 2 rows.
-  // X: Rock 0%, Forest 33.33%, Project 66.67%, Water 100% (offset = column × 100% / 3).
-  // Y: level I 0%, level II 100%.
-  .action-card {
-    position: relative;
-    box-sizing: border-box;
-    width: $actionCardWidth;
-    height: $actionCardHeight;
-    border: 2px solid #666246;
-    border-radius: 6px;
-    background-image: url('img/actionCards.jpg');
-    background-size: 400% 200%;
-    background-position: 0 0;
-
-    &[data-type='Rock'] {
-      background-position-x: 0%;
-    }
-    &[data-type='Forest'] {
-      background-position-x: 33.3333%;
-    }
-    &[data-type='Project'] {
-      background-position-x: 66.6667%;
-    }
-    &[data-type='Water'] {
-      background-position-x: 100%;
-    }
-
-    // Upgraded card: second row of the sprite
-    &[data-level='2'] {
-      background-position-y: 100%;
-    }
-
-    // Outlines are drawn inside the card: the cards sit edge to edge, so an outward
-    // outline would be painted over by the next card
-    &.selectable {
-      cursor: pointer;
-      &:hover {
-        outline: 3px solid $hoverHighlight;
-        outline-offset: -3px;
-      }
-    }
-
-    &.selected,
-    &.selected:hover {
-      outline: 3px solid $selectedHighlight;
-      outline-offset: -3px;
-    }
-
-    // Card chosen for the current turn, until the cleanup puts it back in slot 1
-    &.active {
-      border-color: #ff9f1c;
-      box-shadow: 0 0 6px 1px rgba(255, 159, 28, 0.8);
-    }
-  }
-
-  // Slot the card acts at, badged over the top right corner of the art
-  .action-card-strength {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    display: grid;
-    place-items: center;
-    min-width: 28px;
-    height: 28px;
-    padding: 0 4px;
-    background: #f4ead1;
-    border: 2px solid #403b2b;
-    border-radius: 50%;
-    color: #403b2b;
-    font-size: 15px;
-    font-weight: bold;
-    line-height: 1;
-  }
-
-  .zoo-board {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat($zooMapColumns, $cellWidth);
-    grid-template-rows: repeat($zooMapRows, $cellHeight);
-    width: $zooMapWidth;
-    height: $zooMapHeight;
-  }
-
-  // Hexagon shape for map cells (flat-top: each cell spans 4 cols × 2 rows)
-  .zoo-map-cell {
-    box-sizing: border-box;
-    background: #a9d18e;
-    border: 1px solid #557a46;
-    clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
-    -webkit-clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
-
-    // The tint is what makes empty candidate cells findable at a glance, so it stays.
-    // The hover highlight traces the hexagon, so it also shows on cells already
-    // carrying a tile — where the tile image hides any background change.
-    &.playable,
-    &.selectable {
-      cursor: pointer;
-      &:not(.has-tile) {
-        background: #ffe08a;
-      }
-      &:hover {
-        @include hexHighlight($hoverHighlight);
-      }
-    }
-
-    &.selected,
-    &.selected:hover {
-      @include hexHighlight($selectedHighlight);
-      &:not(.has-tile) {
-        background: $selectedHighlight;
-      }
-    }
-
-    &.has-tile {
-      background-size: cover;
-      background-position: center;
-      border-color: #8a7b52;
-
-      // Fallback colors by tile type (shown when image is missing)
-      &.tile-animal {
-        background-color: #6eb87b;
-      }
-      &.tile-building {
-        background-color: #c49a6c;
-      }
-      &.tile-project {
-        background-color: #7ba3c4;
-      }
-      &.tile-open-area {
-        background-color: #d9c9a3;
-      }
-      &.tile-unknown {
-        background-color: #b0b0b0;
-      }
-    }
   }
 }
 
@@ -241,16 +198,16 @@
 
 .icon-energy {
   background-color: #4a90d9;
-  background-image: url('img/icon-energy.png');
+  background-image: url("img/icon-energy.png");
 }
 .icon-handcount {
   background-color: #b08050;
-  background-image: url('img/icon-hand.png');
+  background-image: url("img/icon-hand.png");
 }
 .icon-pouch {
   background-color: #e8b45c;
   color: #3a240d;
-  background-image: url('img/icon-pouch.png');
+  background-image: url("img/icon-pouch.png");
 }
 
 // ─── Player Panel: Icon Count Summary ───────────────────────────────────────
@@ -288,63 +245,63 @@
     height: 25px;
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.3);
-    background-image: url('img/zoo-card-badges.jpg');
+    background-image: url("img/zoo-card-badges.jpg");
     background-size: 500% 700%;
 
     // Continents — row 2
-    &[data-type='Africa'] {
+    &[data-type="Africa"] {
       background-position: 0% 33.33%;
     }
-    &[data-type='Americas'] {
+    &[data-type="Americas"] {
       background-position: 25% 33.33%;
     }
-    &[data-type='Asia'] {
+    &[data-type="Asia"] {
       background-position: 50% 33.33%;
     }
-    &[data-type='Australia'] {
+    &[data-type="Australia"] {
       background-position: 75% 33.33%;
     }
-    &[data-type='Europe'] {
+    &[data-type="Europe"] {
       background-position: 100% 33.33%;
     }
 
     // Animal types — rows 4–5
-    &[data-type='Primate'] {
+    &[data-type="Primate"] {
       background-position: 0% 66.67%;
     }
-    &[data-type='Bear'] {
+    &[data-type="Bear"] {
       background-position: 25% 66.67%;
     }
-    &[data-type='Bird'] {
+    &[data-type="Bird"] {
       background-position: 75% 66.67%;
     }
-    &[data-type='Predator'] {
+    &[data-type="Predator"] {
       background-position: 100% 66.67%;
     }
-    &[data-type='Herbivore'] {
+    &[data-type="Herbivore"] {
       background-position: 0% 83.33%;
     }
-    &[data-type='Reptile'] {
+    &[data-type="Reptile"] {
       background-position: 25% 83.33%;
     }
-    &[data-type='PettingZoo'] {
+    &[data-type="PettingZoo"] {
       background-position: 50% 83.33%;
     }
 
     // Habitats — row 6
-    &[data-type='Rock'] {
+    &[data-type="Rock"] {
       background-position: 75% 100%;
     }
-    &[data-type='Water'] {
+    &[data-type="Water"] {
       background-position: 100% 100%;
     }
 
     // Forest and Undefined have no sprite in zoo-card-badges.jpg — color fallbacks
-    &[data-type='Forest'] {
+    &[data-type="Forest"] {
       background-image: none;
       background-color: #50a050;
     }
-    &[data-type='Undefined'] {
+    &[data-type="Undefined"] {
       background-image: none;
       background-color: #b0b0b0;
     }

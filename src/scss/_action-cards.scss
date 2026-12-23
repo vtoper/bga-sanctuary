@@ -1,0 +1,72 @@
+@use "_variables" as *;
+
+.action-card {
+  position: relative;
+  box-sizing: border-box;
+  width: $actionCardWidth;
+  height: $actionCardHeight;
+  border: 2px solid #666246;
+  border-radius: 6px;
+  background-image: url("img/actionCards.jpg");
+  background-size: 400% 200%;
+  background-position: 0 0;
+
+  &[data-type="Rock"] {
+    background-position-x: 0%;
+  }
+  &[data-type="Forest"] {
+    background-position-x: 33.3333%;
+  }
+  &[data-type="Project"] {
+    background-position-x: 66.6667%;
+  }
+  &[data-type="Water"] {
+    background-position-x: 100%;
+  }
+
+  // Upgraded card: second row of the sprite
+  &[data-level="2"] {
+    background-position-y: 100%;
+  }
+
+  // Outlines are drawn inside the card: the cards sit edge to edge, so an outward
+  // outline would be painted over by the next card
+  &.selectable {
+    cursor: pointer;
+    &:hover {
+      outline: 3px solid $hoverHighlight;
+      outline-offset: -3px;
+    }
+  }
+
+  &.selected,
+  &.selected:hover {
+    outline: 3px solid $selectedHighlight;
+    outline-offset: -3px;
+  }
+
+  // Card chosen for the current turn, until the cleanup puts it back in slot 1
+  &.active {
+    border-color: #ff9f1c;
+    box-shadow: 0 0 6px 1px rgba(255, 159, 28, 0.8);
+  }
+
+  // Slot the card acts at, badged over the top right corner of the art
+  .action-card-strength {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 4px;
+    background: #f4ead1;
+    border: 2px solid #403b2b;
+    border-radius: 50%;
+    color: #403b2b;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1;
+  }
+}

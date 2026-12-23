@@ -1,4 +1,4 @@
-@import 'variables';
+@use "variables" as *;
 
 // ─── Market / Tile Pool (top of play area) ──────────────────────────────────
 
@@ -7,7 +7,7 @@
   width: $boardDisplayWidth;
   height: $marketHeight;
   margin: 0 0 10px 0;
-  background-image: url('img/market.jpg');
+  background-image: url("img/market.jpg");
   background-size: 100% 100%;
   overflow: hidden;
 }
@@ -28,7 +28,7 @@
   height: $poolTileHeight;
 
   @for $slot from 1 through $marketSlotCount {
-    &[data-slot='#{$slot}'] {
+    &[data-slot="#{$slot}"] {
       left: $marketFirstSlotLeft + ($slot - 1) * $marketSlotPitch;
     }
   }
@@ -201,11 +201,21 @@
   clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
   -webkit-clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
 
-  &.tile-animal    { background-color: #6eb87b; }
-  &.tile-building  { background-color: #c49a6c; }
-  &.tile-project   { background-color: #7ba3c4; }
-  &.tile-open-area { background-color: #d9c9a3; }
-  &.tile-unknown   { background-color: #b0b0b0; }
+  &.tile-animal {
+    background-color: #6eb87b;
+  }
+  &.tile-building {
+    background-color: #c49a6c;
+  }
+  &.tile-project {
+    background-color: #7ba3c4;
+  }
+  &.tile-open-area {
+    background-color: #d9c9a3;
+  }
+  &.tile-unknown {
+    background-color: #b0b0b0;
+  }
 }
 
 .tile-tooltip-info {

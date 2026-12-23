@@ -92,6 +92,7 @@ export class Game {
     console.log('Starting game setup');
     console.debug(gamedatas);
     this.gamedatas = gamedatas;
+    $('game_play_area').dataset.map = String(gamedatas.map);
     players.init(gamedatas, this, this.bga);
     // Setup game notifications to handle (see "setupNotifications" method below)
     this.setupNotifications();

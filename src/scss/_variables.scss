@@ -43,7 +43,6 @@ $handTileHeight: 156px; // 180 × (√3/2)
 // Columns: Rock, Forest, Project, Water. Rows: level I, level II.
 $actionCardWidth: 200px;
 $actionCardHeight: 235px; // 200 × (352 / 299)
-$actionCardGap: 0px;
 
 // Selection feedback. Clickable elements stay plain until hovered; only the element
 // actually picked keeps a permanent highlight.
@@ -55,9 +54,3 @@ $selectedHighlight: #ff9f1c;
 @mixin hexHighlight($color) {
   filter: drop-shadow(0 0 3px $color) drop-shadow(0 0 3px $color);
 }
-
-// Action bar (img/actionBar.jpg, 2752 × 242): 4 zones, one per action card slot.
-// Its zones are evenly quartered, so drawing it at the exact width of the card row
-// (gaps included) lines each zone up with the card underneath it.
-$actionCardsRowWidth: 4 * $actionCardWidth + 3 * $actionCardGap; // 824px
-$actionBarHeight: 72px; // 824 × (242 / 2752)
