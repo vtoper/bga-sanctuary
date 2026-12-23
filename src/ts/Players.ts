@@ -109,7 +109,7 @@ export class Players {
         continue;
       }
 
-      const node = this.createTileNode(`pool-tile-${tile.id}`, 'pool-tile', tile);
+      const node = this.createTileNode(`tile-${tile.id}`, 'tile', tile);
       slotNode.appendChild(node);
       addCustomTooltip(node, this.buildTileTooltipHtml(tile));
     }
@@ -120,7 +120,7 @@ export class Players {
   }
 
   getPoolTileNode(tileId: string): HTMLElement | null {
-    return document.getElementById(`pool-tile-${tileId}`);
+    return document.getElementById(`tile-${tileId}`);
   }
 
   /**
@@ -172,7 +172,7 @@ export class Players {
   }
 
   private createHandTile(tile: SanctuaryTile): HTMLElement {
-    return this.createTileNode(`hand-tile-${tile.id}`, 'hand-tile', tile);
+    return this.createTileNode(`tile-${tile.id}`, 'tile', tile);
   }
 
   /**
@@ -206,17 +206,11 @@ export class Players {
 
       if (!handTilesNode) {
         // Opponents have no visible hand: send the tile towards their player panel
-        await slide(`pool-tile-${tile.id}`, `player_board_${playerId}`, { destroy: true });
+        await slide(`tile-${tile.id}`, `player_board_${playerId}`, { destroy: true });
         continue;
       }
 
-      await slide(`pool-tile-${tile.id}`, handTilesNode.id);
-      // The element is now in the hand: turn the pool tile into a hand tile
-      const node = this.getPoolTileNode(tile.id);
-      if (node) {
-        node.id = `hand-tile-${tile.id}`;
-        node.classList.replace('pool-tile', 'hand-tile');
-      }
+      await slide(`tile-${tile.id}`, handTilesNode.id);
     }
 
     this.incHandCount(playerId, tiles.length);
@@ -258,7 +252,7 @@ export class Players {
    */
   private async slideTileFromTopBar(tile: SanctuaryTile, cell: HTMLElement) {
     const origin = Players.getTopBarPosition();
-    const flyingNode = this.createTileNode(`flying-tile-${tile.id}`, 'hand-tile', tile);
+    const flyingNode = this.createTileNode(`tile-${tile.id}`, 'tile', tile);
     flyingNode.style.position = 'fixed';
     flyingNode.style.zIndex = '1000';
     flyingNode.style.top = `${origin.top}px`;
@@ -306,7 +300,7 @@ export class Players {
   }
 
   getHandTileNode(tileId: string): HTMLElement | null {
-    return document.getElementById(`hand-tile-${tileId}`);
+    return document.getElementById(`tile-${tileId}`);
   }
 
   removeHandTiles(playerId: string | number, tileIds: string[]) {
