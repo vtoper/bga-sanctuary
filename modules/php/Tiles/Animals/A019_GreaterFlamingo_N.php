@@ -10,7 +10,7 @@ class A019_GreaterFlamingo_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A019_GreaterFlamingo_N';
-    $this->name = 'GREATER FLAMINGO';
+    $this->name = clienttranslate("Greater Flamingo");
     $this->appeal = '2 per connected ' . Icons::AFRICA;
     $this->strength = 3;
     $this->gender = 'N';

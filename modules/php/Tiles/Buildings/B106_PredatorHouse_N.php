@@ -10,7 +10,7 @@ class B106_PredatorHouse_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B106_PredatorHouse_N';
-    $this->name = 'PREDATOR HOUSE';
+    $this->name = clienttranslate("Predator House");
     $this->appeal = '2 per adjacent ' . Icons::PREDATOR;
     $this->gender = 'N';
     //effect = '#####prerequisite next to 1 predator';

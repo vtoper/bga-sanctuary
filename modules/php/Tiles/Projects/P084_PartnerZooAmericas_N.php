@@ -11,7 +11,7 @@ class P084_PartnerZooAmericas_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P084_PartnerZooAmericas_N';
-    $this->name = 'PARTNER ZOO AMERICAS';
+    $this->name = clienttranslate("Partner Zoo Americas");
     $this->appeal = 0;
     $this->strength = 3;
     $this->gender = 'N';

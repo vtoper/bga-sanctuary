@@ -10,7 +10,7 @@ class P071_Hydrologist_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P071_Hydrologist_N';
-    $this->name = 'HYDROLOGIST';
+    $this->name = clienttranslate("Hydrologist");
     $this->appeal = '1 per connected ' . Icons::WATER;
     $this->strength = 4;
     $this->gender = 'N';

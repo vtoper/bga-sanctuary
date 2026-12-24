@@ -10,7 +10,7 @@ class B105_AmazonArea_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B105_AmazonArea_N';
-    $this->name = 'AMAZON AREA';
+    $this->name = clienttranslate("Amazon Area");
     $this->appeal = '2 per connected ' . Icons::AMERICAS;
     $this->gender = 'N';
     //effect = '#####prerequisite next to 2 americas tiles';

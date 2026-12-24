@@ -10,7 +10,7 @@ class A041_ThornyDevil_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A041_ThornyDevil_M';
-    $this->name = 'THORNY DEVIL';
+    $this->name = clienttranslate("Thorny Devil");
     $this->appeal = 4;
     $this->strength = 2;
     $this->gender = 'M';

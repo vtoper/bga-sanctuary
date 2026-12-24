@@ -11,7 +11,7 @@ class A020_WhiteStork_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A020_WhiteStork_F';
-    $this->name = 'WHITE STORK';
+    $this->name = clienttranslate("White Stork");
     $this->appeal = '1 per open area';
     $this->strength = 3;
     $this->gender = 'F';

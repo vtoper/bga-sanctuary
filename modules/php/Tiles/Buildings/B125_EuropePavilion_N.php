@@ -13,7 +13,7 @@ class B125_EuropePavilion_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B125_EuropePavilion_N';
-    $this->name = 'EUROPE PAVILION';
+    $this->name = clienttranslate("Europe Pavilion");
     $this->appeal = '1 per connected ' . Icons::EUROPE;
     $this->gender = 'N';
     //effect = '####ongoingwhen you play a europe tile, take 1 animal from the display#####prerequisite by the river';

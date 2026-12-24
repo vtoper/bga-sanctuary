@@ -10,7 +10,7 @@ class P092_Savanna_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P092_Savanna_N';
-    $this->name = 'SAVANNA';
+    $this->name = clienttranslate("Savanna");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

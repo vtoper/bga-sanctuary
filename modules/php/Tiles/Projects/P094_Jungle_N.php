@@ -10,7 +10,7 @@ class P094_Jungle_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P094_Jungle_N';
-    $this->name = 'JUNGLE';
+    $this->name = clienttranslate("Jungle");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

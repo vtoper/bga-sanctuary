@@ -12,7 +12,7 @@ class A027_GiantPanda_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A027_GiantPanda_N';
-    $this->name = 'GIANT PANDA';
+    $this->name = clienttranslate("Giant Panda");
     $this->appeal = 9;
     $this->strength = 5;
     $this->gender = 'N';

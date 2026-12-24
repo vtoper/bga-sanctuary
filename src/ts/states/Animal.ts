@@ -1,5 +1,6 @@
 import { Game } from '../Game';
 import { players } from '../Players';
+import { Tiles } from '../Tiles';
 import { onClick } from '../framework/event';
 import { clearPossible, getCurrentPlayerId, performAction } from '../framework/utils';
 
@@ -70,10 +71,12 @@ export class Animal {
   }
 
   private makeHandSelectable() {
+    const currentPlayerId = String(getCurrentPlayerId());
+    const handContainer = document.getElementById(`hand-tiles-${currentPlayerId}`);
     const requiredOpenAreas = this.getRequiredOpenAreas().length;
 
-    for (const tileId of players.getHandTileIds()) {
-      const node = players.getHandTileNode(tileId);
+    for (const tileId of Tiles.getHandTileIds(handContainer)) {
+      const node = Tiles.getHandTileNode(tileId);
       if (!node) {
         continue;
       }

@@ -11,7 +11,7 @@ class P076_Primatologist_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P076_Primatologist_N';
-    $this->name = 'PRIMATOLOGIST';
+    $this->name = clienttranslate("Primatologist");
     $this->appeal = '1 per ' . Icons::PRIMATE;
     $this->strength = 4;
     $this->gender = 'N';

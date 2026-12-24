@@ -11,7 +11,7 @@ class A059_JapaneseMacaque_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A059_JapaneseMacaque_N';
-    $this->name = 'JAPANESE MACAQUE';
+    $this->name = clienttranslate("Japanese Macaque");
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'N';

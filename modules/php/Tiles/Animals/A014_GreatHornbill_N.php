@@ -10,7 +10,7 @@ class A014_GreatHornbill_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A014_GreatHornbill_N';
-    $this->name = 'GREAT HORNBILL';
+    $this->name = clienttranslate("Great Hornbill");
     $this->appeal = '2 per connected ' . Icons::ASIA;
     $this->strength = 3;
     $this->gender = 'N';

@@ -10,7 +10,7 @@ class A006_EurasianOtter_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A006_EurasianOtter_F';
-    $this->name = 'EURASIAN OTTER';
+    $this->name = clienttranslate("Eurasian Otter");
     $this->appeal = '2 per connected ' . Icons::WATER;
     $this->strength = 3;
     $this->gender = 'F';

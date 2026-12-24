@@ -11,7 +11,7 @@ class B131_Library_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B131_Library_N';
-    $this->name = 'LIBRARY';
+    $this->name = clienttranslate("Library");
     $this->appeal = '2 per project';
     $this->gender = 'N';
     //effect = '#####prerequisite next to 2 projects';

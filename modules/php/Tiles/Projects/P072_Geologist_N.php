@@ -10,7 +10,7 @@ class P072_Geologist_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P072_Geologist_N';
-    $this->name = 'GEOLOGIST';
+    $this->name = clienttranslate("Geologist");
     $this->appeal = '1 per connected ' . Icons::ROCK;
     $this->strength = 4;
     $this->gender = 'N';

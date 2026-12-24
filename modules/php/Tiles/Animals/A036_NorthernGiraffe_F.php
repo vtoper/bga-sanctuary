@@ -12,7 +12,7 @@ class A036_NorthernGiraffe_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A036_NorthernGiraffe_F';
-    $this->name = 'NORTHERN GIRAFFE';
+    $this->name = clienttranslate("Northern Giraffe");
     $this->appeal = 7;
     $this->strength = 4;
     $this->gender = 'F';

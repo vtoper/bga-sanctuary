@@ -11,7 +11,7 @@ class A062_MantledGuereza_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A062_MantledGuereza_N';
-    $this->name = 'MANTLED GUEREZA';
+    $this->name = clienttranslate("Mantled Guereza");
     $this->appeal = 6;
     $this->strength = 3;
     $this->gender = 'N';

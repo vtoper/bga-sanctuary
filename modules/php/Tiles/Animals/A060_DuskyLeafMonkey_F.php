@@ -10,7 +10,7 @@ class A060_DuskyLeafMonkey_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A060_DuskyLeafMonkey_F';
-    $this->name = 'DUSKY LEAF MONKEY';
+    $this->name = clienttranslate("Dusky Leaf Monkey");
     $this->appeal = '2 per connected ' . Icons::FOREST;
     $this->strength = 3;
     $this->gender = 'F';

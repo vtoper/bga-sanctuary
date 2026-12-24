@@ -11,7 +11,7 @@ class A012_Jaguar_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A012_Jaguar_M';
-    $this->name = 'JAGUAR';
+    $this->name = clienttranslate("Jaguar");
     $this->appeal = 7;
     $this->strength = 4;
     $this->gender = 'M';

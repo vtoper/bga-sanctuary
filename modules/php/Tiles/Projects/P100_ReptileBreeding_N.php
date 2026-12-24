@@ -10,7 +10,7 @@ class P100_ReptileBreeding_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P100_ReptileBreeding_N';
-    $this->name = 'REPTILE BREEDING';
+    $this->name = clienttranslate("Reptile Breeding");
     $this->appeal = '2 per connected ' . Icons::REPTILE;
     $this->strength = 3;
     $this->gender = 'N';

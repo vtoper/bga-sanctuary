@@ -1,5 +1,6 @@
 import { Game } from '../Game';
 import { players } from '../Players';
+import { Tiles } from '../Tiles';
 import { onClick } from '../framework/event';
 import { clearPossible, performAction } from '../framework/utils';
 
@@ -42,7 +43,7 @@ export class TakeTile {
 
   private makePoolSelectable() {
     for (const cardId of this.args?.cardIds ?? []) {
-      const node = players.getPoolTileNode(cardId);
+      const node = Tiles.getPoolTileNode(cardId);
       if (!node) {
         continue;
       }

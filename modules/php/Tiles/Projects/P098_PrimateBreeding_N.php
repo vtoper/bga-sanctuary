@@ -10,7 +10,7 @@ class P098_PrimateBreeding_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P098_PrimateBreeding_N';
-    $this->name = 'PRIMATE BREEDING';
+    $this->name = clienttranslate("Primate Breeding");
     $this->appeal = '2 per connected ' . Icons::PRIMATE;
     $this->strength = 3;
     $this->gender = 'N';

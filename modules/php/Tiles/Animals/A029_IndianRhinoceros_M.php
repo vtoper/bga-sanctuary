@@ -7,7 +7,7 @@ class A029_IndianRhinoceros_M extends \Bga\Games\Sanctuary\Models\Animal
   public function __construct($row){
 		parent::__construct($row);
        $this->id = 'A029_IndianRhinoceros_M';
-       $this->name = 'INDIAN RHINOCEROS';
+       $this->name = clienttranslate("Indian Rhinoceros");
        $this->appeal = '2 per building';
        $this->strength = 4;
        $this->gender = 'M';

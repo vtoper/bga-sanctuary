@@ -1,5 +1,6 @@
 import { Game } from '../Game';
 import { players } from '../Players';
+import { Tiles } from '../Tiles';
 import { onClick } from '../framework/event';
 import { clearPossible, getCurrentPlayerId, performAction } from '../framework/utils';
 
@@ -53,8 +54,10 @@ export class Project {
   }
 
   private makeHandSelectable() {
-    for (const tileId of players.getHandTileIds()) {
-      const node = players.getHandTileNode(tileId);
+    const currentPlayerId = String(getCurrentPlayerId());
+    const handContainer = document.getElementById(`hand-tiles-${currentPlayerId}`);
+    for (const tileId of Tiles.getHandTileIds(handContainer)) {
+      const node = Tiles.getHandTileNode(tileId);
       if (!node) {
         continue;
       }
@@ -75,7 +78,7 @@ export class Project {
 
     const playerId = getCurrentPlayerId();
     for (const cell of this.args.playableTiles[this.selectedTileId] ?? []) {
-      const node = players.getMapCellNode(playerId, cell.x, cell.y);
+      const node = Tiles.getMapCellNode(playerId, cell.x, cell.y);
       if (!node) {
         continue;
       }

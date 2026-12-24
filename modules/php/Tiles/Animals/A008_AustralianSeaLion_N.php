@@ -11,7 +11,7 @@ class A008_AustralianSeaLion_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A008_AustralianSeaLion_N';
-    $this->name = 'AUSTRALIAN SEA LION';
+    $this->name = clienttranslate("Australian Sea Lion");
     $this->appeal = '2 per ' . Icons::PREDATOR;
     $this->strength = 4;
     $this->gender = 'N';

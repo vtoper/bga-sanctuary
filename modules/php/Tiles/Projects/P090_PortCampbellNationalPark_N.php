@@ -10,7 +10,7 @@ class P090_PortCampbellNationalPark_N extends \Bga\Games\Sanctuary\Models\Projec
   {
     parent::__construct($row);
     $this->id = 'P090_PortCampbellNationalPark_N';
-    $this->name = 'PORT CAMPBELL NATIONAL PARK';
+    $this->name = clienttranslate("Port Campbell National Park");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

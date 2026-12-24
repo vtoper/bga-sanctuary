@@ -10,7 +10,7 @@ class B135_Statue_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B135_Statue_N';
-    $this->name = 'STATUE';
+    $this->name = clienttranslate("Statue");
     $this->appeal = 8;
     $this->gender = 'N';
     //effect = '#####prerequisite discard 4 tiles';

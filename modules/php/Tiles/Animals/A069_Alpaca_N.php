@@ -10,7 +10,7 @@ class A069_Alpaca_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A069_Alpaca_N';
-    $this->name = 'ALPACA';
+    $this->name = clienttranslate("Alpaca");
     $this->appeal = '3/9/18 for connected group of ' . Icons::PETTING_ZOO;
     $this->strength = 2;
     $this->gender = 'N';

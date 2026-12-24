@@ -10,7 +10,7 @@ class A030_AfricanBushElephant_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A030_AfricanBushElephant_N';
-    $this->name = 'AFRICAN BUSH ELEPHANT';
+    $this->name = clienttranslate("African Bush Elephant");
     $this->appeal = 10;
     $this->strength = 5;
     $this->gender = 'N';

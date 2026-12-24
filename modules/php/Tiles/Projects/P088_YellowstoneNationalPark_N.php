@@ -10,7 +10,7 @@ class P088_YellowstoneNationalPark_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P088_YellowstoneNationalPark_N';
-    $this->name = 'YELLOWSTONE NATIONAL PARK';
+    $this->name = clienttranslate("Yellowstone National Park");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

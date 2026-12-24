@@ -10,7 +10,7 @@ class P096_BirdBreeding_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P096_BirdBreeding_N';
-    $this->name = 'BIRD BREEDING';
+    $this->name = clienttranslate("Bird Breeding");
     $this->appeal = '2 per connected ' . Icons::BIRD;
     $this->strength = 3;
     $this->gender = 'N';

@@ -10,7 +10,7 @@ class A003_AustralianDingo_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A003_AustralianDingo_M';
-    $this->name = 'AUSTRALIAN DINGO';
+    $this->name = clienttranslate("Australian Dingo");
     $this->appeal = '1 per ' . Icons::PREDATOR;
     $this->strength = 2;
     $this->gender = 'M';

@@ -11,7 +11,7 @@ class A011_SumatranTiger_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A011_SumatranTiger_M';
-    $this->name = 'SUMATRAN TIGER';
+    $this->name = clienttranslate("Sumatran Tiger");
     $this->appeal = 8;
     $this->strength = 5;
     $this->gender = 'M';

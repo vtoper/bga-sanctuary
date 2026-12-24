@@ -10,7 +10,7 @@ class A001_Lion_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A001_Lion_M';
-    $this->name = 'LION';
+    $this->name = clienttranslate("Lion");
     $this->appeal = '2 per ' . Icons::PREDATOR;
     $this->strength = 4;
     $this->gender = 'M';

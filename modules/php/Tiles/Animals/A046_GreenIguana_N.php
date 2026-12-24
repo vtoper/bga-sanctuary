@@ -11,7 +11,7 @@ class A046_GreenIguana_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A046_GreenIguana_N';
-    $this->name = 'GREEN IGUANA';
+    $this->name = clienttranslate("Green Iguana");
     $this->appeal = 4;
     $this->strength = 3;
     $this->gender = 'N';

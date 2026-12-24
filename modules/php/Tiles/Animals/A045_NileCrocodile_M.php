@@ -11,7 +11,7 @@ class A045_NileCrocodile_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A045_NileCrocodile_M';
-    $this->name = 'NILE CROCODILE';
+    $this->name = clienttranslate("Nile Crocodile");
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'M';

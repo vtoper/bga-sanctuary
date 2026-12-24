@@ -10,7 +10,7 @@ class P089_LakeDistrictNationalPark_N extends \Bga\Games\Sanctuary\Models\Projec
   {
     parent::__construct($row);
     $this->id = 'P089_LakeDistrictNationalPark_N';
-    $this->name = 'LAKE DISTRICT NATIONAL PARK';
+    $this->name = clienttranslate("Lake District National Park");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

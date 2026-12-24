@@ -10,7 +10,7 @@ class P093_LowMountainRange_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P093_LowMountainRange_N';
-    $this->name = 'LOW MOUNTAIN RANGE';
+    $this->name = clienttranslate("Low Mountain Range");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

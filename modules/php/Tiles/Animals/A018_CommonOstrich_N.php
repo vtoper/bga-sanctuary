@@ -11,7 +11,7 @@ class A018_CommonOstrich_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A018_CommonOstrich_N';
-    $this->name = 'COMMON OSTRICH';
+    $this->name = clienttranslate("Common Ostrich");
     $this->appeal = 6;
     $this->strength = 5;
     $this->gender = 'N';

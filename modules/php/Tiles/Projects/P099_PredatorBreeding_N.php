@@ -10,7 +10,7 @@ class P099_PredatorBreeding_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P099_PredatorBreeding_N';
-    $this->name = 'PREDATOR BREEDING';
+    $this->name = clienttranslate("Predator Breeding");
     $this->appeal = '2 per connected ' . Icons::PREDATOR;
     $this->strength = 3;
     $this->gender = 'N';

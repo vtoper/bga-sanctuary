@@ -11,7 +11,7 @@ class A007_Caracal_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A007_Caracal_N';
-    $this->name = 'CARACAL';
+    $this->name = clienttranslate("Caracal");
     $this->appeal = 3;
     $this->strength = 2;
     $this->gender = 'N';

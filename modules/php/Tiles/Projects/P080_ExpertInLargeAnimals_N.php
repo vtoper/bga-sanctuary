@@ -11,7 +11,7 @@ class P080_ExpertInLargeAnimals_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P080_ExpertInLargeAnimals_N';
-    $this->name = 'EXPERT IN LARGE ANIMALS';
+    $this->name = clienttranslate("Expert in Large Animals");
     $this->appeal = 0;
     $this->strength = 4;
     $this->gender = 'N';

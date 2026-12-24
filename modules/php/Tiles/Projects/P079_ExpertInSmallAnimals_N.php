@@ -11,7 +11,7 @@ class P079_ExpertInSmallAnimals_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P079_ExpertInSmallAnimals_N';
-    $this->name = 'EXPERT IN SMALL ANIMALS';
+    $this->name = clienttranslate("Expert in Small Animals");
     $this->appeal = 0;
     $this->strength = 4;
     $this->gender = 'N';

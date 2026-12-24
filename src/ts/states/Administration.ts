@@ -1,7 +1,8 @@
 import { Game } from '../Game';
 import { players } from '../Players';
+import { Tiles } from '../Tiles';
 import { onClick } from '../framework/event';
-import { clearPossible, performAction } from '../framework/utils';
+import { clearPossible, getCurrentPlayerId, performAction } from '../framework/utils';
 
 export class Administration {
   game: Game;
@@ -36,8 +37,11 @@ export class Administration {
   }
 
   private makeHandSelectable() {
-    for (const cardId of players.getHandTileIds()) {
-      const node = players.getHandTileNode(cardId);
+    const currentPlayerId = getCurrentPlayerId();
+    const handContainer = document.getElementById(`hand-tiles-${currentPlayerId}`);
+    const handTileIds = Tiles.getHandTileIds(handContainer);
+    for (const cardId of handTileIds) {
+      const node = Tiles.getHandTileNode(cardId);
       if (!node || !this.args?.cardIds.includes(cardId)) {
         continue;
       }

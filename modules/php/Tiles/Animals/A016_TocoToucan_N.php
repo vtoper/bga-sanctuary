@@ -10,7 +10,7 @@ class A016_TocoToucan_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A016_TocoToucan_N';
-    $this->name = 'TOCO TOUCAN';
+    $this->name = clienttranslate("Toco Toucan");
     $this->appeal = '2 per connected ' . Icons::AMERICAS;
     $this->strength = 3;
     $this->gender = 'N';

@@ -11,7 +11,7 @@ class A024_AustralianPelican_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A024_AustralianPelican_M';
-    $this->name = 'AUSTRALIAN PELICAN';
+    $this->name = clienttranslate("Australian Pelican");
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'M';

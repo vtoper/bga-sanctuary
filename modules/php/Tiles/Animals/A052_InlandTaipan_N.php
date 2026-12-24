@@ -11,7 +11,7 @@ class A052_InlandTaipan_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A052_InlandTaipan_N';
-    $this->name = 'INLAND TAIPAN';
+    $this->name = clienttranslate("Inland Taipan");
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'N';

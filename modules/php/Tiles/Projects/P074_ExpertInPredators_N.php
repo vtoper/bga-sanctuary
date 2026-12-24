@@ -11,7 +11,7 @@ class P074_ExpertInPredators_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P074_ExpertInPredators_N';
-    $this->name = 'EXPERT IN PREDATORS';
+    $this->name = clienttranslate("Expert in Predators");
     $this->appeal = '1 per ' . Icons::PREDATOR;
     $this->strength = 4;
     $this->gender = 'N';

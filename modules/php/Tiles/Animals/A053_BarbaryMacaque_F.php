@@ -11,7 +11,7 @@ class A053_BarbaryMacaque_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A053_BarbaryMacaque_F';
-    $this->name = 'BARBARY MACAQUE';
+    $this->name = clienttranslate("Barbary Macaque");
     $this->appeal = 5;
     $this->strength = 3;
     $this->gender = 'F';

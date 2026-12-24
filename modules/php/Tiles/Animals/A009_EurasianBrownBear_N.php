@@ -12,7 +12,7 @@ class A009_EurasianBrownBear_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A009_EurasianBrownBear_N';
-    $this->name = 'EURASIAN BROWN BEAR';
+    $this->name = clienttranslate("Eurasian Brown Bear");
     $this->appeal = 8;
     $this->strength = 5;
     $this->gender = 'N';

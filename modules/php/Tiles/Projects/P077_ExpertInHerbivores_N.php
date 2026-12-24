@@ -12,7 +12,7 @@ class P077_ExpertInHerbivores_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P077_ExpertInHerbivores_N';
-    $this->name = 'EXPERT IN HERBIVORES';
+    $this->name = clienttranslate("Expert in Herbivores");
     $this->appeal = '1 per ' . Icons::HERBIVORE;
     $this->strength = 4;
     $this->gender = 'N';

@@ -10,7 +10,7 @@ class A067_Pony_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A067_Pony_N';
-    $this->name = 'PONY';
+    $this->name = clienttranslate("Pony");
     $this->appeal = '3/9/18 for connected group of ' . Icons::PETTING_ZOO;
     $this->strength = 2;
     $this->gender = 'N';

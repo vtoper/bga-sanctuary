@@ -10,7 +10,7 @@ class A031_AlpineIbex_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A031_AlpineIbex_M';
-    $this->name = 'ALPINE IBEX';
+    $this->name = clienttranslate("Alpine Ibex");
     $this->appeal = '2 per connected ' . Icons::ROCK;
     $this->strength = 3;
     $this->gender = 'M';

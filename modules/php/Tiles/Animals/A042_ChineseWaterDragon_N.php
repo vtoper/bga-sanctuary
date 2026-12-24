@@ -10,7 +10,7 @@ class A042_ChineseWaterDragon_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A042_ChineseWaterDragon_N';
-    $this->name = 'CHINESE WATER DRAGON';
+    $this->name = clienttranslate("Chinese Water Dragon");
     $this->appeal = '1 per connected ' . Icons::WATER;
     $this->strength = 2;
     $this->gender = 'N';

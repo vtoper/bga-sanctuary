@@ -10,7 +10,7 @@ class P095_BambooForest_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P095_BambooForest_N';
-    $this->name = 'BAMBOO FOREST';
+    $this->name = clienttranslate("Bamboo Forest");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

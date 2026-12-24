@@ -10,7 +10,7 @@ class A068_Goat_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A068_Goat_N';
-    $this->name = 'GOAT';
+    $this->name = clienttranslate("Goat");
     $this->appeal = '3/9/18 for connected group of ' . Icons::PETTING_ZOO;
     $this->strength = 2;
     $this->gender = 'N';

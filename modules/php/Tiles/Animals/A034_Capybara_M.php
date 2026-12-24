@@ -10,7 +10,7 @@ class A034_Capybara_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A034_Capybara_M';
-    $this->name = 'CAPYBARA';
+    $this->name = clienttranslate("Capybara");
     $this->appeal = 4;
     $this->strength = 2;
     $this->gender = 'M';

@@ -11,7 +11,7 @@ class B120_Administration_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B120_Administration_N';
-    $this->name = 'ADMINISTRATION';
+    $this->name = clienttranslate("Administration");
     $this->appeal = '2 per building';
     $this->gender = 'N';
     //effect = '#####prerequisite next to 2 building tiles';

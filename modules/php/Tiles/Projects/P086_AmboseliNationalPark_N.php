@@ -10,7 +10,7 @@ class P086_AmboseliNationalPark_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P086_AmboseliNationalPark_N';
-    $this->name = 'AMBOSELI NATIONAL PARK';
+    $this->name = clienttranslate("Amboseli National Park");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

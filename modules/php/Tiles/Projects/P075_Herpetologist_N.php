@@ -11,7 +11,7 @@ class P075_Herpetologist_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P075_Herpetologist_N';
-    $this->name = 'HERPETOLOGIST';
+    $this->name = clienttranslate("Herpetologist");
     $this->appeal = '1 per ' . Icons::REPTILE;
     $this->strength = 4;
     $this->gender = 'N';

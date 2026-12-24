@@ -12,7 +12,7 @@ class P078_Ornithologist_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P078_Ornithologist_N';
-    $this->name = 'ORNITHOLOGIST';
+    $this->name = clienttranslate("Ornithologist");
     $this->appeal = '1 per ' . Icons::BIRD;
     $this->strength = 4;
     $this->gender = 'N';

@@ -11,7 +11,7 @@ class B118_ObservationDeck_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B118_ObservationDeck_N';
-    $this->name = 'OBSERVATION DECK';
+    $this->name = clienttranslate("Observation Deck");
     $this->appeal = '1 per different adjacent icon';
     $this->gender = 'N';
     //effect = '#####prerequisite next to 4 different animal or continent icons';

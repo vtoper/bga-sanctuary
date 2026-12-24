@@ -11,7 +11,7 @@ class B134_ExcavationSite_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B134_ExcavationSite_N';
-    $this->name = 'EXCAVATION SITE';
+    $this->name = clienttranslate("Excavation Site");
     $this->appeal = '1 per tile in hand';
     $this->gender = 'N';
     //effect = '#####prerequisite have 7+ tiles in hand';

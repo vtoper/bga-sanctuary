@@ -10,7 +10,7 @@ class A022_ScarletMacaw_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A022_ScarletMacaw_M';
-    $this->name = 'SCARLET MACAW';
+    $this->name = clienttranslate("Scarlet Macaw");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'M';

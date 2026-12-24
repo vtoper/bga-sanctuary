@@ -11,7 +11,7 @@ class A038_Koala_M extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A038_Koala_M';
-    $this->name = 'KOALA';
+    $this->name = clienttranslate("Koala");
     $this->appeal = 5;
     $this->strength = 3;
     $this->gender = 'M';

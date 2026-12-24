@@ -10,7 +10,7 @@ class A017_SnowyOwl_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A017_SnowyOwl_N';
-    $this->name = 'SNOWY OWL';
+    $this->name = clienttranslate("Snowy Owl");
     $this->appeal = '2 per connected ' . Icons::EUROPE;
     $this->strength = 3;
     $this->gender = 'N';

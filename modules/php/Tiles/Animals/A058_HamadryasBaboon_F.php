@@ -11,7 +11,7 @@ class A058_HamadryasBaboon_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A058_HamadryasBaboon_F';
-    $this->name = 'HAMADRYAS BABOON';
+    $this->name = clienttranslate("Hamadryas Baboon");
     $this->appeal = 8;
     $this->strength = 4;
     $this->gender = 'F';

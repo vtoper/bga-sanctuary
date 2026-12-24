@@ -10,7 +10,7 @@ class A047_AmericanAnole_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A047_AmericanAnole_N';
-    $this->name = 'AMERICAN ANOLE';
+    $this->name = clienttranslate("American Anole");
     $this->appeal = '1 per connected ' . Icons::FOREST;
     $this->strength = 2;
     $this->gender = 'N';

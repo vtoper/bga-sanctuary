@@ -14,7 +14,7 @@ class B132_ZooSchool_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B132_ZooSchool_N';
-    $this->name = 'ZOO SCHOOL';
+    $this->name = clienttranslate("Zoo School");
     $this->appeal = 4;
     $this->gender = 'N';
     //effect = 'immediate take 1 project from the display, take 1 conservation token#####prerequisite by the river';

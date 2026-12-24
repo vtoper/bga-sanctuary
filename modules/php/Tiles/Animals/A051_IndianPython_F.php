@@ -11,7 +11,7 @@ class A051_IndianPython_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A051_IndianPython_F';
-    $this->name = 'INDIAN PYTHON';
+    $this->name = clienttranslate("Indian Python");
     $this->appeal = 4;
     $this->strength = 3;
     $this->gender = 'F';

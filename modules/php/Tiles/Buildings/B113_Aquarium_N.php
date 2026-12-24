@@ -11,7 +11,7 @@ class B113_Aquarium_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B113_Aquarium_N';
-    $this->name = 'AQUARIUM';
+    $this->name = clienttranslate("Aquarium");
     $this->appeal = 8;
     $this->gender = 'N';
     //effect = '#####prerequisite next to 4 connected water tiles';

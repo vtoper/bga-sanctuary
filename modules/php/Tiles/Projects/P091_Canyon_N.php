@@ -10,7 +10,7 @@ class P091_Canyon_N extends \Bga\Games\Sanctuary\Models\Project
   {
     parent::__construct($row);
     $this->id = 'P091_Canyon_N';
-    $this->name = 'CANYON';
+    $this->name = clienttranslate("Canyon");
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';

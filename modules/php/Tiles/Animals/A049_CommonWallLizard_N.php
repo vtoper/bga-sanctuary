@@ -10,7 +10,7 @@ class A049_CommonWallLizard_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A049_CommonWallLizard_N';
-    $this->name = 'COMMON WALL LIZARD';
+    $this->name = clienttranslate("Common Wall Lizard");
     $this->appeal = '1 per connected ' . Icons::ROCK;
     $this->strength = 2;
     $this->gender = 'N';

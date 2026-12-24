@@ -10,7 +10,7 @@ class A070_DomesticRabbit_N extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A070_DomesticRabbit_N';
-    $this->name = 'DOMESTIC RABBIT';
+    $this->name = clienttranslate("Domestic Rabbit");
     $this->appeal = '3/9/18 for connected group of ' . Icons::PETTING_ZOO;
     $this->strength = 2;
     $this->gender = 'N';

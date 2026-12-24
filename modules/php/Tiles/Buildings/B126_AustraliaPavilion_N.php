@@ -13,7 +13,7 @@ class B126_AustraliaPavilion_N extends \Bga\Games\Sanctuary\Models\Building
   {
     parent::__construct($row);
     $this->id = 'B126_AustraliaPavilion_N';
-    $this->name = 'AUSTRALIA PAVILION';
+    $this->name = clienttranslate("Australia Pavilion");
     $this->appeal = '1 per connected ' . Icons::AUSTRALIA;
     $this->gender = 'N';
     //effect = '####ongoingwhen you play an australia tile, discard 1 tile to gain 1 pouch token#####prerequisite by the river';

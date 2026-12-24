@@ -11,7 +11,7 @@ class A056_GuianaSpiderMonkey_F extends \Bga\Games\Sanctuary\Models\Animal
   {
     parent::__construct($row);
     $this->id = 'A056_GuianaSpiderMonkey_F';
-    $this->name = 'GUIANA SPIDER MONKEY';
+    $this->name = clienttranslate("Guiana Spider Monkey");
     $this->appeal = '2 per tile in hand';
     $this->strength = 5;
     $this->gender = 'F';
