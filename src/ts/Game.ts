@@ -94,27 +94,34 @@ export class Game {
     console.log('Starting game setup');
     console.debug(gamedatas);
     this.gamedatas = gamedatas;
-    $('game_play_area').dataset.map = String(gamedatas.map);
-    
+    $('game_play_area').insertAdjacentHTML(
+      'beforeend',
+      `<div id="sanctuary-container">
+        <div id="tiles-pool-container"></div>
+        <div id="player-boards-container"></div>
+      </div>`
+    );
+    $('sanctuary-container').dataset.map = String(gamedatas.map);
+
     // Initialize players first (creates the board DOM structure)
     players.init(gamedatas, this, this.bga);
-    
+
     // Then initialize tiles (requires board cells to exist)
     Tiles.createTilePool();
     Tiles.setTilePool(gamedatas.tiles ?? [], Tiles.getPoolSlotNode.bind(Tiles), addCustomTooltip);
-    
+
     // Setup board tiles for all players
     for (const playerId in gamedatas.players) {
       Tiles.setBoardTiles(playerId, gamedatas.tiles ?? [], addCustomTooltip);
     }
-    
+
     // Setup current player's hand
     const currentPlayerId = String(getCurrentPlayerId());
     const currentPlayerHand = document.getElementById(`hand-tiles-${currentPlayerId}`);
     if (currentPlayerHand && gamedatas.players[currentPlayerId]) {
       Tiles.setHand(currentPlayerHand, gamedatas.players[currentPlayerId].hand ?? [], addCustomTooltip);
     }
-    
+
     // Setup game notifications to handle (see "setupNotifications" method below)
     this.setupNotifications();
     overrideGamePrototype(this.bga.gameui);

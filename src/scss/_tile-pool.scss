@@ -1,0 +1,119 @@
+@use "variables" as *;
+
+// ─── Market / Tile Pool (top of play area) ──────────────────────────────────
+
+#tiles-pool-container {
+  position: relative;
+  height: $markerWidth;
+  width: $marketHeight;
+  zoom: 0.85;
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: $marketHeight;
+    width: $markerWidth;
+    height: $marketHeight;
+    background-image: url("img/market.jpg");
+    background-size: 100% 100%;
+    transform: rotate(90deg);
+    transform-origin: top left;
+  }
+
+  #tile-pool {
+    position: absolute;
+    display: grid;
+    grid-template-columns: 157px 54px;
+    grid-template-rows: repeat(6, 157px);
+    column-gap: 10px;
+    top: 78px;
+    left: 6px;
+
+    .pool-slot,
+    .pool-slot-strength {
+      grid-column: 1 / span 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      @for $slot from 1 through $marketSlotCount {
+        &[data-slot="#{$slot}"] {
+          grid-row: #{$slot} / span 1;
+        }
+      }
+    }
+
+    .pool-slot {
+      grid-column: 1 / span 1;
+    }
+    .pool-slot-strength {
+      grid-column: 2 / span 1;
+    }
+  }
+
+  // .sanctuary-tile-pool {
+  //   position: relative;
+  //   width: $marketHeight;
+  //   height: $boardDisplayWidth;
+  //   overflow: hidden;
+
+  //   // Overlay container spanning the whole market image. Slots inside are absolutely
+  //   // positioned so they stay glued to the outlines printed on market.jpg.
+  //   .tile-pool-tiles {
+  //     position: absolute;
+  //     inset: 0;
+  //   }
+
+  //   // One fixed slot per printed hex outline, matching the `pool-<n>` tile locations.
+  //   // An emptied slot keeps its place, so the remaining tiles never shift.
+  //   .pool-slot {
+  //     position: absolute;
+  //     width: $poolTileWidth;
+  //     height: $poolTileHeight;
+
+  //     // Default horizontal layout positions
+  //     top: $marketSlotTop;
+
+  //     @for $slot from 1 through $marketSlotCount {
+  //       &[data-slot="#{$slot}"] {
+  //         left: $marketFirstSlotLeft + ($slot - 1) * $marketSlotPitch;
+  //       }
+  //     }
+
+  //     // Vertical layout - slots need to be rotated and repositioned
+  //     .sanctuary-tile-pool-wrapper.tile-pool-layout-vertical & {
+  //       // Reset horizontal positioning
+  //       left: auto;
+  //       top: auto;
+  //       // Rotate each slot back to correct orientation
+  //       transform: rotate(-90deg);
+  //       transform-origin: top left;
+
+  //       @for $slot from 1 through $marketSlotCount {
+  //         &[data-slot="#{$slot}"] {
+  //           left: $marketSlotTop;
+  //           top: $marketFirstSlotLeft + ($slot - 1) * $marketSlotPitch;
+  //           transform: rotate(-90deg);
+  //           transform-origin: top left;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+
+  // Horizontal layout (default) - tiles in a row
+  #sanctuary-container.vertical & {
+    flex-direction: row;
+
+    .sanctuary-tile-pool {
+      position: relative;
+      width: $boardDisplayWidth;
+      height: $marketHeight;
+      background-image: url("img/market.jpg");
+      background-size: 100% 100%;
+      overflow: hidden;
+    }
+  }
+}

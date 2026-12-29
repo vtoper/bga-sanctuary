@@ -103,7 +103,7 @@ export class Animal {
 
     const playerId = getCurrentPlayerId();
     for (const cell of this.args.playableTiles[this.selectedTileId] ?? []) {
-      const node = players.getMapCellNode(playerId, cell.x, cell.y);
+      const node = Tiles.getMapCellNode(playerId, cell.x, cell.y);
       if (!node) {
         continue;
       }

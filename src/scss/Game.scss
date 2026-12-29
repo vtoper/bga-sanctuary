@@ -13,8 +13,10 @@
 @use "_variables";
 @use "_player-board";
 @use "_hand";
+@use "_tile-pool";
 @use "_tiles";
 @use "_action-cards";
+@use "_layout";
 
 html {
   background-image: url("img/wood_background.jpg");

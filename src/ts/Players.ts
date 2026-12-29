@@ -123,7 +123,7 @@ export class Players {
   // Icon groups matching PHP Icons::CONTINENTS_AND_TYPES_AND_HABITATS
   private static readonly ICON_GROUPS = [
     ['Africa', 'Europe', 'Asia', 'Americas', 'Australia'],
-    ['Bird', 'Predator', 'Herbivore', 'Bear', 'Reptile', 'Primate', 'PettingZoo'],
+    ['Bird', 'Predator', 'Herbivore', 'Reptile', 'Primate', 'PettingZoo'],
     ['Rock', 'Water', 'Forest', 'Undefined'],
   ];
 
@@ -208,7 +208,7 @@ export class Players {
    * Create the board (zoo map) of a player and insert it in the DOM.
    */
   private createPlayerBoard(player: SanctuaryPlayer) {
-    const playerBoardsElement = document.getElementById('game_play_area');
+    const playerBoardsElement = document.getElementById('player-boards-container');
     const boardNode = insertDivElement(playerBoardsElement, `player-board-${player.id}`, 'sanctuary-player-board');
     boardNode.insertAdjacentHTML(
       'beforeend',

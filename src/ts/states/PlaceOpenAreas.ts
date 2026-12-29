@@ -1,5 +1,5 @@
 import { Game } from '../Game';
-import { players } from '../Players';
+import { Tiles } from '../Tiles';
 import { onClick } from '../framework/event';
 import { clearPossible, getCurrentPlayerId, performAction } from '../framework/utils';
 
@@ -47,7 +47,7 @@ export class PlaceOpenAreas {
 
     const playerId = getCurrentPlayerId();
     for (const cell of this.args.locations) {
-      const node = players.getMapCellNode(playerId, cell.x, cell.y);
+      const node = Tiles.getMapCellNode(playerId, cell.x, cell.y);
       if (!node) {
         continue;
       }

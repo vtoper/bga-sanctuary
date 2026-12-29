@@ -1,39 +1,5 @@
 @use "variables" as *;
 
-// ─── Market / Tile Pool (top of play area) ──────────────────────────────────
-
-.sanctuary-tile-pool {
-  position: relative;
-  width: $boardDisplayWidth;
-  height: $marketHeight;
-  margin: 0 0 10px 0;
-  background-image: url("img/market.jpg");
-  background-size: 100% 100%;
-  overflow: hidden;
-}
-
-// Overlay container spanning the whole market image. Slots inside are absolutely
-// positioned so they stay glued to the outlines printed on market.jpg.
-.tile-pool-tiles {
-  position: absolute;
-  inset: 0;
-}
-
-// One fixed slot per printed hex outline, matching the `pool-<n>` tile locations.
-// An emptied slot keeps its place, so the remaining tiles never shift.
-.pool-slot {
-  position: absolute;
-  top: $marketSlotTop;
-  width: $poolTileWidth;
-  height: $poolTileHeight;
-
-  @for $slot from 1 through $marketSlotCount {
-    &[data-slot="#{$slot}"] {
-      left: $marketFirstSlotLeft + ($slot - 1) * $marketSlotPitch;
-    }
-  }
-}
-
 // Pool tiles are proper flat-top hexagons (wider than tall), same ratio as map cells
 .tile-pool-tiles .tile {
   width: $poolTileWidth;

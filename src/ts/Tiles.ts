@@ -32,7 +32,7 @@ function getTileType(tileId: string): string {
 }
 
 /**
- * Tile names are not sent by the server: they are derived from the tile id, 
+ * Tile names are not sent by the server: they are derived from the tile id,
  * eg B101_OutbackArea_N => Outback Area.
  */
 function getTileName(tile: SanctuaryTile): string {
@@ -87,32 +87,71 @@ function createTileNode(id: string, tile: SanctuaryTile): HTMLElement {
 }
 
 /**
- * Create the tile pool DOM structure (container and slots).
+ * Tile pool layout orientation type.
  */
-function createTilePool(gamePlayArea: HTMLElement | null): void {
-  if (!gamePlayArea) {
-    return;
-  }
-
-  const poolNode = createDivElement('tile-pool', 'sanctuary-tile-pool');
-  const slotsHtml = Array.from(
-    { length: MARKET_SLOT_COUNT },
-    (unused, index) => `<div id="pool-slot-${index + 1}" class="pool-slot" data-slot="${index + 1}"></div>`
-  ).join('');
-  poolNode.insertAdjacentHTML('beforeend', `<div class="tile-pool-tiles" id="tile-pool-tiles">${slotsHtml}</div>`);
-  // Prepend so market appears at top
-  gamePlayArea.insertBefore(poolNode, gamePlayArea.firstChild);
-}
+export type TilePoolLayout = 'horizontal' | 'vertical';
 
 export class Tiles {
   static readonly MARKET_SLOT_COUNT = MARKET_SLOT_COUNT;
 
   /**
-   * Create the tile pool DOM structure.
+   * Create the tile pool DOM structure with the specified layout.
+   * @param layout - 'horizontal' or 'vertical' layout
    */
   static createTilePool(): void {
-    const gamePlayArea = document.getElementById('game_play_area');
-    createTilePool(gamePlayArea);
+    const poolWrapper = document.getElementById('tiles-pool-container');
+    const poolNode = createDivElement('tile-pool', 'sanctuary-tile-pool');
+    let slotsHtml = '';
+    for (let i = 1; i <= MARKET_SLOT_COUNT; i++) {
+      slotsHtml += `<div id="pool-slot-${i}" class="pool-slot" data-slot="${i}"></div>`;
+      slotsHtml += `<div class="pool-slot-strength" data-slot="${i}">${i}</div>`;
+    }
+    poolNode.insertAdjacentHTML('beforeend', slotsHtml);
+    poolWrapper.appendChild(poolNode);
+  }
+
+  /**
+   * Set the tile pool layout orientation.
+   * @param layout - 'horizontal' or 'vertical' layout
+   */
+  static setTilePoolLayout(layout: TilePoolLayout): void {
+    const wrapper = document.querySelector('.sanctuary-tile-pool-wrapper');
+    if (!wrapper) {
+      return;
+    }
+
+    // Remove existing layout classes
+    wrapper.classList.remove('tile-pool-layout-horizontal', 'tile-pool-layout-vertical');
+
+    // Add the new layout class
+    wrapper.classList.add(`tile-pool-layout-${layout}`);
+  }
+
+  /**
+   * Get the current tile pool layout.
+   * @returns The current layout ('horizontal' or 'vertical')
+   */
+  static getTilePoolLayout(): TilePoolLayout {
+    const wrapper = document.querySelector('.sanctuary-tile-pool-wrapper') as HTMLElement | null;
+    if (!wrapper) {
+      return 'horizontal';
+    }
+
+    if (wrapper.classList.contains('tile-pool-layout-vertical')) {
+      return 'vertical';
+    }
+    return 'horizontal';
+  }
+
+  /**
+   * Toggle between horizontal and vertical layout.
+   * @returns The new layout
+   */
+  static toggleTilePoolLayout(): TilePoolLayout {
+    const currentLayout = this.getTilePoolLayout();
+    const newLayout = currentLayout === 'horizontal' ? 'vertical' : 'horizontal';
+    this.setTilePoolLayout(newLayout);
+    return newLayout;
   }
 
   /**
@@ -175,7 +214,11 @@ export class Tiles {
   /**
    * Setup a tile on a board cell. Styles the cell to represent the tile.
    */
-  static setupTileOnBoard(cell: HTMLElement, tile: SanctuaryTile, addTooltip: (element: HTMLElement, html: string) => void): void {
+  static setupTileOnBoard(
+    cell: HTMLElement,
+    tile: SanctuaryTile,
+    addTooltip: (element: HTMLElement, html: string) => void
+  ): void {
     const tileType = this.getTileType(tile.id);
     cell.classList.add('has-tile', `tile-${tileType}`);
     cell.dataset.id = tile.id;
@@ -201,7 +244,11 @@ export class Tiles {
   /**
    * Replace the content of a hand container with the given tiles.
    */
-  static setHand(handContainer: HTMLElement | null, tiles: SanctuaryTile[], addTooltip: (element: HTMLElement, html: string) => void): void {
+  static setHand(
+    handContainer: HTMLElement | null,
+    tiles: SanctuaryTile[],
+    addTooltip: (element: HTMLElement, html: string) => void
+  ): void {
     if (!handContainer) {
       return;
     }
@@ -217,7 +264,11 @@ export class Tiles {
   /**
    * Append tiles to a hand container.
    */
-  static addTilesToHand(handContainer: HTMLElement | null, tiles: SanctuaryTile[], addTooltip: (element: HTMLElement, html: string) => void): void {
+  static addTilesToHand(
+    handContainer: HTMLElement | null,
+    tiles: SanctuaryTile[],
+    addTooltip: (element: HTMLElement, html: string) => void
+  ): void {
     if (!handContainer) {
       return;
     }

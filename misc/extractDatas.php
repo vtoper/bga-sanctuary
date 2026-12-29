@@ -1,67 +1,175 @@
 <?php
 
-function clienttranslate($str)
-{
+// Script to extract tile data from PHP tile classes for Sanctuary
+// and save it as a JavaScript file
+
+// Mock clienttranslate function
+function clienttranslate($str) {
   return $str;
 }
-class APP_DbObject {}
 
-include_once '../modules/php/constants.inc.php';
-$swdNamespaceAutoload = function ($class) {
-  $classParts = explode('\\', $class);
-  if ($classParts[0] == 'ARK') {
-    array_shift($classParts);
-    $file = dirname(__FILE__) . '/../modules/php/' . implode(DIRECTORY_SEPARATOR, $classParts) . '.php';
-    if (file_exists($file)) {
-      require_once $file;
-    } else {
-      var_dump('Cannot find file : ' . $file);
-    }
-  }
-};
-spl_autoload_register($swdNamespaceAutoload, true, true);
+// Include the tile list
+include_once '../modules/php/Tiles/list.inc.php';
 
-function getCardInstance($id, $data = null)
-{
-  $t = explode('_', $id);
-  // First part before _ specify the type and the numbering
+// Function to get tile data by reading the class file
+function getTileData($tileId) {
+  $t = explode('_', $tileId);
   $prefixes = [
     'A' => 'Animals',
-    'S' => 'Sponsors',
+    'B' => 'Buildings',
     'P' => 'Projects',
-    'F' => 'FinalScoring',
+    'O' => 'OpenAreas',
   ];
-  $prefix = $prefixes[$t[0][0]];
-
-  $file = "../modules/php/Cards/$prefix/$id.php";
-  if (file_exists($file)) {
-    require_once $file;
-    $className = "\ARK\Cards\\$prefix\\$id";
-    return new $className($data);
-  } else {
+  
+  if (!isset($prefixes[$t[0][0]])) {
     return null;
   }
+  
+  $prefix = $prefixes[$t[0][0]];
+  $file = "../modules/php/Tiles/$prefix/$tileId.php";
+  
+  if (!file_exists($file)) {
+    return null;
+  }
+  
+  // Read the file and extract the properties
+  $content = file_get_contents($file);
+  
+  $data = [
+    'id' => $tileId,
+  ];
+  
+  // Extract name
+  if (preg_match('/\$this->name\s*=\s*clienttranslate\("([^"]*)"\)/', $content, $matches)) {
+    $data['name'] = $matches[1];
+  } elseif (preg_match("/\$this->name\s*=\s*'([^']*)'/", $content, $matches)) {
+    $data['name'] = $matches[1];
+  }
+  
+  // Extract appeal - can be a string or number
+  // Handle: $this->appeal = '2 per ' . Icons::PREDATOR;
+  // Or: $this->appeal = 3;
+  if (preg_match('/\$this->appeal\s*=\s*(\d+)/', $content, $matches)) {
+    $data['appeal'] = (int)$matches[1];
+  } elseif (preg_match('/\$this->appeal\s*=\s*[\'"]([^\'"]*)[\'"]\s*\.\s*Icons::([A-Z_]+)/', $content, $matches)) {
+    $data['appeal'] = $matches[1] . $matches[2];
+  } elseif (preg_match('/\$this->appeal\s*=\s*[\'"]([^\'"]*)[\'"]/', $content, $matches)) {
+    $data['appeal'] = $matches[1];
+  }
+  
+  // Extract strength
+  if (preg_match('/\$this->strength\s*=\s*(\d+)/', $content, $matches)) {
+    $data['strength'] = (int)$matches[1];
+  }
+  
+  // Extract gender
+  if (preg_match('/\$this->gender\s*=\s*[\'"](.*?)[\'"]/', $content, $matches)) {
+    $data['gender'] = $matches[1];
+  }
+  
+  // Extract pair
+  if (preg_match('/\$this->pair\s*=\s*[\'"](.*?)[\'"]/', $content, $matches)) {
+    $data['pair'] = $matches[1];
+  }
+  
+  // Extract categories as array
+  if (preg_match('/\$this->categories\s*=\s*\[([^\]]*)\]/', $content, $matches)) {
+    $categories = parseArrayString($matches[1]);
+    $data['categories'] = $categories;
+  }
+  
+  // Extract continents as array
+  if (preg_match('/\$this->continents\s*=\s*\[([^\]]*)\]/', $content, $matches)) {
+    $continents = parseArrayString($matches[1]);
+    $data['continents'] = $continents;
+  }
+  
+  // Extract effect as array
+  if (preg_match('/\$this->effect\s*=\s*\[([^\]]*)\]/', $content, $matches)) {
+    $effect = parseArrayString($matches[1]);
+    $data['effect'] = $effect;
+  }
+  
+  // Extract prerequisites (for Buildings)
+  if (preg_match('/\$this->prerequisites\s*=\s*\[([^\]]*)\]/', $content, $matches)) {
+    $prerequisites = parseAssociativeArrayString($matches[1]);
+    $data['prerequisites'] = $prerequisites;
+  }
+  
+  // Extract reduction (for Projects)
+  if (preg_match('/\$this->reduction\s*=\s*\[([^\]]*)\]/', $content, $matches)) {
+    $reduction = parseAssociativeArrayString($matches[1]);
+    $data['reduction'] = $reduction;
+  }
+  
+  // Determine type from prefix
+  $data['type'] = strtolower($prefix);
+  
+  return $data;
 }
 
-include_once '../modules/php/Cards/list.inc.php';
+// Helper function to parse array string like "Icons::ROCK, Icons::PREDATOR"
+function parseArrayString($str) {
+  $str = trim($str);
+  if ($str === '') {
+    return [];
+  }
+  
+  $items = explode(',', $str);
+  $result = [];
+  foreach ($items as $item) {
+    $item = trim($item);
+    // Remove Icons:: or other namespace prefixes
+    if (strpos($item, '::') !== false) {
+      $parts = explode('::', $item);
+      $item = end($parts);
+    }
+    $result[] = $item;
+  }
+  return $result;
+}
 
-$cards = [];
-foreach ($cardIds as $cardId) {
-  $card = getCardInstance($cardId);
-  if (!is_null($card)) {
-    $cards[$cardId] = $card->getStaticData();
+// Helper function to parse associative array like "Icons::AUSTRALIA => 2"
+function parseAssociativeArrayString($str) {
+  $str = trim($str);
+  if ($str === '') {
+    return (object)[];
+  }
+  
+  $pairs = explode(',', $str);
+  $result = [];
+  foreach ($pairs as $pair) {
+    $pair = trim($pair);
+    if (strpos($pair, '=>') !== false) {
+      $parts = explode('=>', $pair);
+      $key = trim($parts[0]);
+      $value = trim($parts[1]);
+      
+      // Remove namespace from key
+      if (strpos($key, '::') !== false) {
+        $keyParts = explode('::', $key);
+        $key = end($keyParts);
+      }
+      
+      $result[$key] = (int)$value;
+    }
+  }
+  return (object)$result;
+}
+
+// Extract tile data
+$tiles = [];
+foreach ($cardIds as $tileId) {
+  $tileData = getTileData($tileId);
+  if (!is_null($tileData)) {
+    $tiles[$tileId] = $tileData;
   }
 }
 
-$maps = [];
-foreach (array_merge(\ALL_MAPS, [9, 10, 11, 12, 13, 14, 'T1', '1a', '2a', '3a', '4a', '5a', '6a', '7a', '8a']) as $mapId) {
-  require_once "../modules/php/Maps/Map$mapId.php";
-  $className = '\ARK\Maps\Map' . $mapId;
-  $map = new $className(null);
-  $maps[$mapId] = $map->getUiData();
-}
-
-$fp = fopen('../modules/js/cardsData.js', 'w');
-fwrite($fp, 'const CARDS_DATA = ' . json_encode($cards) . ';');
-fwrite($fp, 'const MAPS_DATA = ' . json_encode($maps) . ';');
+// Save to JavaScript file
+$fp = fopen('../modules/js/tileDatas.js', 'w');
+fwrite($fp, 'const TILES_DATA = ' . json_encode($tiles, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';');
 fclose($fp);
+
+echo "Tile data extracted successfully. Total tiles: " . count($tiles) . "\n";
+echo "Saved to: ../modules/js/tileDatas.js\n";

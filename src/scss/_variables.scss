@@ -1,6 +1,7 @@
 // Target outer width for the game board — market image and map board share this width
 $boardDisplayWidth: 1000px;
-$marketHeight: 222px;
+$marketHeight: 228px;
+$markerWidth: 1024px;
 
 // Hex cell size scaled so map outer width = $boardDisplayWidth
 // Outer = $zooMapWidth + 2*10px (padding) + 2*4px (border) = $zooMapWidth + 28px
