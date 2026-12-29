@@ -38,7 +38,7 @@ export class Hunter {
 
   private makeAnimalTilesSelectable() {
     for (const cardId of this.args?.cardIds ?? []) {
-      const node = Tiles.getHandTileNode(cardId);
+      const node = Tiles.getTileLocation(cardId);
       if (!node) {
         continue;
       }

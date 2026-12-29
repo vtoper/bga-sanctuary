@@ -1,6 +1,5 @@
 import { Game } from '../Game';
 import { Tiles } from '../Tiles';
-import { onClick } from '../framework/event';
 import { clearPossible, getCurrentPlayerId, performAction } from '../framework/utils';
 
 export class PlaceOpenAreas {
@@ -45,19 +44,12 @@ export class PlaceOpenAreas {
       return;
     }
 
-    const playerId = getCurrentPlayerId();
-    for (const cell of this.args.locations) {
-      const node = Tiles.getMapCellNode(playerId, cell.x, cell.y);
-      if (!node) {
-        continue;
-      }
-
-      const locationKey = `${cell.x}_${cell.y}`;
-      if (locationKey === this.selectedLocation) {
-        node.classList.add('selected');
-      }
-      onClick(node, () => this.selectLocation(locationKey));
-    }
+    Tiles.makeCellsSelectable(
+      getCurrentPlayerId(),
+      this.args.locations,
+      (location) => this.selectLocation(location),
+      this.selectedLocation
+    );
   }
 
   private selectLocation(locationKey: string) {

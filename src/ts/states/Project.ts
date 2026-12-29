@@ -55,9 +55,8 @@ export class Project {
 
   private makeHandSelectable() {
     const currentPlayerId = String(getCurrentPlayerId());
-    const handContainer = document.getElementById(`hand-tiles-${currentPlayerId}`);
-    for (const tileId of Tiles.getHandTileIds(handContainer)) {
-      const node = Tiles.getHandTileNode(tileId);
+    for (const tileId of Tiles.getHandTileIds(currentPlayerId)) {
+      const node = Tiles.getTileLocation(tileId);
       if (!node) {
         continue;
       }
@@ -76,19 +75,12 @@ export class Project {
       return;
     }
 
-    const playerId = getCurrentPlayerId();
-    for (const cell of this.args.playableTiles[this.selectedTileId] ?? []) {
-      const node = Tiles.getMapCellNode(playerId, cell.x, cell.y);
-      if (!node) {
-        continue;
-      }
-
-      const locationKey = `${cell.x}_${cell.y}`;
-      if (locationKey === this.selectedLocation) {
-        node.classList.add('selected');
-      }
-      onClick(node, () => this.selectLocation(locationKey));
-    }
+    Tiles.makeCellsSelectable(
+      getCurrentPlayerId(),
+      this.args.playableTiles[this.selectedTileId] ?? [],
+      (location) => this.selectLocation(location),
+      this.selectedLocation
+    );
   }
 
   private selectProject(tileId: string | null) {

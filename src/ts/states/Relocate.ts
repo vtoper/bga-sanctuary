@@ -56,8 +56,6 @@ export class Relocate {
       return;
     }
 
-    const playerId = getCurrentPlayerId();
-
     // Get all tiles on the board
     this.args.playableCardsIds.forEach((tileId) => {
       const node = document.querySelector(`div[data-tile-id="${tileId}"]`);
@@ -79,19 +77,12 @@ export class Relocate {
       return;
     }
 
-    const playerId = getCurrentPlayerId();
-    for (const cell of this.args.playableTiles[this.selectedTileId] ?? []) {
-      const node = Tiles.getMapCellNode(playerId, cell.x, cell.y);
-      if (!node) {
-        continue;
-      }
-
-      const locationKey = `${cell.x}_${cell.y}`;
-      if (locationKey === this.selectedLocation) {
-        node.classList.add('selected');
-      }
-      onClick(node, () => this.selectLocation(locationKey));
-    }
+    Tiles.makeCellsSelectable(
+      getCurrentPlayerId(),
+      this.args.playableTiles[this.selectedTileId] ?? [],
+      (location) => this.selectLocation(location),
+      this.selectedLocation
+    );
   }
 
   private selectTile(tileId: string | null) {

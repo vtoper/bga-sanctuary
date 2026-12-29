@@ -43,7 +43,7 @@ export class TakeTile {
 
   private makePoolSelectable() {
     for (const cardId of this.args?.cardIds ?? []) {
-      const node = Tiles.getPoolTileNode(cardId);
+      const node = Tiles.getTileLocation(cardId);
       if (!node) {
         continue;
       }

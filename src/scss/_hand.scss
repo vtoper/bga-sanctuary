@@ -5,27 +5,8 @@
   width: $poolTileWidth;
   height: $poolTileHeight;
   box-sizing: border-box;
-  background-size: cover;
-  background-position: center;
   clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
   -webkit-clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
-
-  // Fallback colors by tile type (shown when image is missing)
-  &.tile-animal {
-    background-color: #6eb87b;
-  }
-  &.tile-building {
-    background-color: #c49a6c;
-  }
-  &.tile-project {
-    background-color: #7ba3c4;
-  }
-  &.tile-open-area {
-    background-color: #d9c9a3;
-  }
-  &.tile-unknown {
-    background-color: #b0b0b0;
-  }
 
   // No cursor by default — only when there is an active click handler
   &.selectable {
@@ -113,27 +94,8 @@
   box-sizing: border-box;
   width: $handTileWidth;
   height: $handTileHeight;
-  background-size: cover;
-  background-position: center;
   clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
   -webkit-clip-path: polygon(26.25% 2.5%, 73.75% 2.5%, 97.5% 50%, 73.75% 97.5%, 26.25% 97.5%, 2.5% 50%);
-
-  // Fallback colors by tile type
-  &.tile-animal {
-    background-color: #6eb87b;
-  }
-  &.tile-building {
-    background-color: #c49a6c;
-  }
-  &.tile-project {
-    background-color: #7ba3c4;
-  }
-  &.tile-open-area {
-    background-color: #d9c9a3;
-  }
-  &.tile-unknown {
-    background-color: #b0b0b0;
-  }
 
   &.selectable {
     cursor: pointer;

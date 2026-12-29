@@ -32,7 +32,6 @@ import { Relocate } from './states/Relocate';
 
 import { players } from './Players';
 import { Tiles } from './Tiles';
-import { addCustomTooltip } from './framework/utils';
 
 export class Game {
   bga: ExtendedBga;
@@ -108,18 +107,13 @@ export class Game {
 
     // Then initialize tiles (requires board cells to exist)
     Tiles.createTilePool();
-    Tiles.setTilePool(gamedatas.tiles ?? [], Tiles.getPoolSlotNode.bind(Tiles), addCustomTooltip);
-
-    // Setup board tiles for all players
-    for (const playerId in gamedatas.players) {
-      Tiles.setBoardTiles(playerId, gamedatas.tiles ?? [], addCustomTooltip);
-    }
+    Tiles.setupTiles(gamedatas.tiles);
 
     // Setup current player's hand
     const currentPlayerId = String(getCurrentPlayerId());
-    const currentPlayerHand = document.getElementById(`hand-tiles-${currentPlayerId}`);
-    if (currentPlayerHand && gamedatas.players[currentPlayerId]) {
-      Tiles.setHand(currentPlayerHand, gamedatas.players[currentPlayerId].hand ?? [], addCustomTooltip);
+    const hand = gamedatas.players[currentPlayerId].hand ?? [];
+    if (hand) {
+      Tiles.setHand(currentPlayerId, hand);
     }
 
     // Setup game notifications to handle (see "setupNotifications" method below)

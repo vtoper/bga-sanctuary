@@ -1,6 +1,6 @@
 import { players } from '../Players';
 import { Tiles } from '../Tiles';
-import { addCustomTooltip, getCurrentPlayerId } from '../framework/utils';
+import { getCurrentPlayerId } from '../framework/utils';
 
 /**
  * Handlers for the notifications sent by the engine framework (undo / restart turn).
@@ -21,15 +21,13 @@ export class FrameworkNotifications {
   async notif_refreshUI(args) {
     players.refreshUI(args.data);
     // Refresh tiles
-    Tiles.setTilePool(args.data.tiles ?? [], Tiles.getPoolSlotNode.bind(Tiles), addCustomTooltip);
     for (const playerId in args.data.players) {
       Tiles.clearPlayerMap(playerId);
-      Tiles.setBoardTiles(playerId, args.data.tiles ?? [], addCustomTooltip);
     }
+    Tiles.setupTiles(args.data.tiles ?? []);
     const currentPlayerId = String(getCurrentPlayerId());
-    const currentPlayerHand = document.getElementById(`hand-tiles-${currentPlayerId}`);
-    if (currentPlayerHand && args.data.players[currentPlayerId]) {
-      Tiles.setHand(currentPlayerHand, args.data.players[currentPlayerId].hand ?? [], addCustomTooltip);
+    if (args.data.players[currentPlayerId]) {
+      Tiles.setHand(currentPlayerId, args.data.players[currentPlayerId].hand ?? []);
     }
   }
 }

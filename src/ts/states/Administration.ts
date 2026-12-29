@@ -38,10 +38,9 @@ export class Administration {
 
   private makeHandSelectable() {
     const currentPlayerId = getCurrentPlayerId();
-    const handContainer = document.getElementById(`hand-tiles-${currentPlayerId}`);
-    const handTileIds = Tiles.getHandTileIds(handContainer);
+    const handTileIds = Tiles.getHandTileIds(currentPlayerId);
     for (const cardId of handTileIds) {
-      const node = Tiles.getHandTileNode(cardId);
+      const node = Tiles.getTileLocation(cardId);
       if (!node || !this.args?.cardIds.includes(cardId)) {
         continue;
       }

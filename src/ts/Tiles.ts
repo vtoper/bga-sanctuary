@@ -1,54 +1,8 @@
-import { createDivElement } from './framework/utils';
+import { addCustomTooltip, createDivElement, slide } from './framework/utils';
+import { onClick } from './framework/event';
 
 // Slots printed on img/market.jpg, locations `pool-1` … `pool-6` — see Tiles::fillPool
 const MARKET_SLOT_COUNT = 6;
-
-/**
- * Market slot (1-based) of a tile located in `pool-<n>`, null when it is not in the market.
- */
-function getPoolSlot(tile: SanctuaryTile): number | null {
-  if (!tile.location?.startsWith('pool-')) {
-    return null;
-  }
-
-  const slot = Number(tile.location.split('-')[1]);
-  return Number.isInteger(slot) && slot >= 1 && slot <= MARKET_SLOT_COUNT ? slot : null;
-}
-
-function getTileType(tileId: string): string {
-  const prefix = tileId.charAt(0).toUpperCase();
-  switch (prefix) {
-    case 'A':
-      return 'animal';
-    case 'B':
-      return 'building';
-    case 'P':
-      return 'project';
-    case 'O':
-      return 'open-area';
-    default:
-      return 'unknown';
-  }
-}
-
-/**
- * Tile names are not sent by the server: they are derived from the tile id,
- * eg B101_OutbackArea_N => Outback Area.
- */
-function getTileName(tile: SanctuaryTile): string {
-  const parts = tile.id.split('_');
-  if (parts.length > 1) {
-    parts.shift(); // numbering prefix, eg A001
-  }
-  if (parts.length > 1 && /^[MFN]$/.test(parts[parts.length - 1])) {
-    parts.pop(); // gender suffix
-  }
-
-  return parts
-    .join(' ')
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .trim();
-}
 
 // TODO: populate with effect descriptions for each tile ID
 const TILE_EFFECTS: Record<string, string> = {
@@ -57,34 +11,6 @@ const TILE_EFFECTS: Record<string, string> = {
   B101_OutbackArea_N: 'Australian themed area. Provides 2 Rock habitat cells for Australian animals.',
   P071_Hydrologist_N: 'Expert. Immediate: gain 3 Water habitat cells on your map.',
 };
-
-function buildTileTooltipHtml(tile: SanctuaryTile): string {
-  const tileType = getTileType(tile.id);
-  const tileName = getTileName(tile);
-  const effect = TILE_EFFECTS[tile.id] ?? _('Effect coming soon');
-  return `<div class="tile-tooltip">
-      <div class="tile-tooltip-image tile-${tileType}" data-id="${tile.id}"></div>
-      <div class="tile-tooltip-info">
-        <div class="tile-tooltip-name">${tileName}</div>
-        <div class="tile-tooltip-type">${tileType}</div>
-        <div class="tile-tooltip-effect">${effect}</div>
-      </div>
-    </div>`;
-}
-
-/**
- * Create a standard tile element (hex) with image background and type class.
- * Used for hand tiles, pool tiles, and can be adapted for map cells.
- */
-function createTileNode(id: string, tile: SanctuaryTile): HTMLElement {
-  const tileType = getTileType(tile.id);
-  const node = createDivElement(id, `tile tile-${tileType}`, {
-    id: tile.id,
-    tileId: tile.id,
-  });
-  node.title = getTileName(tile);
-  return node;
-}
 
 /**
  * Tile pool layout orientation type.
@@ -154,129 +80,131 @@ export class Tiles {
     return newLayout;
   }
 
-  /**
-   * Market slot (1-based) of a tile located in `pool-<n>`, null when it is not in the market.
-   */
   static getPoolSlot(tile: SanctuaryTile): number | null {
-    return getPoolSlot(tile);
+    if (!tile.location?.startsWith('pool-')) {
+      return null;
+    }
+
+    const slot = Number(tile.location.split('-')[1]);
+    return Number.isInteger(slot) && slot >= 1 && slot <= MARKET_SLOT_COUNT ? slot : null;
   }
 
-  /**
-   * Get tile type from its ID prefix.
-   */
   static getTileType(tileId: string): string {
-    return getTileType(tileId);
+    const prefix = tileId.charAt(0).toUpperCase();
+    switch (prefix) {
+      case 'A':
+        return 'animal';
+      case 'B':
+        return 'building';
+      case 'P':
+        return 'project';
+      case 'O':
+        return 'open-area';
+      default:
+        return 'unknown';
+    }
   }
 
   /**
    * Get display name from tile ID (eg B101_OutbackArea_N => Outback Area).
    */
   static getTileName(tile: SanctuaryTile): string {
-    return getTileName(tile);
+    const parts = tile.id.split('_');
+    if (parts.length > 1) {
+      parts.shift();
+    }
+    if (parts.length > 1 && /^[MFN]$/.test(parts[parts.length - 1])) {
+      parts.pop();
+    }
+
+    return parts
+      .join(' ')
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .trim();
   }
 
-  /**
-   * Create a standard tile DOM element (hex) with image background and type class.
-   * Used for hand tiles, pool tiles, and can be adapted for map cells.
-   */
-  static createTileNode(id: string, tile: SanctuaryTile): HTMLElement {
-    return createTileNode(id, tile);
-  }
-
-  /**
-   * Build HTML for tile tooltip.
-   */
-  static buildTileTooltipHtml(tile: SanctuaryTile): string {
-    return buildTileTooltipHtml(tile);
-  }
-
-  /**
-   * Get tile node from pool or hand by tile ID.
-   */
-  static getTileNode(tileId: string): HTMLElement | null {
-    return document.getElementById(`tile-${tileId}`);
-  }
-
-  /**
-   * Get pool tile node by tile ID.
-   */
-  static getPoolTileNode(tileId: string): HTMLElement | null {
-    return this.getTileNode(tileId);
-  }
-
-  /**
-   * Get hand tile node by tile ID.
-   */
-  static getHandTileNode(tileId: string): HTMLElement | null {
-    return this.getTileNode(tileId);
-  }
-
-  /**
-   * Setup a tile on a board cell. Styles the cell to represent the tile.
-   */
-  static setupTileOnBoard(
-    cell: HTMLElement,
-    tile: SanctuaryTile,
-    addTooltip: (element: HTMLElement, html: string) => void
-  ): void {
+  static buildTileHtml(tile: SanctuaryTile): string {
     const tileType = this.getTileType(tile.id);
-    cell.classList.add('has-tile', `tile-${tileType}`);
-    cell.dataset.id = tile.id;
-    cell.innerText = '';
-    addTooltip(cell, this.buildTileTooltipHtml(tile));
+    const tileName = this.getTileName(tile);
+    return `<div id="tile-${tile.id}" class="tile tile-${tileType}" data-id="${tile.id}" data-tile-id="${tile.id}" title="${tileName}">
+      <div class="tile-image tile-${tileType}" data-id="${tile.id}">
+        <div class="tile-name">${tileName}</div>
+      </div>
+    </div>`;
+  }
+
+  static buildTileTooltipHtml(tile: SanctuaryTile): string {
+    const tileType = this.getTileType(tile.id);
+    const tileName = this.getTileName(tile);
+    const effect = TILE_EFFECTS[tile.id] ?? _('Effect coming soon');
+    return `<div class="tile-tooltip">
+      <div class="tile-tooltip-image tile-${tileType}" data-id="${tile.id}"></div>
+      <div class="tile-tooltip-info">
+        <div class="tile-tooltip-name">${tileName}</div>
+        <div class="tile-tooltip-type">${tileType}</div>
+        <div class="tile-tooltip-effect">${effect}</div>
+      </div>
+    </div>`;
+  }
+
+  /**
+   * Add a tile to a container and register its tooltip.
+   */
+  static addTile(container: HTMLElement, tile: SanctuaryTile): HTMLElement {
+    console.log(tile, container);
+    container.insertAdjacentHTML('beforeend', this.buildTileHtml(tile));
+    const node = container.lastElementChild as HTMLElement;
+    addCustomTooltip(node, this.buildTileTooltipHtml(tile));
+    return node;
+  }
+
+  /**
+   * Get a tile's current DOM element by tile data or ID.
+   */
+  static getTileLocation(tileId: string): HTMLElement | null {
+    return document.getElementById(`tile-${tileId}`);
   }
 
   /**
    * Clear a tile from a board cell.
    */
   static clearTileFromBoard(cell: HTMLElement): void {
-    cell.classList.remove('has-tile', 'tile-animal', 'tile-building', 'tile-project', 'tile-open-area', 'tile-unknown');
-    delete cell.dataset.id;
+    cell.replaceChildren();
   }
 
   /**
-   * Create a hand tile DOM element.
+   * Get a player's hand container.
    */
-  static createHandTile(tile: SanctuaryTile): HTMLElement {
-    return this.createTileNode(`tile-${tile.id}`, tile);
+  private static getHandContainer(playerId: string | number): HTMLElement | null {
+    return document.getElementById(`hand-tiles-${playerId}`);
   }
 
   /**
-   * Replace the content of a hand container with the given tiles.
+   * Replace a player's hand with the given tiles.
    */
-  static setHand(
-    handContainer: HTMLElement | null,
-    tiles: SanctuaryTile[],
-    addTooltip: (element: HTMLElement, html: string) => void
-  ): void {
+  static setHand(playerId: string | number, tiles: SanctuaryTile[]): void {
+    const handContainer = this.getHandContainer(playerId);
     if (!handContainer) {
       return;
     }
 
     handContainer.innerHTML = '';
     for (const tile of tiles) {
-      const node = this.createHandTile(tile);
-      handContainer.appendChild(node);
-      addTooltip(node, this.buildTileTooltipHtml(tile));
+      this.addTile(handContainer, tile);
     }
   }
 
   /**
-   * Append tiles to a hand container.
+   * Append tiles to a player's hand.
    */
-  static addTilesToHand(
-    handContainer: HTMLElement | null,
-    tiles: SanctuaryTile[],
-    addTooltip: (element: HTMLElement, html: string) => void
-  ): void {
+  static addTilesToHand(playerId: string | number, tiles: SanctuaryTile[]): void {
+    const handContainer = this.getHandContainer(playerId);
     if (!handContainer) {
       return;
     }
 
     for (const tile of tiles) {
-      const node = this.createHandTile(tile);
-      handContainer.appendChild(node);
-      addTooltip(node, this.buildTileTooltipHtml(tile));
+      this.addTile(handContainer, tile);
     }
   }
 
@@ -285,14 +213,15 @@ export class Tiles {
    */
   static removePoolTiles(tileIds: string[]): void {
     for (const tileId of tileIds) {
-      this.getPoolTileNode(tileId)?.remove();
+      this.getTileLocation(tileId)?.remove();
     }
   }
 
   /**
    * Get IDs of all tiles in a hand container.
    */
-  static getHandTileIds(handContainer: HTMLElement | null): string[] {
+  static getHandTileIds(playerId: string | number): string[] {
+    const handContainer = this.getHandContainer(playerId);
     if (!handContainer) {
       return [];
     }
@@ -304,27 +233,13 @@ export class Tiles {
    * Remove tiles from a hand by their IDs (for a specific player's hand).
    */
   static removeHandTiles(playerId: string | number, tileIds: string[]): void {
-    const handContainer = document.getElementById(`hand-tiles-${playerId}`);
+    const handContainer = this.getHandContainer(playerId);
     if (!handContainer) {
       return;
     }
 
     for (const tileId of tileIds) {
-      this.getHandTileNode(tileId)?.remove();
-    }
-  }
-
-  /**
-   * Remove tiles from a hand container by their IDs (for a specific container).
-   */
-  static removeHandTilesFromContainer(handContainerId: string, tileIds: string[]): void {
-    const handContainer = document.getElementById(handContainerId);
-    if (!handContainer) {
-      return;
-    }
-
-    for (const tileId of tileIds) {
-      this.getHandTileNode(tileId)?.remove();
+      this.getTileLocation(tileId)?.remove();
     }
   }
 
@@ -334,27 +249,26 @@ export class Tiles {
    */
   static async takeTilesFromPool(
     tiles: SanctuaryTile[],
-    handContainerId: string | null,
-    slideFn: (from: string, to: string, options?: { destroy: boolean }) => Promise<void>,
+    playerId: string | number,
     playerBoardId?: string
   ): Promise<SanctuaryTile[]> {
     const movedTiles: SanctuaryTile[] = [];
-    const handContainer = handContainerId ? document.getElementById(handContainerId) : null;
+    const handContainer = this.getHandContainer(playerId);
 
     for (const tile of tiles) {
-      if (!this.getPoolTileNode(tile.id)) {
+      if (!this.getTileLocation(tile.id)) {
         continue;
       }
 
       if (!handContainer) {
         // Opponent: send tile towards player panel
         if (playerBoardId) {
-          await slideFn(`tile-${tile.id}`, playerBoardId, { destroy: true });
+          await slide(`tile-${tile.id}`, playerBoardId, { destroy: true });
         }
         continue;
       }
 
-      await slideFn(`tile-${tile.id}`, handContainer.id);
+      await slide(`tile-${tile.id}`, handContainer.id);
       movedTiles.push(tile);
     }
 
@@ -378,45 +292,34 @@ export class Tiles {
   /**
    * Fly a tile from the top bar to a map cell.
    */
-  static async slideTileFromTopBar(
-    tile: SanctuaryTile,
-    cell: HTMLElement,
-    slideFn: (from: string, to: string, options?: { destroy: boolean }) => Promise<void>
-  ): Promise<void> {
+  static async slideTileFromTopBar(tile: SanctuaryTile, cell: HTMLElement): Promise<void> {
     const origin = this.getTopBarPosition();
-    const flyingNode = this.createTileNode(`tile-${tile.id}`, tile);
+    const flyingNode = this.addTile(document.body, tile);
     flyingNode.style.position = 'fixed';
     flyingNode.style.zIndex = '1000';
     flyingNode.style.top = `${origin.top}px`;
-    document.body.appendChild(flyingNode);
     flyingNode.style.left = `${origin.centerX - flyingNode.offsetWidth / 2}px`;
 
-    await slideFn(flyingNode.id, cell.id, { destroy: true });
+    await slide(flyingNode.id, cell.id, { destroy: true });
   }
 
   /**
    * Play a tile from hand to a board cell.
    * Returns true if tile was successfully played.
    */
-  static async playTileFromHand(
-    tile: SanctuaryTile,
-    playerId: string | number,
-    slideFn: (from: string, to: string, options?: { destroy: boolean }) => Promise<void>,
-    slideFromTopBarFn: (tile: SanctuaryTile, cell: HTMLElement) => Promise<void>,
-    addTooltip: (element: HTMLElement, html: string) => void
-  ): Promise<boolean> {
+  static async playTileFromHand(tile: SanctuaryTile, playerId: string | number): Promise<boolean> {
     if (!tile) {
       return false;
     }
 
     const cell = this.getMapCellNode(playerId, tile.x, tile.y);
     if (cell) {
-      const handNode = this.getHandTileNode(tile.id);
-      await (handNode ? slideFn(handNode.id, cell.id, { destroy: true }) : slideFromTopBarFn(tile, cell));
+      const handNode = this.getTileLocation(tile.id);
+      await (handNode ? slide(handNode.id, cell.id, { destroy: true }) : this.slideTileFromTopBar(tile, cell));
     }
 
     this.removeHandTiles(playerId, [tile.id]);
-    this.setTileOnBoard(playerId, tile, addTooltip);
+    this.setTileOnBoard(playerId, tile);
 
     return true;
   }
@@ -424,43 +327,52 @@ export class Tiles {
   /**
    * Remove a tile from the board.
    */
-  static removeTileFromBoard(playerId: string | number, tileId: string): void {
-    const cell = document.querySelector(`#zoo-board-${playerId} .zoo-map-cell[data-id='${tileId}']`) as HTMLElement | null;
-    if (!cell) {
-      return;
-    }
-
-    this.clearMapCell(playerId, Number(cell.dataset.x), Number(cell.dataset.y));
+  static removeTileFromBoard(tileId: string): void {
+    this.getTileLocation(tileId)?.remove();
   }
 
   /**
    * Setup a tile on a player's board at its coordinates.
    */
-  static setTileOnBoard(
-    playerId: string | number,
-    tile: SanctuaryTile,
-    addTooltip: (element: HTMLElement, html: string) => void
-  ): void {
+  static setTileOnBoard(playerId: string | number, tile: SanctuaryTile): void {
     const cell = this.getMapCellNode(playerId, tile.x, tile.y);
     if (!cell) {
       return;
     }
 
-    this.setupTileOnBoard(cell, tile, addTooltip);
+    this.addTile(cell, tile);
   }
 
   /**
-   * Setup all board tiles for a player.
+   * Setup market and board tiles from the shared tile list.
    */
-  static setBoardTiles(
-    playerId: string | number,
-    tiles: SanctuaryTile[],
-    addTooltip: (element: HTMLElement, html: string) => void
-  ): void {
-    const playerTiles = tiles.filter((tile) => tile.location === 'board' && `${tile.pId}` === `${playerId}`);
+  static setupTiles(tiles: SanctuaryTile[]): void {
+    for (const tile of tiles) {
+      if (tile.location === 'board') {
+        this.setTileOnBoard(tile.pId, tile);
+      } else {
+        const slot = this.getPoolSlot(tile);
+        const slotNode = slot === null ? null : this.getPoolSlotNode(slot);
+        this.addTile(slotNode, tile);
+      }
+    }
+  }
 
-    for (const tile of playerTiles) {
-      this.setTileOnBoard(playerId, tile, addTooltip);
+  static makeCellsSelectable(
+    playerId: string | number,
+    cells: SanctuaryCell[],
+    callback: (location: string) => void,
+    selectedLocation: string | null = null
+  ): void {
+    for (const cell of cells) {
+      const node = this.getMapCellNode(playerId, cell.x, cell.y);
+      if (!node) {
+        continue;
+      }
+
+      const location = `${cell.x}_${cell.y}`;
+      node.classList.toggle('selected', location === selectedLocation);
+      onClick(node, () => callback(location));
     }
   }
 
@@ -501,43 +413,5 @@ export class Tiles {
     const cell = this.getMapCellNode(playerId, x, y);
     if (!cell) return;
     this.clearTileFromBoard(cell);
-  }
-
-  /**
-   * Get hand count increment for a player.
-   */
-  static incHandCount(playerId: string | number, delta: number): void {
-    // This is now handled by the game state, not by Tiles
-    // The actual counter update is managed by the Players class
-    // This method is kept for compatibility with notifications
-  }
-
-  /**
-   * Setup tiles in the market pool.
-   */
-  static setTilePool(
-    tiles: SanctuaryTile[],
-    getSlotNode: (slot: number) => HTMLElement | null,
-    addTooltip: (element: HTMLElement, html: string) => void,
-    marketSlotCount: number = this.MARKET_SLOT_COUNT
-  ): void {
-    for (let slot = 1; slot <= marketSlotCount; slot++) {
-      const slotNode = getSlotNode(slot);
-      if (slotNode) {
-        slotNode.innerHTML = '';
-      }
-    }
-
-    for (const tile of tiles) {
-      const slot = this.getPoolSlot(tile);
-      const slotNode = slot === null ? null : getSlotNode(slot);
-      if (!slotNode) {
-        continue;
-      }
-
-      const node = this.createTileNode(`tile-${tile.id}`, tile);
-      slotNode.appendChild(node);
-      addTooltip(node, this.buildTileTooltipHtml(tile));
-    }
   }
 }
