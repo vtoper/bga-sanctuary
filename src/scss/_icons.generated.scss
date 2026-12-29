@@ -1,0 +1,226 @@
+@mixin icon-marker-upgrade-tiles {
+  background-image: url("img/icons.png");
+  background-size: 146.892139% auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+  aspect-ratio: 1094/408;
+}
+
+@mixin icon-marker-upgrade-projects {
+  background-image: url("img/icons.png");
+  background-size: 146.892139% auto;
+  background-position: 0% 33.333333%;
+  background-repeat: no-repeat;
+  aspect-ratio: 1094/408;
+}
+
+@mixin icon-marker-upgrade-objective {
+  background-image: url("img/icons.png");
+  background-size: 146.892139% auto;
+  background-position: 0% 66.666667%;
+  background-repeat: no-repeat;
+  aspect-ratio: 1094/408;
+}
+
+@mixin icon-marker-upgrade-animals {
+  background-image: url("img/icons.png");
+  background-size: 146.892139% auto;
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  aspect-ratio: 1094/408;
+}
+
+@mixin icon-draw-keep {
+  background-image: url("img/icons.png");
+  background-size: 918.285714% auto;
+  background-position: 76.815642% 0%;
+  background-repeat: no-repeat;
+  aspect-ratio: 175/98;
+}
+
+@mixin icon-small {
+  background-image: url("img/icons.png");
+  background-size: 979.878049% auto;
+  background-position: 76.230076% 6.933333%;
+  background-repeat: no-repeat;
+  aspect-ratio: 164/150;
+}
+
+@mixin icon-large {
+  background-image: url("img/icons.png");
+  background-size: 979.878049% auto;
+  background-position: 88.011088% 6.933333%;
+  background-repeat: no-repeat;
+  aspect-ratio: 164/150;
+}
+
+@mixin icon-building {
+  background-image: url("img/icons.png");
+  background-size: 1245.736434% auto;
+  background-position: 97.428958% 6.762029%;
+  background-repeat: no-repeat;
+  aspect-ratio: 129/112;
+}
+
+@mixin icon-snap {
+  background-image: url("img/icons.png");
+  background-size: 1245.736434% auto;
+  background-position: 74.424899% 16.905072%;
+  background-repeat: no-repeat;
+  aspect-ratio: 129/112;
+}
+
+@mixin icon-animal {
+  background-image: url("img/icons.png");
+  background-size: 1245.736434% auto;
+  background-position: 83.558863% 16.905072%;
+  background-repeat: no-repeat;
+  aspect-ratio: 129/112;
+}
+
+@mixin icon-open-area {
+  background-image: url("img/icons.png");
+  background-size: 1245.736434% auto;
+  background-position: 92.692828% 16.905072%;
+  background-repeat: no-repeat;
+  aspect-ratio: 129/112;
+}
+
+@mixin icon-draw-tiles {
+  background-image: url("img/icons.png");
+  background-size: 1487.962963% auto;
+  background-position: 73.382255% 27.04115%;
+  background-repeat: no-repeat;
+  aspect-ratio: 108/119;
+}
+
+@mixin icon-appeal {
+  background-image: url("img/icons.png");
+  background-size: 1765.934066% auto;
+  background-position: 80.079156% 27.023499%;
+  background-repeat: no-repeat;
+  aspect-ratio: 91/118;
+}
+
+@mixin icon-strength {
+  background-image: url("img/icons.png");
+  background-size: 1361.864407% auto;
+  background-position: 88.045668% 27.023499%;
+  background-repeat: no-repeat;
+  aspect-ratio: 118/118;
+}
+
+@mixin icon-undefined {
+  background-image: url("img/icons.png");
+  background-size: 1422.123894% auto;
+  background-position: 96.05087% 26.935589%;
+  background-repeat: no-repeat;
+  aspect-ratio: 113/113;
+}
+
+@mixin icon-clever {
+  background-image: url("img/icons.png");
+  background-size: 1575.490196% auto;
+  background-position: 100% 16.828479%;
+  background-repeat: no-repeat;
+  aspect-ratio: 102/105;
+}
+
+@mixin icon-conservation-marker {
+  background-image: url("img/icons.png");
+  background-size: 2034.177215% auto;
+  background-position: 83.835079% 0%;
+  background-repeat: no-repeat;
+  aspect-ratio: 79/89;
+}
+
+@mixin icon-immediate {
+  background-image: url("img/icons.png");
+  background-size: 5356.666667% auto;
+  background-position: 86.620165% 0%;
+  background-repeat: no-repeat;
+  aspect-ratio: 30/68;
+}
+
+@mixin icon-all-colors {
+  background-image: url("img/icons.png");
+  background-size: 3279.591837% auto;
+  background-position: 89.987163% 0%;
+  background-repeat: no-repeat;
+  aspect-ratio: 49/49;
+}
+.icon-marker-upgrade-tiles {
+  @include icon-marker-upgrade-tiles;
+}
+
+.icon-marker-upgrade-projects {
+  @include icon-marker-upgrade-projects;
+}
+
+.icon-marker-upgrade-objective {
+  @include icon-marker-upgrade-objective;
+}
+
+.icon-marker-upgrade-animals {
+  @include icon-marker-upgrade-animals;
+}
+
+.icon-draw-keep {
+  @include icon-draw-keep;
+}
+
+.icon-small {
+  @include icon-small;
+}
+
+.icon-large {
+  @include icon-large;
+}
+
+.icon-building {
+  @include icon-building;
+}
+
+.icon-snap {
+  @include icon-snap;
+}
+
+.icon-animal {
+  @include icon-animal;
+}
+
+.icon-open-area {
+  @include icon-open-area;
+}
+
+.icon-draw-tiles {
+  @include icon-draw-tiles;
+}
+
+.icon-appeal {
+  @include icon-appeal;
+}
+
+.icon-strength {
+  @include icon-strength;
+}
+
+.icon-undefined {
+  @include icon-undefined;
+}
+
+.icon-clever {
+  @include icon-clever;
+}
+
+.icon-conservation-marker {
+  @include icon-conservation-marker;
+}
+
+.icon-immediate {
+  @include icon-immediate;
+}
+
+.icon-all-colors {
+  @include icon-all-colors;
+}
