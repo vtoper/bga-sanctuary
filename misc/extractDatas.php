@@ -166,10 +166,10 @@ foreach ($cardIds as $tileId) {
   }
 }
 
-// Save to JavaScript file
-$fp = fopen('../modules/js/tileDatas.js', 'w');
-fwrite($fp, 'const TILES_DATA = ' . json_encode($tiles, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';');
+// Save to TypeScript file
+$fp = fopen('../src/ts/tileDatas.ts', 'w');
+fwrite($fp, 'export const TILES_DATA = ' . json_encode($tiles, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';');
 fclose($fp);
 
 echo "Tile data extracted successfully. Total tiles: " . count($tiles) . "\n";
-echo "Saved to: ../modules/js/tileDatas.js\n";
+echo "Saved to: ../src/ts/tileDatas.ts\n";

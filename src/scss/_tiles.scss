@@ -149,6 +149,10 @@ $tileHeight: #{$tileWidth * 0.86602540378}; // sqrt(3)/2 ≈ 0.86602540378
   }
 }
 
+.tile-tooltip {
+  --tileScale: 0.6;
+}
+
 .tile {
   --tileWidth: #{$tileWidth};
   --tileHeight: #{$tileHeight};
@@ -214,6 +218,34 @@ $tileHeight: #{$tileWidth * 0.86602540378}; // sqrt(3)/2 ≈ 0.86602540378
       color: black;
       font-size: 18px;
       overflow-wrap: anywhere;
+    }
+  }
+
+  &.tile-building .tile-inner .tile-name {
+    color: white;
+  }
+
+  &.tile-open-area .tile-inner {
+    .tile-image {
+      background-image: url("img/tiles/openArea.jpg");
+    }
+
+    .tile-name {
+      display: none;
+    }
+  }
+
+  &.tile-starting {
+    background: transparent;
+
+    .tile-inner {
+      .tile-image {
+        display: none;
+      }
+
+      .tile-name {
+        display: none;
+      }
     }
   }
 }

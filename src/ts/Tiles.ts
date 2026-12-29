@@ -1,5 +1,6 @@
 import { addCustomTooltip, createDivElement, slide } from './framework/utils';
 import { onClick } from './framework/event';
+import { TILES_DATA } from './tileDatas';
 
 // Slots printed on img/market.jpg, locations `pool-1` … `pool-6` — see Tiles::fillPool
 const MARKET_SLOT_COUNT = 6;
@@ -100,21 +101,34 @@ export class Tiles {
         return 'project';
       case 'O':
         return 'open-area';
+      case 'S':
+        return 'starting';
       default:
         return 'unknown';
     }
   }
 
   /**
-   * Get display name from tile ID (eg B101_OutbackArea_N => Outback Area).
+   * Get display name from tile ID using TILES_DATA or fallback to derived name.
    */
   static getTileName(tile: SanctuaryTile): string {
+    const tileType = this.getTileType(tile.id);
+    if (tileType == 'open-area') return _('Open Area');
+    if (tileType == 'starting') return _('Starting tile');
+
+    // Try to get name from TILES_DATA
+    const tileData = TILES_DATA[tile.id];
+    if (tileData && tileData.name) {
+      return tileData.name;
+    }
+
+    // Fallback to derived name from ID (eg B101_OutbackArea_N => Outback Area)
     const parts = tile.id.split('_');
     if (parts.length > 1) {
-      parts.shift();
+      parts.shift(); // Remove numbering prefix, eg A001
     }
     if (parts.length > 1 && /^[MFN]$/.test(parts[parts.length - 1])) {
-      parts.pop();
+      parts.pop(); // Remove gender suffix
     }
 
     return parts
@@ -123,10 +137,11 @@ export class Tiles {
       .trim();
   }
 
-  static buildTileHtml(tile: SanctuaryTile): string {
+  static buildTileHtml(tile: SanctuaryTile, prefix: string = ''): string {
     const tileType = this.getTileType(tile.id);
     const tileName = this.getTileName(tile);
-    return `<div id="tile-${tile.id}" class="tile tile-${tileType}" data-id="${tile.id}" data-tile-id="${tile.id}" title="${tileName}">
+
+    return `<div id="tile-${prefix + tile.id}" class="tile tile-${tileType}" data-id="${tile.id}" data-tile-id="${tile.id}" title="${tileName}">
       <div class="tile-inner">
         <div class="tile-image tile-${tileType}" data-id="${tile.id}"></div>
         <div class="tile-name">${tileName}</div>
@@ -137,23 +152,70 @@ export class Tiles {
   static buildTileTooltipHtml(tile: SanctuaryTile): string {
     const tileType = this.getTileType(tile.id);
     const tileName = this.getTileName(tile);
-    const effect = TILE_EFFECTS[tile.id] ?? _('Effect coming soon');
+    
+    // Try to get appeal/description from TILES_DATA
+    const tileData = TILES_DATA[tile.id];
+    let appealText = '';
+    let effectText = TILE_EFFECTS[tile.id] ?? '';
+    
+    if (tileData) {
+      // Use appeal if it's a simple number
+      if (typeof tileData.appeal === 'number') {
+        appealText = `${_('Appeal')}: ${tileData.appeal}`;
+      } else if (typeof tileData.appeal === 'string') {
+        appealText = tileData.appeal;
+      }
+      
+      // Use effect array if available
+      if (tileData.effect && tileData.effect.length > 0) {
+        effectText = tileData.effect.join(', ');
+      }
+    }
+    
+    // Fallback for effect
+    if (!effectText && !appealText) {
+      effectText = _('Effect coming soon');
+    }
+    
+    // Build the tooltip content
+    const tooltipContent = effectText ? `<div class="tile-tooltip-effect">${effectText}</div>` : '';
+    const appealContent = appealText && effectText ? `<div class="tile-tooltip-appeal">${appealText}</div>` : '';
+    
     return `<div class="tile-tooltip">
-      <div class="tile-tooltip-image tile-${tileType}" data-id="${tile.id}"></div>
+      <div class="tile-tooltip-tile">${this.buildTileHtml(tile, 'prefix-')}</div>
       <div class="tile-tooltip-info">
         <div class="tile-tooltip-name">${tileName}</div>
         <div class="tile-tooltip-type">${tileType}</div>
-        <div class="tile-tooltip-effect">${effect}</div>
+        ${appealContent}
+        ${tooltipContent}
       </div>
     </div>`;
   }
 
   /**
-   * Add a tile to a container and register its tooltip.
+   * Get the appropriate container for a tile based on its location.
    */
-  static addTile(container: HTMLElement, tile: SanctuaryTile): HTMLElement {
-    container.insertAdjacentHTML('beforeend', this.buildTileHtml(tile));
-    const node = container.lastElementChild as HTMLElement;
+  static getTileContainer(tile: SanctuaryTile): HTMLElement | null {
+    if (tile.location === 'board') {
+      return this.getMapCellNode(tile.pId, tile.x, tile.y);
+    }
+
+    const slot = this.getPoolSlot(tile);
+    if (slot !== null) {
+      return this.getPoolSlotNode(slot);
+    }
+
+    return $('tiles-default-container');
+  }
+
+  /**
+   * Add a tile to a container and register its tooltip.
+   * If container is not provided, automatically determines the correct container.
+   */
+  static addTile(tile: SanctuaryTile, container?: HTMLElement): HTMLElement | null {
+    const targetContainer = container ?? this.getTileContainer(tile);
+    targetContainer.insertAdjacentHTML('beforeend', this.buildTileHtml(tile));
+    const node = this.getTile(tile.id);
     addCustomTooltip(node, this.buildTileTooltipHtml(tile));
     return node;
   }
@@ -190,7 +252,7 @@ export class Tiles {
 
     handContainer.innerHTML = '';
     for (const tile of tiles) {
-      this.addTile(handContainer, tile);
+      this.addTile(tile, handContainer);
     }
   }
 
@@ -204,7 +266,7 @@ export class Tiles {
     }
 
     for (const tile of tiles) {
-      this.addTile(handContainer, tile);
+      this.addTile(tile, handContainer);
     }
   }
 
@@ -294,7 +356,10 @@ export class Tiles {
    */
   static async slideTileFromTopBar(tile: SanctuaryTile, cell: HTMLElement): Promise<void> {
     const origin = this.getTopBarPosition();
-    const flyingNode = this.addTile(document.body, tile);
+    const flyingNode = this.addTile(tile, document.body);
+    if (!flyingNode) {
+      return;
+    }
     flyingNode.style.position = 'fixed';
     flyingNode.style.zIndex = '1000';
     flyingNode.style.top = `${origin.top}px`;
@@ -319,7 +384,7 @@ export class Tiles {
     }
 
     this.removeHandTiles(playerId, [tile.id]);
-    this.setTileOnBoard(playerId, tile);
+    this.addTile(tile);
 
     return true;
   }
@@ -332,30 +397,11 @@ export class Tiles {
   }
 
   /**
-   * Setup a tile on a player's board at its coordinates.
-   */
-  static setTileOnBoard(playerId: string | number, tile: SanctuaryTile): void {
-    const cell = this.getMapCellNode(playerId, tile.x, tile.y);
-    if (!cell) {
-      return;
-    }
-
-    this.addTile(cell, tile);
-  }
-
-  /**
    * Setup market and board tiles from the shared tile list.
    */
   static setupTiles(tiles: SanctuaryTile[]): void {
     for (const tile of tiles) {
-      if (tile.location === 'board') {
-        this.setTileOnBoard(tile.pId, tile);
-      } else if (this.getPoolSlot(tile) !== null) {
-        const slotNode = this.getPoolSlotNode(this.getPoolSlot(tile));
-        this.addTile(slotNode, tile);
-      } else {
-        this.addTile($('tiles-default-container'), tile);
-      }
+      this.addTile(tile);
     }
   }
 
