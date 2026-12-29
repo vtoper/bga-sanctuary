@@ -1,3 +1,7 @@
+:root {
+  --tileScale: 0.5;
+}
+
 // Target outer width for the game board — market image and map board share this width
 $boardDisplayWidth: 1000px;
 $marketHeight: 228px;

@@ -56,7 +56,7 @@ export class Building {
   private makeHandSelectable() {
     const currentPlayerId = String(getCurrentPlayerId());
     for (const tileId of Tiles.getHandTileIds(currentPlayerId)) {
-      const node = Tiles.getTileLocation(tileId);
+      const node = Tiles.getTile(tileId);
       if (!node) {
         continue;
       }

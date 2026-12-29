@@ -11,6 +11,7 @@
   border: 3px solid #503f3f;
   border-radius: 7px;
   box-shadow: 1px 1px 5px #000000a3;
+  --tileScale: 0.4;
 
   &::before {
     content: "";
@@ -30,7 +31,7 @@
   #tile-pool {
     position: absolute;
     display: grid;
-    grid-template-columns: 157px 54px;
+    grid-template-columns: 161px 54px;
     grid-template-rows: repeat(6, 157px);
     column-gap: 10px;
     top: 78px;

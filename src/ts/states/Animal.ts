@@ -75,7 +75,7 @@ export class Animal {
     const requiredOpenAreas = this.getRequiredOpenAreas().length;
 
     for (const tileId of Tiles.getHandTileIds(currentPlayerId)) {
-      const node = Tiles.getTileLocation(tileId);
+      const node = Tiles.getTile(tileId);
       if (!node) {
         continue;
       }

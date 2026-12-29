@@ -43,7 +43,7 @@ export class TakeTile {
 
   private makePoolSelectable() {
     for (const cardId of this.args?.cardIds ?? []) {
-      const node = Tiles.getTileLocation(cardId);
+      const node = Tiles.getTile(cardId);
       if (!node) {
         continue;
       }
@@ -72,7 +72,7 @@ export class TakeTile {
     this.bga.statusBar.addActionButton(
       `${_('Take tile')} (${this.selectedCardIds.length}/${required})`,
       () => performAction('actTakeTile', { cardIds: JSON.stringify(this.selectedCardIds) }),
-      { disabled: this.selectedCardIds.length !== required },
+      { disabled: this.selectedCardIds.length !== required }
     );
   }
 }

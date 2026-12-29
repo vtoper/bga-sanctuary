@@ -38,7 +38,7 @@ export class Hunter {
 
   private makeAnimalTilesSelectable() {
     for (const cardId of this.args?.cardIds ?? []) {
-      const node = Tiles.getTileLocation(cardId);
+      const node = Tiles.getTile(cardId);
       if (!node) {
         continue;
       }
@@ -58,7 +58,7 @@ export class Hunter {
     this.bga.statusBar.addActionButton(
       _('Keep Animal'),
       () => performAction('actHunter', { cardIds: JSON.stringify([this.selectedCardId]) }),
-      { disabled: this.selectedCardId === null },
+      { disabled: this.selectedCardId === null }
     );
   }
 }

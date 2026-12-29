@@ -136,31 +136,83 @@ $sanctuaryTiles: (
   "B135_Statue_N"
 );
 
+// Tile dimensions for perfect flat hexagon: height = width * sqrt(3) / 2
+$tileWidth: 400px;
+$tileHeight: #{$tileWidth * 0.86602540378}; // sqrt(3)/2 ≈ 0.86602540378
+
+#tiles-default-container {
+  --tileScale: 1;
+  display: flex;
+  flex-wrap: wrap;
+  .tile {
+    margin: 5px;
+  }
+}
+
 .tile {
-  width: 200px;
-  height: 145px;
+  --tileWidth: #{$tileWidth};
+  --tileHeight: #{$tileHeight};
 
-  .tile-image {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
+  // Gap between outer and inner hexagons (fixed 2px regardless of scale)
+  --gap: 6px;
 
-    @each $tileId in $sanctuaryTiles {
-      &[data-id="#{$tileId}"] {
-        background-image: url("img/tiles/#{$tileId}.jpg");
+  // Hexagon clip paths using absolute pixels for fixed gap
+  // Outer: standard flat hexagon spanning full width/height
+  --hexClipOuter: polygon(0% 50%, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%);
+  // Inner: inset by --gap to create consistent border
+  // Horizontal inset percentage: var(--gap) / var(--tileWidth) * 100%
+  // Vertical inset percentage: var(--gap) / var(--tileHeight) * 100%
+  --hexGapPctX: calc(var(--gap) / var(--tileWidth) * 100%);
+  --hexGapPctY: calc(var(--gap) / var(--tileHeight) * 100%);
+  --hexClipInner: polygon(
+    calc(0% + var(--hexGapPctX)) 50%,
+    calc(25% + var(--hexGapPctX) * 0.5) calc(0% + var(--hexGapPctY)),
+    calc(75% - var(--hexGapPctX) * 0.5) calc(0% + var(--hexGapPctY)),
+    calc(100% - var(--hexGapPctX)) 50%,
+    calc(75% - var(--hexGapPctX) * 0.5) calc(100% - var(--hexGapPctY)),
+    calc(25% + var(--hexGapPctX) * 0.5) calc(100% - var(--hexGapPctY))
+  );
+
+  width: calc(var(--tileWidth) * var(--tileScale));
+  height: calc(var(--tileHeight) * var(--tileScale));
+  position: relative;
+  clip-path: var(--hexClipOuter);
+  background: black;
+
+  .tile-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--tileWidth);
+    height: var(--tileHeight);
+    transform: scale(var(--tileScale));
+    transform-origin: top left;
+    clip-path: var(--hexClipInner);
+
+    .tile-image {
+      position: absolute;
+      top: -22px;
+      left: -7px;
+      bottom: -22px;
+      right: -7px;
+      background-size: cover;
+      background-position: center;
+
+      @each $tileId in $sanctuaryTiles {
+        &[data-id="#{$tileId}"] {
+          background-image: url("img/tiles/#{$tileId}.jpg");
+        }
       }
     }
 
     .tile-name {
-      padding: 3px 5px;
-      background: rgba(0, 0, 0, 0.65);
-      color: white;
-      font-size: 11px;
-      font-weight: bold;
-      line-height: 1.1;
+      position: absolute;
+      bottom: 27px;
+      left: 0;
+      right: 0;
       text-align: center;
+      color: black;
+      font-size: 18px;
       overflow-wrap: anywhere;
     }
   }

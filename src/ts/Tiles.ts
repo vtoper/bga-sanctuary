@@ -127,7 +127,8 @@ export class Tiles {
     const tileType = this.getTileType(tile.id);
     const tileName = this.getTileName(tile);
     return `<div id="tile-${tile.id}" class="tile tile-${tileType}" data-id="${tile.id}" data-tile-id="${tile.id}" title="${tileName}">
-      <div class="tile-image tile-${tileType}" data-id="${tile.id}">
+      <div class="tile-inner">
+        <div class="tile-image tile-${tileType}" data-id="${tile.id}"></div>
         <div class="tile-name">${tileName}</div>
       </div>
     </div>`;
@@ -151,7 +152,6 @@ export class Tiles {
    * Add a tile to a container and register its tooltip.
    */
   static addTile(container: HTMLElement, tile: SanctuaryTile): HTMLElement {
-    console.log(tile, container);
     container.insertAdjacentHTML('beforeend', this.buildTileHtml(tile));
     const node = container.lastElementChild as HTMLElement;
     addCustomTooltip(node, this.buildTileTooltipHtml(tile));
@@ -161,7 +161,7 @@ export class Tiles {
   /**
    * Get a tile's current DOM element by tile data or ID.
    */
-  static getTileLocation(tileId: string): HTMLElement | null {
+  static getTile(tileId: string): HTMLElement | null {
     return document.getElementById(`tile-${tileId}`);
   }
 
@@ -213,7 +213,7 @@ export class Tiles {
    */
   static removePoolTiles(tileIds: string[]): void {
     for (const tileId of tileIds) {
-      this.getTileLocation(tileId)?.remove();
+      this.getTile(tileId)?.remove();
     }
   }
 
@@ -239,7 +239,7 @@ export class Tiles {
     }
 
     for (const tileId of tileIds) {
-      this.getTileLocation(tileId)?.remove();
+      this.getTile(tileId)?.remove();
     }
   }
 
@@ -256,7 +256,7 @@ export class Tiles {
     const handContainer = this.getHandContainer(playerId);
 
     for (const tile of tiles) {
-      if (!this.getTileLocation(tile.id)) {
+      if (!this.getTile(tile.id)) {
         continue;
       }
 
@@ -314,7 +314,7 @@ export class Tiles {
 
     const cell = this.getMapCellNode(playerId, tile.x, tile.y);
     if (cell) {
-      const handNode = this.getTileLocation(tile.id);
+      const handNode = this.getTile(tile.id);
       await (handNode ? slide(handNode.id, cell.id, { destroy: true }) : this.slideTileFromTopBar(tile, cell));
     }
 
@@ -328,7 +328,7 @@ export class Tiles {
    * Remove a tile from the board.
    */
   static removeTileFromBoard(tileId: string): void {
-    this.getTileLocation(tileId)?.remove();
+    this.getTile(tileId)?.remove();
   }
 
   /**
@@ -350,10 +350,11 @@ export class Tiles {
     for (const tile of tiles) {
       if (tile.location === 'board') {
         this.setTileOnBoard(tile.pId, tile);
-      } else {
-        const slot = this.getPoolSlot(tile);
-        const slotNode = slot === null ? null : this.getPoolSlotNode(slot);
+      } else if (this.getPoolSlot(tile) !== null) {
+        const slotNode = this.getPoolSlotNode(this.getPoolSlot(tile));
         this.addTile(slotNode, tile);
+      } else {
+        this.addTile($('tiles-default-container'), tile);
       }
     }
   }

@@ -98,7 +98,8 @@ export class Game {
       `<div id="sanctuary-container">
         <div id="tiles-pool-container"></div>
         <div id="player-boards-container"></div>
-      </div>`
+      </div>
+      <div id="tiles-default-container"></div>`
     );
     $('sanctuary-container').dataset.map = String(gamedatas.map);
 

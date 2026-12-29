@@ -38,7 +38,7 @@ export class Pouch {
 
   private makeHandSelectable() {
     for (const cardId of this.args?.cardIds ?? []) {
-      const node = Tiles.getTileLocation(cardId);
+      const node = Tiles.getTile(cardId);
       if (!node) {
         continue;
       }
@@ -61,7 +61,7 @@ export class Pouch {
     this.bga.statusBar.removeActionButtons();
     const maximum = this.args?.n ?? 0;
     this.bga.statusBar.addActionButton(`${_('Discard for pouch markers')} (${this.selectedCardIds.length}/${maximum})`, () =>
-      performAction('actPouch', { cardIds: JSON.stringify(this.selectedCardIds) }),
+      performAction('actPouch', { cardIds: JSON.stringify(this.selectedCardIds) })
     );
   }
 }

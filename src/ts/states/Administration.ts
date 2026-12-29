@@ -40,7 +40,7 @@ export class Administration {
     const currentPlayerId = getCurrentPlayerId();
     const handTileIds = Tiles.getHandTileIds(currentPlayerId);
     for (const cardId of handTileIds) {
-      const node = Tiles.getTileLocation(cardId);
+      const node = Tiles.getTile(cardId);
       if (!node || !this.args?.cardIds.includes(cardId)) {
         continue;
       }
@@ -65,7 +65,7 @@ export class Administration {
     this.bga.statusBar.addActionButton(
       `${_('Discard')} (${this.selectedCardIds.length}/${required})`,
       () => performAction('actDiscard', { cardIds: JSON.stringify(this.selectedCardIds) }),
-      { disabled: this.selectedCardIds.length !== required },
+      { disabled: this.selectedCardIds.length !== required }
     );
   }
 }

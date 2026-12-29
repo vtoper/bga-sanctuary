@@ -52,12 +52,10 @@ class Tiles extends CachedPieces
 
   public static function getUiData(): array
   {
+    // return self::getAll()->ui();
     return self::getPool()
       ->merge(self::getInLocationOrdered('pool%'))
       ->merge(self::getInLocationOrdered('board'))
-      // ->merge(self::getInLocation('base_%'))
-      // ->merge(self::getInLocation('projects_%'))
-      // ->merge(self::getInLocation('rescueStation'))
       ->ui();
   }
 
