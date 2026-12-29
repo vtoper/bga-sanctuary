@@ -261,22 +261,9 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
         });
     }
 
-    public function getStoredCards()
-    {
-        return Tiles::getFiltered($this->id, 'stored');
-    }
-
     public function getHandLimit()
     {
-        $baseLimit = 3;
-        // if ($this->hasUniversity(\UNIVERSITY_REP_HAND)) {
-        //     $baseLimit += 2;
-        // }
-
-        // if ($this->hasKeptBonusTile(BONUS_SNAP_CARDLIMIT)) {
-        //     $baseLimit += 1;
-        // }
-
+        $baseLimit = 6;
         return $baseLimit;
     }
 
@@ -292,15 +279,15 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
         return Tiles::getScoringHand($this->id);
     }
 
-    public function getPlayedCards($type = null)
+    public function getPlayedTiles($type = null)
     {
-        return Tiles::getPlayedCards($this->id, $type);
+        return Tiles::getPlayedTiles($this->id, $type);
     }
 
 
     public function getPlayedAnimal($icon = null)
     {
-        $animals = $this->getPlayedCards(Tile::TILE_ANIMAL);
+        $animals = $this->getPlayedTiles(Tile::TILE_ANIMAL);
         if (!is_null($icon)) {
             $animals = $animals->filter(function ($animal) use ($icon) {
                 return ($animal->getIcons()[$icon] ?? 0) > 0;
@@ -342,7 +329,7 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
     public function getReductions()
     {
         $reductions = [];
-        $cards = $this->getPlayedCards();
+        $cards = $this->getPlayedTiles();
         foreach ($cards as $card) {
             foreach ($card->getReduction() as $type => $n) {
                 if (!isset($reductions[$type])) {
@@ -362,7 +349,7 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
             $icons[$type] = 0;
         }
 
-        $cards = $this->getPlayedCards();
+        $cards = $this->getPlayedTiles();
         foreach ($cards as $aId => $card) {
             foreach ($card->getIcons() as $type => $n) {
                 $icons[$type] += $n;
@@ -411,7 +398,7 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
         $score = 0;
         $scoreDetail = [];
         // Tiles played
-        $cards = $this->getPlayedCards();
+        $cards = $this->getPlayedTiles();
         foreach ($cards as $card) {
             $cardScore = $card->getAppealScore();
             $score += $cardScore;

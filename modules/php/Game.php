@@ -105,26 +105,26 @@ class Game extends \Bga\GameFramework\Table
         $args['player_name2'] = Players::get($args['player_id2'])->getName();
       }
 
-      if (isset($args['cards'])) {
+      if (isset($args['tiles'])) {
         $logs = [];
-        foreach ($args['cards'] as $i => $card) {
-          $logs[] = '${card_name_' . $i . '}';
-          $args['i18n'][] = 'card_name_' . $i;
-          $args['card_name_' . $i] = [
-            'log' => '${card_name}',
+        foreach ($args['tiles'] as $i => $tile) {
+          $logs[] = '${tile_name_' . $i . '}';
+          $args['i18n'][] = 'tile_name_' . $i;
+          $args['tile_name_' . $i] = [
+            'log' => '${tile_name}',
             'args' => [
-              'i18n' => ['card_name'],
-              'card_name' => is_array($card) ? $card['name'] : $card->getName(),
-              'card_id' => is_array($card) ? $card['id'] : $card->getId(),
-              'preserve' => ['card_id'],
+              'i18n' => ['tile_name'],
+              'tile_name' => is_array($tile) ? $tile['name'] : $tile->getName(),
+              'tile_id' => is_array($tile) ? $tile['id'] : $tile->getId(),
+              'preserve' => ['tile_id'],
             ],
           ];
         }
-        $args['card_names'] = [
+        $args['tile_names'] = [
           'log' => join(', ', $logs),
           'args' => $args,
         ];
-        $args['i18n'][] = 'card_names';
+        $args['i18n'][] = 'tile_names';
       }
 
       if (isset($args['actionCard'])) {
@@ -141,17 +141,17 @@ class Game extends \Bga\GameFramework\Table
         $args['preserve'][] = 'action_card_type';
       }
 
-      if (isset($args['card'])) {
+      if (isset($args['tile'])) {
         $logs = [];
-        $logs[] = '${card_name}';
-        $args['i18n'][] = 'card_name';
-        $args['card_name'] = [
-          'log' => '${card_name}',
+        $logs[] = '${tile_name}';
+        $args['i18n'][] = 'tile_name';
+        $args['tile_name'] = [
+          'log' => '${tile_name}',
           'args' => [
-            'i18n' => ['card_name'],
-            'card_name' => is_array($args['card']) ? $args['card']['name'] : $args['card']->getName(),
-            'card_id' => is_array($args['card']) ? $args['card']['id'] : $args['card']->getId(),
-            'preserve' => ['card_id'],
+            'i18n' => ['tile_name'],
+            'tile_name' => is_array($args['tile']) ? $args['tile']['name'] : $args['tile']->getName(),
+            'tile_id' => is_array($args['tile']) ? $args['tile']['id'] : $args['tile']->getId(),
+            'preserve' => ['tile_id'],
           ],
         ];
       }

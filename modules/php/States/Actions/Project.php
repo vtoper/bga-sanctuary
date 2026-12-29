@@ -61,7 +61,7 @@ class Project extends ActionStateWithRevert
             '_private' => [
                 $player->getId() => [
                     'playableTiles' => $playable,
-                    'playableCardsIds' => array_keys($playable)
+                    'playableTilesIds' => array_keys($playable)
                 ]
             ],
             '_merge_private' => true

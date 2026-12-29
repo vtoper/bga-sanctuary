@@ -119,7 +119,7 @@ export class Tiles {
     // Try to get name from TILES_DATA
     const tileData = TILES_DATA[tile.id];
     if (tileData && tileData.name) {
-      return tileData.name;
+      return _(tileData.name);
     }
 
     // Fallback to derived name from ID (eg B101_OutbackArea_N => Outback Area)
@@ -152,12 +152,12 @@ export class Tiles {
   static buildTileTooltipHtml(tile: SanctuaryTile): string {
     const tileType = this.getTileType(tile.id);
     const tileName = this.getTileName(tile);
-    
+
     // Try to get appeal/description from TILES_DATA
     const tileData = TILES_DATA[tile.id];
     let appealText = '';
     let effectText = TILE_EFFECTS[tile.id] ?? '';
-    
+
     if (tileData) {
       // Use appeal if it's a simple number
       if (typeof tileData.appeal === 'number') {
@@ -165,22 +165,22 @@ export class Tiles {
       } else if (typeof tileData.appeal === 'string') {
         appealText = tileData.appeal;
       }
-      
+
       // Use effect array if available
       if (tileData.effect && tileData.effect.length > 0) {
         effectText = tileData.effect.join(', ');
       }
     }
-    
+
     // Fallback for effect
     if (!effectText && !appealText) {
       effectText = _('Effect coming soon');
     }
-    
+
     // Build the tooltip content
     const tooltipContent = effectText ? `<div class="tile-tooltip-effect">${effectText}</div>` : '';
     const appealContent = appealText && effectText ? `<div class="tile-tooltip-appeal">${appealText}</div>` : '';
-    
+
     return `<div class="tile-tooltip">
       <div class="tile-tooltip-tile">${this.buildTileHtml(tile, 'prefix-')}</div>
       <div class="tile-tooltip-info">

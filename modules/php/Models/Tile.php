@@ -235,11 +235,11 @@ class Tile extends  \Bga\Games\sanctuary\Framework\Db\DB_Model
       case 'tile in hand':
         return $player->getHand()->count();
       case 'open area':
-        return $player->getPlayedCards(self::TILE_OPEN_AREA)->count();
+        return $player->getPlayedTiles(self::TILE_OPEN_AREA)->count();
       case 'project':
-        return $player->getPlayedCards(self::TILE_PROJECT)->count();
+        return $player->getPlayedTiles(self::TILE_PROJECT)->count();
       case 'building':
-        return $player->getPlayedCards(self::TILE_BUILDING)->count();
+        return $player->getPlayedTiles(self::TILE_BUILDING)->count();
       case 'different adjacent icon':
         $map = $player->map();
         return is_null($map) ? 0 : $map->countDifferentAdjacentIcons($this);

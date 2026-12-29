@@ -126,10 +126,10 @@ class Gain extends AutomaticActionState
     $gains[$resource] = $newAmount - $previousAmount;
 
     // Notify
-    $msg = clienttranslate('${player_name} gains ${bonuses} (${card_name})');
+    $msg = clienttranslate('${player_name} gains ${bonuses} (${tile_name})');
     $args['card_id'] = $source->getId();
-    $args['card_name'] = $source->getName();
-    $args['i18n'][] = 'card_name';
+    $args['tile_name'] = $source->getName();
+    $args['i18n'][] = 'tile_name';
     $args['preserve'][] = 'card_id';
     $args['player'] = $player;
     // $args['score'] = $player->updateScore();

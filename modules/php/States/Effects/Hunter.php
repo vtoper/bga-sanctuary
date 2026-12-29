@@ -131,21 +131,21 @@ class Hunter extends ActionStateWithRevert
         Globals::setEffectHunter([]);
 
         if ($keptTile === null) {
-            Tiles::notificationDiscardCards($player, $discardedTiles, null, clienttranslate('${player_name} discards ${card_names} because no Animal tile was drawn'), [
+            Tiles::notificationDiscardTiles($player, $discardedTiles, null, clienttranslate('${player_name} discards ${tile_names} because no Animal tile was drawn'), [
                 'player' => $player,
                 'cards' => $discardedTiles,
             ]);
         } else {
             $noDiscard = count($discardedTiles) == 0;
-            Tiles::notificationDiscardCards(
+            Tiles::notificationDiscardTiles(
                 $player,
                 $discardedTiles,
                 $noDiscard
-                    ? clienttranslate('You keep ${card_name} for hunter effect')
-                    : clienttranslate('You keep ${card_name} and discard ${card_names} for hunter effect'),
+                    ? clienttranslate('You keep ${tile_name} for hunter effect')
+                    : clienttranslate('You keep ${tile_name} and discard ${tile_names} for hunter effect'),
                 $noDiscard
-                    ? clienttranslate('${player_name} keeps ${card_name} card for hunter effect')
-                    : clienttranslate('${player_name} keeps ${card_name} card and discard ${n} card(s) for hunter effect'),
+                    ? clienttranslate('${player_name} keeps ${tile_name} card for hunter effect')
+                    : clienttranslate('${player_name} keeps ${tile_name} card and discard ${n} card(s) for hunter effect'),
                 ['card' => $keptTile],
                 ['card' => $keptTile]
             );

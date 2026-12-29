@@ -23,12 +23,12 @@ export class TilesNotifications {
   }
 
   // Tiles::draw, private part — the drawing player also gets the actual tiles
-  async notif_pDrawCards(args) {
+  async notif_pDrawTiles(args) {
     Tiles.addTilesToHand(args.player_id, args.cards ?? []);
   }
 
-  // Tiles::notificationDiscardCards, private part — the discarding player gets the actual tiles
-  async notif_pDiscardCards(args) {
+  // Tiles::notificationDiscardTiles, private part — the discarding player gets the actual tiles
+  async notif_pDiscardTiles(args) {
     const tileIds = (args.cards ?? []).map((tile) => tile.id);
     Tiles.removeHandTiles(args.player_id, tileIds);
   }

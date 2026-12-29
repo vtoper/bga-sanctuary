@@ -16,6 +16,7 @@ class ActionRock extends \Bga\Games\sanctuary\Models\ActionCard
   {
     parent::__construct($row);
     $this->actionType = 'Rock';
+    $this->name = clienttranslate('Rock');
     $this->descI = [clienttranslate('Maximum animal level'), clienttranslate('Play 1 Animal with the habitat ROCK or undefined'),  clienttranslate('Draw 2 tiles from the pile')];
     $this->descII = [clienttranslate('Maximum animal level'), clienttranslate('Play 1 or 2 Animals with the habitat ROCK or undefined'),  clienttranslate('Draw 2 tiles from the pile')];
     $this->tooltip = [
@@ -56,5 +57,4 @@ class ActionRock extends \Bga\Games\sanctuary\Models\ActionCard
 
     return $animalNode;
   }
-
 }

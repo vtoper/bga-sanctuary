@@ -1,41 +1,8 @@
-const SVG_ICONS = [
-  'action-point',
-  'active-player',
-  'advertise',
-  'apprentice',
-  'assignment',
-  'assistant',
-  'coin',
-  'component',
-  'diamond-ring',
-  'die',
-  'disk-apprentice',
-  'disk-assistant',
-  'disk-engineer',
-  'disk-magician',
-  'disk-manager',
-  'disk',
-  'end',
-  'engineer',
-  'fame',
-  'fame-threshold',
-  'link-shard',
-  'link',
-  'magician',
-  'manager',
-  'other-players',
-  'performance',
-  'perform',
-  'shard',
-  'special-assignment',
-  'spend',
-  'trick-marker',
-  'trick',
-  'spiritual',
-  'escape',
-  'mechanical',
-  'optical',
-];
+import { registerCustomTooltip } from './framework/utils';
+import { TILES_DATA } from './tileDatas';
+import { Tiles } from './Tiles';
+
+const SVG_ICONS = [];
 const ICONS = [...SVG_ICONS];
 
 export const formatIcon = function (name: string, n = null, lowerCase = true) {
@@ -47,17 +14,11 @@ export const formatIcon = function (name: string, n = null, lowerCase = true) {
 
   if (SVG_ICONS.includes(type)) {
     let icon = `<i class='svgicon-${type}'>`;
-    //   let nGlyphs = glyphs[type];
-    //   if (nGlyphs > 1) {
-    //     for (let i = 1; i <= nGlyphs; i++) {
-    //       icon += `<span class="path${i}"></span>`;
-    //     }
-    //   }
     icon += '</i>';
     return text + icon;
   }
 
-  return `${noText ? text : ''}<div class="icon-container icon-container-${type}"><div class="nemesis-icon icon-${type}">${noText ? '' : text}</div></div>`;
+  return `${noText ? text : ''}<div class="icon-container icon-container-${type}"><div class="sanctuary-icon icon-${type}">${noText ? '' : text}</div></div>`;
 };
 
 export const formatString = function (str: string) {
@@ -71,6 +32,23 @@ export const formatString = function (str: string) {
   return str;
 };
 
-export const logOverride = {};
+export const logOverride = {
+  card_name: (args: { card_name: string }) => {
+    return `<span class='log-action-card-name'>${args.card_name}</span>`;
+  },
+  tile_name: (args: { tile_id: string; tile_name: string }) => {
+    let name = args.tile_name;
+    let id = '';
+
+    const tileData = TILES_DATA[args.tile_id];
+    if (tileData && tileData.name) {
+      name = _(tileData.name);
+      const tile = { id: args.tile_id, location: '', pId: 0, x: 0, y: 0, state: 0, extraDatas: '' };
+      id = ` id="${registerCustomTooltip(Tiles.buildTileTooltipHtml(tile))}"`;
+    }
+
+    return `<span class='log-tile-name' ${id}>${name}</span>`;
+  },
+};
 
 export const onLogAdded = {};

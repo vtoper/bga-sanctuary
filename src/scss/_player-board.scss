@@ -221,62 +221,62 @@
     height: 25px;
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.3);
-    background-image: url("img/zoo-card-badges.jpg");
-    background-size: 500% 700%;
+    background-image: url("img/badges.jpg");
+    background-size: 500% 400%;
 
-    // Continents — row 2
     &[data-type="Africa"] {
-      background-position: 0% 33.33%;
+      background-position: 0% 0%;
     }
     &[data-type="Americas"] {
-      background-position: 25% 33.33%;
+      background-position: 25% 0%;
     }
     &[data-type="Asia"] {
-      background-position: 50% 33.33%;
+      background-position: 50% 0%;
     }
     &[data-type="Australia"] {
-      background-position: 75% 33.33%;
+      background-position: 75% 0%;
     }
     &[data-type="Europe"] {
-      background-position: 100% 33.33%;
+      background-position: 100% 0%;
     }
 
-    // Animal types — rows 4–5
     &[data-type="Primate"] {
-      background-position: 0% 66.67%;
+      background-position: 0% 33.33%;
     }
     &[data-type="Bird"] {
-      background-position: 75% 66.67%;
+      background-position: 25% 33.33%;
     }
     &[data-type="Predator"] {
-      background-position: 100% 66.67%;
+      background-position: 50% 33.33%;
     }
     &[data-type="Herbivore"] {
-      background-position: 0% 83.33%;
+      background-position: 75% 33.33%;
     }
     &[data-type="Reptile"] {
-      background-position: 25% 83.33%;
+      background-position: 100% 33.33%;
     }
     &[data-type="PettingZoo"] {
-      background-position: 50% 83.33%;
+      background-position: 0% 66.67%;
     }
 
-    // Habitats — row 6
+    &[data-type="Building"] {
+      background-position: 25% 66.67%;
+    }
+    &[data-type="Project"] {
+      background-position: 50% 66.67%;
+    }
+
+    &[data-type="Forest"] {
+      background-position: 75% 66.67%;
+    }
     &[data-type="Rock"] {
-      background-position: 75% 100%;
+      background-position: 100% 66.67%;
     }
     &[data-type="Water"] {
-      background-position: 100% 100%;
-    }
-
-    // Forest and Undefined have no sprite in zoo-card-badges.jpg — color fallbacks
-    &[data-type="Forest"] {
-      background-image: none;
-      background-color: #50a050;
+      background-position: 0% 100%;
     }
     &[data-type="Undefined"] {
-      background-image: none;
-      background-color: #b0b0b0;
+      background-position: 25% 100%;
     }
   }
 

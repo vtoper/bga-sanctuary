@@ -57,7 +57,7 @@ export class Relocate {
     }
 
     // Get all tiles on the board
-    this.args.playableCardsIds.forEach((tileId) => {
+    this.args.playableTilesIds.forEach((tileId) => {
       const node = document.querySelector(`div[data-tile-id="${tileId}"]`);
       if (!node) {
         return;

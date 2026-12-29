@@ -68,10 +68,10 @@ class Tiles extends CachedPieces
   //                      |_|
   ///////////////////////////////////
 
-  /* Creation of the cards */
+  /* Creation of the tiles */
   public static function setupNewGame(array $players, array $options)
   {
-    // Load list of cards
+    // Load list of tiles
     include dirname(__FILE__) . '/../Tiles/list.inc.php';
 
     $baseProjects = [];
@@ -85,14 +85,14 @@ class Tiles extends CachedPieces
       $location = self::DECK;
 
 
-      $cards[$cId] = [
+      $tiles[$cId] = [
         'id' => $cId,
         'location' => $location,
       ];
     }
 
-    // Create the cards
-    self::create($cards, null);
+    // Create the tiles
+    self::create($tiles, null);
     self::shuffle('deck');
     self::fillPool();
   }
@@ -101,7 +101,7 @@ class Tiles extends CachedPieces
   public static function initialDraw()
   {
     foreach (Players::getAll() as $pId => $player) {
-      $cards = self::draw($player, 8);
+      $tiles = self::draw($player, 8);
     }
   }
 
@@ -116,7 +116,7 @@ class Tiles extends CachedPieces
   //////////////////////////
 
   /**
-   * Return the cards in the pool with a pool number < $poolNumberLimit
+   * Return the tiles in the pool with a pool number < $poolNumberLimit
    */
   public static function getPool(int $poolNumberLimit = 6, string $type = null): Collection
   {
@@ -126,7 +126,7 @@ class Tiles extends CachedPieces
   }
 
   /**
-   * Get the cards in the pool given within reputation range
+   * Get the tiles in the pool given within reputation range
    */
   public static function getInReputationRange(int $reputation): Collection
   {
@@ -137,19 +137,19 @@ class Tiles extends CachedPieces
   public static function discard(string|array $cardIds, string $discard = 'discard'): array
   {
     $deletedMeeples = [];
-    $assignedCardIds = [];
+    $assignedTileIds = [];
     if (!is_array($cardIds)) {
       $cardIds = [$cardIds];
     }
 
-    $discardedCards = self::getMany(array_diff($cardIds, $assignedCardIds));
-    self::move($discardedCards->getIds(), $discard);
+    $discardedTiles = self::getMany(array_diff($cardIds, $assignedTileIds));
+    self::move($discardedTiles->getIds(), $discard);
 
-    return [$discardedCards, self::getMany($assignedCardIds), $deletedMeeples];
+    return [$discardedTiles, self::getMany($assignedTileIds), $deletedMeeples];
   }
 
   /**
-   * fillPool: slide the cards on the pool to the left and draw additional cards to fill the pool
+   * fillPool: slide the tiles on the pool to the left and draw additional tiles to fill the pool
    */
   public static function fillPool()
   {
@@ -157,7 +157,7 @@ class Tiles extends CachedPieces
       return false;
     }
 
-    // Moving cards to fill in hole on their left
+    // Moving tiles to fill in hole on their left
     $lastHole = null;
     for ($i = 1; $i <= 6; $i++) {
       $card = self::getInLocation(['pool', $i])->first();
@@ -169,16 +169,16 @@ class Tiles extends CachedPieces
       }
     }
 
-    // Drawing cards to fill remaining holes
-    $cards = [];
+    // Drawing tiles to fill remaining holes
+    $tiles = [];
     for ($i = $lastHole ?? 7; $i <= 6; $i++) {
-      $cards[] = self::pickOneForLocation('deck', ['pool', $i]);
+      $tiles[] = self::pickOneForLocation('deck', ['pool', $i]);
     }
 
-    if (!empty($cards)) {
+    if (!empty($tiles)) {
       $pool = self::getInLocation(['pool', '%']);
-      Game::get()->bga->notify->all('fillPool', clienttranslate('The display is replenished with ${card_names}'), [
-        'cards' => $cards,
+      Game::get()->bga->notify->all('fillPool', clienttranslate('The display is replenished with ${tile_names}'), [
+        'tiles' => $tiles,
         'pool' => $pool->toArray(),
       ]);
     }
@@ -194,24 +194,24 @@ class Tiles extends CachedPieces
       ->get();
   }
 
-  public static function notificationDiscardCards(Player $player, array|Collection $cards, ?string $privateMsg = null, ?string $publicMsg = null,  array $args = [], array $privateArgs = null)
+  public static function notificationDiscardTiles(Player $player, array|Collection $tiles, ?string $privateMsg = null, ?string $publicMsg = null,  array $args = [], array $privateArgs = null)
   {
     Game::get()->bga->notify->all(
-      'discardCards',
-      $publicMsg ?? clienttranslate('${player_name} discards ${n} card(s)'),
+      'discardTiles',
+      $publicMsg ?? clienttranslate('${player_name} discards ${n} tile(s)'),
       $args + [
         'player' => $player,
-        'n' => count($cards),
+        'n' => count($tiles),
       ]
     );
 
     Game::get()->bga->notify->player(
       $player->getId(),
-      'pDiscardCards',
-      $privateMsg ?? clienttranslate('You discard ${card_names}'),
+      'pDiscardTiles',
+      $privateMsg ?? clienttranslate('You discard ${tile_names}'),
       ($privateArgs ?? $args) + [
         'player' => $player,
-        'cards' => $cards->toArray(),
+        'tiles' => $tiles->toArray(),
       ]
     );
   }
@@ -258,12 +258,12 @@ class Tiles extends CachedPieces
   }
 
   /**
-   * Draw cards from the deck
+   * Draw tiles from the deck
    */
   public static function draw($player, $n = 1, $fromLocation = 'deck', $toLocation = 'hand')
   {
-    $cards = self::pickForLocation($n, $fromLocation, $toLocation);
-    foreach ($cards as $cId => &$c) {
+    $tiles = self::pickForLocation($n, $fromLocation, $toLocation);
+    foreach ($tiles as $cId => &$c) {
       self::insertOnTop($cId, $toLocation);
       $c->setPId($player->getId());
     }
@@ -273,20 +273,20 @@ class Tiles extends CachedPieces
       clienttranslate('${player_name} draws ${n} tile(s) from the deck'),
       [
         'player' => $player,
-        'n' => count($cards),
+        'n' => count($tiles),
       ]
     );
     Game::get()->notify->player(
       $player->getId(),
-      'pDrawCards',
-      clienttranslate('You draw ${card_names} from the deck'),
+      'pDrawTiles',
+      clienttranslate('You draw ${tile_names} from the deck'),
       [
         'player' => $player,
-        'cards' => is_array($cards) ? $cards : $cards->toArray(),
+        'tiles' => is_array($tiles) ? $tiles : $tiles->toArray(),
       ]
     );
 
-    return $cards;
+    return $tiles;
   }
 
   public static function addToMap(string $cId, int|object $pId, array $pos): Tile
@@ -304,7 +304,7 @@ class Tiles extends CachedPieces
   }
 
   /**
-   * Get all cards in hand of player matching the given type
+   * Get all tiles in hand of player matching the given type
    */
   public static function getHand($pId, $type = null)
   {
@@ -316,7 +316,7 @@ class Tiles extends CachedPieces
   }
 
   /**
-   * Get all scoring cards in hand of player
+   * Get all scoring tiles in hand of player
    */
   public static function getScoringHand($pId)
   {
@@ -324,9 +324,9 @@ class Tiles extends CachedPieces
   }
 
   /**
-   * Get all cards played by player matching the given type
+   * Get all tiles played by player matching the given type
    */
-  public static function getPlayedCards($pId, $type = null)
+  public static function getPlayedTiles($pId, $type = null)
   {
     return self::getFiltered($pId, 'board')
       ->filter(function ($card) use ($type) {
@@ -340,7 +340,7 @@ class Tiles extends CachedPieces
    */
   public static function hasPlayedCard($pId, $id)
   {
-    $card = ZooCards::getSingle($id, false);
+    $card = self::getSingle($id, false);
     return !is_null($card) && $card->isPlayed() && $card->getPId() == $pId;
   }
 
@@ -353,12 +353,12 @@ class Tiles extends CachedPieces
   ///////////////////////////////////////
 
   /**
-   * Get all the cards triggered by an event
+   * Get all the tiles triggered by an event
    */
-  public static function getListeningCards($event)
+  public static function getListeningTiles($event)
   {
     return self::getInLocation('inPlay')
-      //->merge(self::getInLocation('hand')) Removing hand cards as shouldn't have listeners on hand
+      //->merge(self::getInLocation('hand')) Removing hand tiles as shouldn't have listeners on hand
       ->filter(function ($card) use ($event) {
         return $card->isListeningTo($event);
       })
@@ -370,13 +370,13 @@ class Tiles extends CachedPieces
    */
   public static function getReaction($event, $returnNullIfEmpty = true)
   {
-    $listeningCards = self::getListeningCards($event);
-    if (empty($listeningCards) && $returnNullIfEmpty) {
+    $listeningTiles = self::getListeningTiles($event);
+    if (empty($listeningTiles) && $returnNullIfEmpty) {
       return null;
     }
 
     $childs = [];
-    foreach ($listeningCards as $cardId) {
+    foreach ($listeningTiles as $cardId) {
       $childs[] = [
         'action' => ACTIVATE_CARD,
         'pId' => $event['pId'],
@@ -399,12 +399,12 @@ class Tiles extends CachedPieces
    */
   public static function getIconsReaction($icons, $player, $splitImmediateAndAfter = false)
   {
-    $cards = self::getInLocation('board')->filter(function ($card) {
+    $tiles = self::getInLocation('board')->filter(function ($card) {
       return \method_exists($card, 'getIconsReaction');
     });
     $immediate = [];
     $after = [];
-    foreach ($cards as $card) {
+    foreach ($tiles as $card) {
       $bonuses = $card->getIconsReaction($icons, $player->getId() == $card->getPId());
       if (empty($bonuses)) {
         continue;
@@ -416,9 +416,9 @@ class Tiles extends CachedPieces
   }
 
   /**
-   * Go trough all played cards to apply effects
+   * Go trough all played tiles to apply effects
    */
-  public static function getAllCardsWithMethod($methodName)
+  public static function getAllTilesWithMethod($methodName)
   {
     return self::getInLocation('board')->filter(function ($card) use ($methodName) {
       return \method_exists($card, 'on' . $methodName) ||
@@ -430,11 +430,11 @@ class Tiles extends CachedPieces
   public static function applyEffects($player, $methodName, &$args)
   {
     // Compute a specific ordering if needed
-    $cards = self::getAllCardsWithMethod($methodName)->toAssoc();
-    $nodes = array_keys($cards);
+    $tiles = self::getAllTilesWithMethod($methodName)->toAssoc();
+    $nodes = array_keys($tiles);
     $edges = [];
     $orderName = 'order' . $methodName;
-    foreach ($cards as $cId => $card) {
+    foreach ($tiles as $cId => $card) {
       if (\method_exists($card, $orderName)) {
         foreach ($card->$orderName() as $constraint) {
           $cId2 = $constraint[1];
@@ -452,14 +452,14 @@ class Tiles extends CachedPieces
       }
     }
     $topoOrder = Utils::topological_sort($nodes, $edges);
-    $orderedCards = [];
+    $orderedTiles = [];
     foreach ($topoOrder as $cId) {
-      $orderedCards[] = $cards[$cId];
+      $orderedTiles[] = $tiles[$cId];
     }
 
     // Apply effects
     $result = false;
-    foreach ($orderedCards as $card) {
+    foreach ($orderedTiles as $card) {
       $res = self::applyEffect($card, $player, $methodName, $args, false);
       $result = $result || $res;
     }

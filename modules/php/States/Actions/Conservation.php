@@ -141,7 +141,7 @@ class Conservation extends ActionStateWithRevert
     function zombie(int $playerId)
     {
         $args = $this->getArgs($playerId);
-        $tileId = $this->getRandomZombieChoice($args['playableCardsIds']);
+        $tileId = $this->getRandomZombieChoice($args['playableTilesIds']);
         $location = $args['playableTiles'][$tileId][0];
         $locationKey = $location['x'] . '_' . $location['y'];
         $openAreas = [];
