@@ -153,7 +153,7 @@ class Tiles extends CachedPieces
     self::discard([$tile->getId()]);
     return self::getSingle($tile->getId());
   }
-   */
+
   public static function getInReputationRange(int $reputation): Collection
   {
     $limitMap = [0, 1, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6];
