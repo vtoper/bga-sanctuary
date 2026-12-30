@@ -1,5 +1,6 @@
 import { logOverride, onLogAdded } from '../format';
 import { attachRegisteredTooltips, getRandomId, updatePlayerOrdering } from './utils';
+import { TILES_DATA } from '../tileDatas';
 
 export const overrideGamePrototype = function (gameui: ExtendedGameGui) {
   gameui._notif_uid_to_log_id = {};
@@ -19,6 +20,12 @@ export const overrideGamePrototype = function (gameui: ExtendedGameGui) {
           if (args.hasOwnProperty(arg)) {
             if (logOverride.hasOwnProperty(arg)) {
               args[arg] = logOverride[arg](args);
+            }
+          }
+          if (args.hasOwnProperty('sourceId')) {
+            const tileData = TILES_DATA[args['sourceId']];
+            if (tileData && tileData.name) {
+              args['source'] = _(tileData.name);
             }
           }
         }

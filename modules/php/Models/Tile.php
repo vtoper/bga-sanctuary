@@ -67,10 +67,10 @@ class Tile extends  \Bga\Games\sanctuary\Framework\Db\DB_Model
   //   return '';
   // }
 
-  // public function getUiData()
-  // {
-  //   return $this->jsonSerialize(); // Static datas are already in js file
-  // }
+  public function getUiData()
+  {
+    return $this->jsonSerialize(); // Static datas are already in js file
+  }
 
   public function isPlayed()
   {

@@ -51,7 +51,7 @@ class Hunter extends ActionStateWithRevert
                     'cardIds' => $cards->getIds(),
                 ],
             ],
-            'source' => $this->getSource()->getUiData()
+            'sourceId' => $this->getSourceId()
         ];
     }
 
