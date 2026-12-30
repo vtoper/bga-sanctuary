@@ -30,6 +30,13 @@ interface SanctuaryGamedatas extends Gamedatas<SanctuaryPlayer> {
     map: number;
 }
 
+interface SoloTokenRevealedArgs {
+    tokenPosition: number;
+    removedPosition: number | null;
+    removedTileId: string | null;
+    remainingTokens: number;
+}
+
 /*
  * Describe here the types for your state args
  */

@@ -126,6 +126,35 @@ class Tiles extends CachedPieces
   }
 
   /**
+   * Remove a tile at the Solo-token position, falling back to the lowest occupied position.
+   *
+   *
+   * @return Tile|null
+   */
+  public static function removePoolTileForSolo(int $position): ?Tile
+  {
+    $tile = self::getInLocation(['pool', $position])->first();
+    $removedPosition = $position;
+
+    if (is_null($tile)) {
+      for ($slot = 1; $slot <= 6; $slot++) {
+        $tile = self::getInLocation(['pool', $slot])->first();
+        if (!is_null($tile)) {
+          $removedPosition = $slot;
+          break;
+        }
+      }
+    }
+
+    if (is_null($tile)) {
+      return null;
+    }
+
+    self::discard([$tile->getId()]);
+    return self::getSingle($tile->getId());
+  }
+
+  /**
    * Get the cards in the pool given within reputation range
    */
   public static function getInReputationRange(int $reputation): Collection

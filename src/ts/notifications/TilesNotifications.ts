@@ -17,6 +17,11 @@ export class TilesNotifications {
     Tiles.setupTiles(args.pool ?? []);
   }
 
+  // TODO: Add the visual Solo-token and river updates for this notification.
+  async notif_soloTokenRevealed(args: SoloTokenRevealedArgs) {
+    void args;
+  }
+
   // TakeTile::actTakeTile — tiles slide from their market slot into the player's hand
   async notif_takeTiles(args) {
     await Tiles.takeTilesFromPool(

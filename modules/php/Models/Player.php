@@ -452,6 +452,13 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
             }
         }
 
+        $remainingSoloTokens = Globals::isSolo() ? count(Globals::getSoloTokenStack()) : 0;
+        $scoreDetail['soloTokensRemaining'] = $remainingSoloTokens;
+        $scoreDetail['soloBonus'] = 5 * $remainingSoloTokens;
+        $score += $scoreDetail['soloBonus'];
+
+        $this->setScore($score);
+
         if ($notify) {
             Game::get()->bga->notify->all(
                 'scoring',

@@ -13,4 +13,29 @@
     },
     "default": 1,
   },
+  "111": {
+    "name": "Solo timer",
+    "values": {
+      "18": {
+        "name": "18 tokens (standard)",
+      },
+      "15": {
+        "name": "15 tokens (harder)",
+      },
+      "12": {
+        "name": "12 tokens (hardest)",
+      },
+    },
+    "default": 18,
+    "displaycondition": [
+      {
+        "type": "minplayers",
+        "value": 1,
+      },
+      {
+        "type": "maxplayers",
+        "value": 1,
+      },
+    ],
+  },
 }

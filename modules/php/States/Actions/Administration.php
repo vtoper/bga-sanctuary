@@ -122,6 +122,37 @@ class Administration extends ActionStateWithRevert
             $endOfGame = true;
         }
 
+        if (Globals::isSolo()) {
+            if (Globals::isEndTriggered()) {
+                Globals::setSoloResult(Globals::SOLO_RESULT_WON);
+                return EndScore::class;
+            }
+
+            // if (Tiles::countInLocation('deck') === 0) {
+            //     Globals::setSoloResult(Globals::SOLO_RESULT_LOST);
+            //     return EndScore::class;
+            // }
+
+            $tokenPosition = Globals::revealSoloToken();
+            $removedTile = Tiles::removePoolTileForSolo($tokenPosition);
+            $remainingTokens = count(Globals::getSoloTokenStack());
+
+            $this->notify->all(
+                'soloTokenRevealed',
+                clienttranslate('The Solo token indicates position ${tokenPosition} and ${tile_name} is removed'),
+                [
+                    'tokenPosition' => $tokenPosition,
+                    'tile' => $removedTile,
+                    'remainingTokens' => $remainingTokens,
+                ]
+            );
+
+            if ($remainingTokens === 0) {
+                Globals::setSoloResult(Globals::SOLO_RESULT_LOST);
+                return EndScore::class;
+            }
+        }
+
         // Deck of tiles is empty and end of game has not been triggered yet
         if (Tiles::countInLocation('deck') === 0 && !Globals::isEndTriggered()) {
             return EndScore::class;

@@ -24,6 +24,9 @@ class Globals extends \Bga\Games\sanctuary\Framework\Db\Globals
 
         // Game options
         'solo' => 'bool',
+        'soloTokenStack' => 'obj',
+        'lastSoloToken' => 'int',
+        'soloResult' => 'str',
         'peaceful' => 'bool',
         'firstGame' => 'bool',
         'beginner' => 'bool',
@@ -45,7 +48,27 @@ class Globals extends \Bga\Games\sanctuary\Framework\Db\Globals
     */
     public static function setupNewGame(array $players, array $options): void
     {
-        self::setSolo(count($players) == 1);
+        $isSolo = count($players) == 1;
+        self::setSolo($isSolo);
+        self::setSoloTokenStack([]);
+        self::setLastSoloToken(0);
+        self::setSoloResult($isSolo ? self::SOLO_RESULT_IN_PROGRESS : '');
+
+        if ($isSolo) {
+            $tokenCount = (int) Game::$instance->tableOptions->get(self::OPTION_SOLO_TIMER);
+            if (!in_array($tokenCount, [18, 15, 12], true)) {
+                throw new \InvalidArgumentException('Invalid solo timer option: ' . $tokenCount);
+            }
+
+            $soloTokens = [];
+            for ($copy = 0; $copy < 3; $copy++) {
+                for ($position = 1; $position <= 6; $position++) {
+                    $soloTokens[] = $position;
+                }
+            }
+            shuffle($soloTokens);
+            self::setSoloTokenStack(array_slice($soloTokens, 0, $tokenCount));
+        }
 
         self::setEndRemainingPlayers([]);
         self::setEndTriggered(false);
@@ -63,8 +86,23 @@ class Globals extends \Bga\Games\sanctuary\Framework\Db\Globals
 
     public static function getUiData(int $playerId): array
     {
-        //it is possible to filter sam data here, if needed
-        return array_merge(self::getAll(), []);
+        $data = self::getAll();
+        unset($data['soloTokenStack']);
+        $data['soloTokensRemaining'] = count(self::getSoloTokenStack());
+        return $data;
+    }
+
+    public static function revealSoloToken(): int
+    {
+        $stack = self::getSoloTokenStack();
+        if (empty($stack)) {
+            throw new \Bga\GameFramework\SystemException('The solo token stack is empty before the game has ended');
+        }
+
+        $position = (int) array_pop($stack);
+        self::setSoloTokenStack($stack);
+        self::setLastSoloToken($position);
+        return $position;
     }
 
     /*
@@ -90,4 +128,9 @@ class Globals extends \Bga\Games\sanctuary\Framework\Db\Globals
     */
 
     const OPTION_MAP = 110;
+    const OPTION_SOLO_TIMER = 111;
+
+    const SOLO_RESULT_IN_PROGRESS = 'inProgress';
+    const SOLO_RESULT_WON = 'won';
+    const SOLO_RESULT_LOST = 'lost';
 }
