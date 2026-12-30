@@ -15,7 +15,6 @@ class A046_GreenIguana_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 4;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = 'immediate take 1 tile from the display';
     $this->effect = [Effects::TAKE_TILE => null];
 
     $this->categories = [Icons::FOREST, Icons::REPTILE];

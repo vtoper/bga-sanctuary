@@ -4,8 +4,8 @@ namespace Bga\Games\sanctuary\Managers;
 
 use Bga\Games\sanctuary\Framework\Db\CachedPieces;
 use Bga\Games\sanctuary\Framework\Db\Collection;
+use Bga\Games\sanctuary\Framework\Engine\Utils;
 use Bga\Games\sanctuary\Game;
-use Bga\Games\sanctuary\Models\Assignment;
 use Bga\Games\sanctuary\Models\Tile;
 use Bga\Games\sanctuary\Models\Player;
 use Bga\Games\Sanctuary\FlowConvertor;
@@ -154,11 +154,12 @@ class Tiles extends CachedPieces
     return self::getSingle($tile->getId());
   }
 
-  public static function getInReputationRange(int $reputation): Collection
-  {
-    $limitMap = [0, 1, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6];
-    return self::getPool($limitMap[$reputation] ?? 6);
-  }
+  // unused
+  // public static function getInReputationRange(int $reputation): Collection
+  // {
+  //   $limitMap = [0, 1, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6];
+  //   return self::getPool($limitMap[$reputation] ?? 6);
+  // }
 
   public static function discard(string|array $cardIds, string $discard = 'discard'): array
   {
@@ -253,13 +254,14 @@ class Tiles extends CachedPieces
   // /_/   \_\___/___/\___/ \___|_|\__,_|\__|_|\___/|_| |_|
   ////////////////////////////////////////////////////////
 
-  /**
-   * Conservation projects in the top row (= played by players)
-   */
-  public static function getAssociationProjects(): COllection
-  {
-    return self::getFiltered(null, 'projects_%');
-  }
+  // unused
+  // /**
+  //  * Conservation projects in the top row (= played by players)
+  //  */
+  // public static function getAssociationProjects(): COllection
+  // {
+  //   return self::getFiltered(null, 'projects_%');
+  // }
 
   ///////////////////////////////////////////////
   //  ____                                 _
@@ -377,48 +379,48 @@ class Tiles extends CachedPieces
   // | |___ \ V /  __/ | | | |_\__ \
   // |_____| \_/ \___|_| |_|\__|___/
   ///////////////////////////////////////
+  // unused
+  // /**
+  //  * Get all the tiles triggered by an event
+  //  */
+  // public static function getListeningTiles($event)
+  // {
+  //   return self::getInLocation('inPlay')
+  //     //->merge(self::getInLocation('hand')) Removing hand tiles as shouldn't have listeners on hand
+  //     ->filter(function ($card) use ($event) {
+  //       return $card->isListeningTo($event);
+  //     })
+  //     ->getIds();
+  // }
 
-  /**
-   * Get all the tiles triggered by an event
-   */
-  public static function getListeningTiles($event)
-  {
-    return self::getInLocation('inPlay')
-      //->merge(self::getInLocation('hand')) Removing hand tiles as shouldn't have listeners on hand
-      ->filter(function ($card) use ($event) {
-        return $card->isListeningTo($event);
-      })
-      ->getIds();
-  }
+  // /**
+  //  * Get reaction in form of an ARRAY of node that can be used to activate a card
+  //  */
+  // public static function getReaction($event, $returnNullIfEmpty = true)
+  // {
+  //   $listeningTiles = self::getListeningTiles($event);
+  //   if (empty($listeningTiles) && $returnNullIfEmpty) {
+  //     return null;
+  //   }
 
-  /**
-   * Get reaction in form of an ARRAY of node that can be used to activate a card
-   */
-  public static function getReaction($event, $returnNullIfEmpty = true)
-  {
-    $listeningTiles = self::getListeningTiles($event);
-    if (empty($listeningTiles) && $returnNullIfEmpty) {
-      return null;
-    }
+  //   $childs = [];
+  //   foreach ($listeningTiles as $cardId) {
+  //     $childs[] = [
+  //       'action' => ACTIVATE_CARD,
+  //       'pId' => $event['pId'],
+  //       'args' => [
+  //         'cardId' => $cardId,
+  //         'event' => $event,
+  //       ],
+  //     ];
+  //   }
 
-    $childs = [];
-    foreach ($listeningTiles as $cardId) {
-      $childs[] = [
-        'action' => ACTIVATE_CARD,
-        'pId' => $event['pId'],
-        'args' => [
-          'cardId' => $cardId,
-          'event' => $event,
-        ],
-      ];
-    }
+  //   if (empty($childs) && $returnNullIfEmpty) {
+  //     return null;
+  //   }
 
-    if (empty($childs) && $returnNullIfEmpty) {
-      return null;
-    }
-
-    return $childs;
-  }
+  //   return $childs;
+  // }
 
   /**
    * Get reaction to icons
@@ -441,56 +443,57 @@ class Tiles extends CachedPieces
     return $splitImmediateAndAfter ? [$immediate, $after] : array_merge($immediate, $after);
   }
 
-  /**
-   * Go trough all played tiles to apply effects
-   */
-  public static function getAllTilesWithMethod($methodName)
-  {
-    return self::getInLocation('board')->filter(function ($card) use ($methodName) {
-      return \method_exists($card, 'on' . $methodName) ||
-        \method_exists($card, 'onPlayer' . $methodName) ||
-        \method_exists($card, 'onOpponent' . $methodName);
-    });
-  }
+  // unused
+  // /**
+  //  * Go trough all played tiles to apply effects
+  //  */
+  // public static function getAllTilesWithMethod($methodName)
+  // {
+  //   return self::getInLocation('board')->filter(function ($card) use ($methodName) {
+  //     return \method_exists($card, 'on' . $methodName) ||
+  //       \method_exists($card, 'onPlayer' . $methodName) ||
+  //       \method_exists($card, 'onOpponent' . $methodName);
+  //   });
+  // }
 
-  public static function applyEffects($player, $methodName, &$args)
-  {
-    // Compute a specific ordering if needed
-    $tiles = self::getAllTilesWithMethod($methodName)->toAssoc();
-    $nodes = array_keys($tiles);
-    $edges = [];
-    $orderName = 'order' . $methodName;
-    foreach ($tiles as $cId => $card) {
-      if (\method_exists($card, $orderName)) {
-        foreach ($card->$orderName() as $constraint) {
-          $cId2 = $constraint[1];
-          if (!in_array($cId2, $nodes)) {
-            continue;
-          }
-          $op = $constraint[0];
+  // public static function applyEffects($player, $methodName, &$args)
+  // {
+  //   // Compute a specific ordering if needed
+  //   $tiles = self::getAllTilesWithMethod($methodName)->toAssoc();
+  //   $nodes = array_keys($tiles);
+  //   $edges = [];
+  //   $orderName = 'order' . $methodName;
+  //   foreach ($tiles as $cId => $card) {
+  //     if (\method_exists($card, $orderName)) {
+  //       foreach ($card->$orderName() as $constraint) {
+  //         $cId2 = $constraint[1];
+  //         if (!in_array($cId2, $nodes)) {
+  //           continue;
+  //         }
+  //         $op = $constraint[0];
 
-          // Add the edge
-          $edge = [$op == '<' ? $cId : $cId2, $op == '<' ? $cId2 : $cId];
-          if (!in_array($edge, $edges)) {
-            $edges[] = $edge;
-          }
-        }
-      }
-    }
-    $topoOrder = Utils::topological_sort($nodes, $edges);
-    $orderedTiles = [];
-    foreach ($topoOrder as $cId) {
-      $orderedTiles[] = $tiles[$cId];
-    }
+  //         // Add the edge
+  //         $edge = [$op == '<' ? $cId : $cId2, $op == '<' ? $cId2 : $cId];
+  //         if (!in_array($edge, $edges)) {
+  //           $edges[] = $edge;
+  //         }
+  //       }
+  //     }
+  //   }
+  //   $topoOrder = Utils::topological_sort($nodes, $edges);
+  //   $orderedTiles = [];
+  //   foreach ($topoOrder as $cId) {
+  //     $orderedTiles[] = $tiles[$cId];
+  //   }
 
-    // Apply effects
-    $result = false;
-    foreach ($orderedTiles as $card) {
-      $res = self::applyEffect($card, $player, $methodName, $args, false);
-      $result = $result || $res;
-    }
-    return $result;
-  }
+  //   // Apply effects
+  //   $result = false;
+  //   foreach ($orderedTiles as $card) {
+  //     $res = self::applyEffect($card, $player, $methodName, $args, false);
+  //     $result = $result || $res;
+  //   }
+  //   return $result;
+  // }
 
   // public static function applyEffect($card, $player, $methodName, &$args, $throwErrorIfNone = false)
   // {

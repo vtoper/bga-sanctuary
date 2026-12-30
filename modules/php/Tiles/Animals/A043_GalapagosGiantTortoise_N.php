@@ -15,7 +15,6 @@ class A043_GalapagosGiantTortoise_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 7;
     $this->strength = 5;
     $this->gender = 'N';
-    //effect = 'immediate take 1 conservation token';
     $this->effect = [Effects::CONSERVATION => 1];
 
     $this->categories = [Icons::UNDEFINED, Icons::REPTILE];

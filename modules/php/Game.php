@@ -272,7 +272,7 @@ class Game extends \Bga\GameFramework\Table
 
   public function debug_test()
   {
-    throw new \feException(print_r(Players::getCurrent()->getSupportedAchievements()));
+    throw new \feException(print_r(Engine::getNextUnresolved()));
   }
 
   /*

@@ -14,7 +14,6 @@ class A060_DuskyLeafMonkey_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per connected ' . Icons::FOREST;
     $this->strength = 3;
     $this->gender = 'F';
-    //effect = '';
     $this->categories = [Icons::FOREST, Icons::PRIMATE];
     $this->continents = [Icons::ASIA];
     $this->pair = 'A061_DuskyLeafMonkey_M';

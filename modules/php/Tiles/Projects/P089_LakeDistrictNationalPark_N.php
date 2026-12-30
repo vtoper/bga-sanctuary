@@ -14,7 +14,6 @@ class P089_LakeDistrictNationalPark_N extends \Bga\Games\Sanctuary\Models\Projec
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = 'immediate release 1 europe animal, get 2/3 conservation tokens';
     $this->categories = [Icons::WATER];
     $this->continents = [Icons::EUROPE];
     $this->release = true;

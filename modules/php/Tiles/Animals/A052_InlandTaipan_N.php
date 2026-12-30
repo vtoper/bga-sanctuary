@@ -15,7 +15,6 @@ class A052_InlandTaipan_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = 'immediate relocate 1 tile in your zoo';
     $this->effect = [Effects::RELOCATE => 1];
     $this->categories = [Icons::ROCK, Icons::REPTILE];
     $this->continents = [Icons::AUSTRALIA];

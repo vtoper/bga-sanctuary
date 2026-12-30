@@ -14,7 +14,6 @@ class A019_GreaterFlamingo_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per connected ' . Icons::AFRICA;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::WATER, Icons::BIRD];
     $this->continents = [Icons::AFRICA];
   }

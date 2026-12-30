@@ -16,7 +16,6 @@ class P077_ExpertInHerbivores_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '1 per ' . Icons::HERBIVORE;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = '####ongoingwhen you play a herbivore, take 1 building from the display';
     $this->categories = [Icons::HERBIVORE];
     $this->listeningIcon = Icons::HERBIVORE;
     $this->listeningBonuses = [[Effects::TAKE_TILE => Tile::TILE_BUILDING]];

@@ -14,7 +14,6 @@ class P098_PrimateBreeding_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '2 per connected ' . Icons::PRIMATE;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::PRIMATE];
   }
 }

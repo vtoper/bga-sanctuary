@@ -15,7 +15,6 @@ class P076_Primatologist_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '1 per ' . Icons::PRIMATE;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = '####ongoingwhen you play a primate, relocate 1 tile in your zoo';
     $this->categories = [Icons::PRIMATE];
     $this->listeningIcon = Icons::PRIMATE;
     $this->listeningBonuses = [[Effects::RELOCATE => 1]];

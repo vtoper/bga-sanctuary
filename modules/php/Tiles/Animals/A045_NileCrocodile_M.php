@@ -15,7 +15,6 @@ class A045_NileCrocodile_M extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'M';
-    //effect = 'immediate take 1 tile from the display';
     $this->effect = [Effects::TAKE_TILE => null];
 
     $this->categories = [Icons::WATER, Icons::REPTILE];

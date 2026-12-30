@@ -14,7 +14,6 @@ class P096_BirdBreeding_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '2 per connected ' . Icons::BIRD;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::BIRD];
   }
 }

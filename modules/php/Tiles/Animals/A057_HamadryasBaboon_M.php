@@ -15,7 +15,6 @@ class A057_HamadryasBaboon_M extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 8;
     $this->strength = 4;
     $this->gender = 'M';
-    //effect = 'immediate draw 1 tile from the pile';
     $this->categories = [Icons::ROCK, Icons::PRIMATE];
     $this->effect = [Effects::DRAW_TILE => 1];
     $this->continents = [Icons::AFRICA];

@@ -16,7 +16,6 @@ class P078_Ornithologist_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '1 per ' . Icons::BIRD;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = '####ongoingwhen you play a bird, place 1 open area from the pile in your zoo';
     $this->categories = [Icons::BIRD];
     $this->listeningIcon = Icons::BIRD;
     $this->listeningBonuses = [[Effects::PLACE_OPEN_AREAS => 1]];

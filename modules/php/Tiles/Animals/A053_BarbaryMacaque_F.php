@@ -15,7 +15,6 @@ class A053_BarbaryMacaque_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 5;
     $this->strength = 3;
     $this->gender = 'F';
-    //effect = 'immediate move 1 action to position 1';
     $this->effect = [Effects::MOVE_ACTION_CARD => 1];
     $this->categories = [Icons::WATER, Icons::PRIMATE];
     $this->continents = [Icons::EUROPE];

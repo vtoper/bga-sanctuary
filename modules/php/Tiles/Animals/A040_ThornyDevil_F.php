@@ -14,7 +14,6 @@ class A040_ThornyDevil_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 4;
     $this->strength = 2;
     $this->gender = 'F';
-    //effect = '';
     $this->categories = [Icons::ROCK, Icons::REPTILE];
     $this->continents = [Icons::AUSTRALIA];
     $this->pair = 'A041_ThornyDevil_M';

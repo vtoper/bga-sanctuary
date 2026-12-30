@@ -5,7 +5,6 @@ namespace Bga\Games\sanctuary\Managers;
 use Bga\Games\sanctuary\Framework\Db\CachedPieces;
 use Bga\Games\sanctuary\Framework\Db\Collection;
 use Bga\Games\sanctuary\Game;
-use Bga\Games\sanctuary\Models\Assignment;
 use Bga\Games\sanctuary\Models\ActionCard;
 
 
@@ -30,14 +29,15 @@ class ActionCards extends CachedPieces
     $className = "Bga\Games\sanctuary\ActionCards\Action" . $type;
     return new $className($row);
   }
-  public static function getInstances(array $types)
-  {
-    $cards = new Collection();
-    foreach ($types as $type) {
-      $cards[] = self::getInstance($type);
-    }
-    return $cards;
-  }
+  // unused
+  // public static function getInstances(array $types)
+  // {
+  //   $cards = new Collection();
+  //   foreach ($types as $type) {
+  //     $cards[] = self::getInstance($type);
+  //   }
+  //   return $cards;
+  // }
 
   /* Creation of the cards */
   protected static $actionCards = ['Project', 'Rock', 'Water', 'Forest'];
@@ -75,13 +75,14 @@ class ActionCards extends CachedPieces
     return self::create($cards, null);
   }
 
-  public static function setupNextGame()
-  {
-    self::DB()
-      ->delete()
-      ->run();
-    self::invalidate();
-  }
+  // unused
+  // public static function setupNextGame()
+  // {
+  //   self::DB()
+  //     ->delete()
+  //     ->run();
+  //   self::invalidate();
+  // }
 
   public static function getOfPlayer(int $pId): Collection
   {

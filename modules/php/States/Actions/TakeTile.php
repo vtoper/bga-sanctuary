@@ -157,7 +157,7 @@ class TakeTile extends ActionStateWithRevert
 
         $this->notify->all('takeTiles', $msg, [
             'player' => $player,
-            'cards' => $tiles,
+            'tiles' => $tiles,
         ]);
 
         return $this->resolve(["n" => count($cardIds)]);

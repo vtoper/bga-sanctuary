@@ -14,7 +14,6 @@ class A047_AmericanAnole_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '1 per connected ' . Icons::FOREST;
     $this->strength = 2;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::FOREST, Icons::REPTILE];
     $this->continents = [Icons::AMERICAS];
   }

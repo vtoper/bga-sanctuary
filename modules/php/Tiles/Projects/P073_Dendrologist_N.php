@@ -14,7 +14,6 @@ class P073_Dendrologist_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '1 per connected ' . Icons::FOREST;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = '####ongoingplay forest tile with 1 less action strength';
     $this->categories = [Icons::FOREST];
     $this->reduction = [Icons::FOREST => 1];
   }

@@ -70,22 +70,24 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
 
     */
 
-    public function canTakeAction($action, $ctx)
-    {
-        $stateClass = "\\Bga\\Games\\sanctuary\\States\\" . $this->action;
-        return $stateClass(Game::get(), $ctx)->isDoable($this, $ctx);
-    }
+    // unused
+    // public function canTakeAction($action, $ctx)
+    // {
+    //     $stateClass = "\\Bga\\Games\\sanctuary\\States\\" . $this->action;
+    //     return $stateClass(Game::get(), $ctx)->isDoable($this, $ctx);
+    // }
 
-    public function isCardUpgraded($cardType)
-    {
-        $card = null;
-        foreach (self::getActionCards() as $cId => $oCard) {
-            if ($oCard->getActionType() == $cardType) {
-                $card = $oCard;
-            }
-        }
-        return is_null($card) ? false : $card->getLevel() == 2;
-    }
+    // unused
+    // public function isCardUpgraded($cardType)
+    // {
+    //     $card = null;
+    //     foreach (self::getActionCards() as $cId => $oCard) {
+    //         if ($oCard->getActionType() == $cardType) {
+    //             $card = $oCard;
+    //         }
+    //     }
+    //     return is_null($card) ? false : $card->getLevel() == 2;
+    // }
 
     public function getTileRange()
     {
@@ -103,10 +105,11 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
         return $this->conservationMarker;
     }
 
-    public function setConservation($n)
-    {
-        return $this->setConservationMarker($n);
-    }
+    // unused
+    // public function setConservation($n)
+    // {
+    //     return $this->setConservationMarker($n);
+    // }
 
     public function incConservation($n = 1)
     {
@@ -135,10 +138,11 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
         return ActionCards::getOfPlayer($this->id);
     }
 
-    public function getActionCardInPosition($position)
-    {
-        return ActionCards::getInPosition($this->id, $position);
-    }
+    // unused
+    // public function getActionCardInPosition($position)
+    // {
+    //     return ActionCards::getInPosition($this->id, $position);
+    // }
 
     public function getActionCardOfType($type)
     {
@@ -149,15 +153,16 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
             ->first();
     }
 
-    public function getActionCardInUse()
-    {
-        foreach (self::getActionCards() as $cId => $card) {
-            if ($card->getStatus() === 1) {
-                return $card;
-            }
-        }
-        return null;
-    }
+    // unused
+    // public function getActionCardInUse()
+    // {
+    //     foreach (self::getActionCards() as $cId => $card) {
+    //         if ($card->getStatus() === 1) {
+    //             return $card;
+    //         }
+    //     }
+    //     return null;
+    // }
 
     public function moveActionCard($type, $position = 1)
     {
@@ -267,12 +272,13 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
         return $baseLimit;
     }
 
-    public function getHandStatus(): array
-    {
-        $limit = $this->getHandLimit();
-        $tooMuch = $this->getHand()->count() > $limit;
-        return [$limit, $tooMuch];
-    }
+    // unused
+    // public function getHandStatus(): array
+    // {
+    //     $limit = $this->getHandLimit();
+    //     $tooMuch = $this->getHand()->count() > $limit;
+    //     return [$limit, $tooMuch];
+    // }
 
     public function getScoringHand()
     {
@@ -297,14 +303,15 @@ class Player extends \Bga\Games\sanctuary\Framework\Models\Player
     }
 
     // Useful for flocking
-    public function getBiggestHerbivore()
-    {
-        $n = 0;
-        foreach ($this->getPlayedAnimal(Icons::HERBIVORE) as $animal) {
-            $n = max($n, $animal->getEnclosureSize());
-        }
-        return $n;
-    }
+    // unused
+    // public function getBiggestHerbivore()
+    // {
+    //     $n = 0;
+    //     foreach ($this->getPlayedAnimal(Icons::HERBIVORE) as $animal) {
+    //         $n = max($n, $animal->getEnclosureSize());
+    //     }
+    //     return $n;
+    // }
 
     public function hasPlayedCard($id)
     {

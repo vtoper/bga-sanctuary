@@ -14,7 +14,6 @@ class A049_CommonWallLizard_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '1 per connected ' . Icons::ROCK;
     $this->strength = 2;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::ROCK, Icons::REPTILE];
     $this->continents = [Icons::EUROPE];
   }

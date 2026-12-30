@@ -14,7 +14,6 @@ class A023_ScarletMacaw_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 4;
     $this->strength = 4;
     $this->gender = 'F';
-    //effect = '';
     $this->categories = [Icons::FOREST, Icons::BIRD];
     $this->continents = [Icons::AMERICAS];
     $this->pair = 'A022_ScarletMacaw_M';

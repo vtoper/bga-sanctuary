@@ -14,7 +14,6 @@ class A032_AlpineIbex_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per connected ' . Icons::ROCK;
     $this->strength = 3;
     $this->gender = 'F';
-    //effect = '';
     $this->categories = [Icons::ROCK, Icons::HERBIVORE];
     $this->continents = [Icons::EUROPE];
     $this->pair = 'A031_AlpineIbex_M';

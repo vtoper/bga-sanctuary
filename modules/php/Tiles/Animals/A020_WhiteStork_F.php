@@ -16,7 +16,6 @@ class A020_WhiteStork_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->strength = 3;
     $this->gender = 'F';
     $this->effect = [Effects::PLACE_OPEN_AREAS => 1];
-    //effect = 'immediate place 1 open area from the pile in your zoo';
     $this->categories = [Icons::FOREST, Icons::BIRD];
     $this->continents = [Icons::EUROPE];
     $this->pair = 'A021_WhiteStork_M';

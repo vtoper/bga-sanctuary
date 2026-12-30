@@ -14,7 +14,6 @@ class P100_ReptileBreeding_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '2 per connected ' . Icons::REPTILE;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::REPTILE];
   }
 }

@@ -202,21 +202,21 @@ class AutomaticActionState extends \Bga\GameFramework\States\GameState
         return $classname;
     }
 
-    protected function checkListeners($method, $player, $args = [])
-    {
-        $event = array_merge(
-            [
-                'pId' => $player->getId(),
-                'type' => 'action',
-                'action' => $this->getClassName(),
-                'method' => $method,
-            ],
-            $args
-        );
+    // protected function  checkListeners($method, $player, $args = [])
+    // {
+    //     $event = array_merge(
+    //         [
+    //             'pId' => $player->getId(),
+    //             'type' => 'action',
+    //             'action' => $this->getClassName(),
+    //             'method' => $method,
+    //         ],
+    //         $args
+    //     );
 
-        $reaction = Tiles::getReaction($event);
-        Engine::insertOrUpdateParallelChilds($reaction);
-    }
+    //     $reaction = Tiles::getReaction($event);
+    //     Engine::insertOrUpdateParallelChilds($reaction);
+    // }
 
     protected function checkIconsListeners($icons, $player)
     {
@@ -225,12 +225,12 @@ class AutomaticActionState extends \Bga\GameFramework\States\GameState
         Engine::pushAfterFinishingChilds($afterReaction);
     }
 
-    public function checkAfterListeners($player, $args = [], $duringActionListener = true)
-    {
-        if ($duringActionListener) {
-            $this->checkListeners($this->getClassName(), $player, $args);
-        }
-        $this->checkListeners('ImmediatelyAfter' . $this->getClassName(), $player, $args);
-        $this->checkListeners('After' . $this->getClassName(), $player, $args);
-    }
+    // public function checkAfterListeners($player, $args = [], $duringActionListener = true)
+    // {
+    //     if ($duringActionListener) {
+    //         $this->checkListeners($this->getClassName(), $player, $args);
+    //     }
+    //     $this->checkListeners('ImmediatelyAfter' . $this->getClassName(), $player, $args);
+    //     $this->checkListeners('After' . $this->getClassName(), $player, $args);
+    // }
 }

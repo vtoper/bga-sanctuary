@@ -45,10 +45,10 @@ class ZooMap
     }
   }
 
-  public function canUseEffect()
-  {
-    return true;
-  }
+  // public function canUseEffect()
+  // {
+  //   return true;
+  // }
 
 
   public function getId()
@@ -62,10 +62,11 @@ class ZooMap
   }
 
 
-  public function getBonuses()
-  {
-    return $this->bonuses;
-  }
+  // unused
+  // public function getBonuses()
+  // {
+  //   return $this->bonuses;
+  // }
 
 
   public function getUiData()
@@ -112,10 +113,11 @@ class ZooMap
     return null;
   }
 
-  public function refresh()
-  {
-    $this->fetchDatas();
-  }
+  // unused
+  // public function refresh()
+  // {
+  //   $this->fetchDatas();
+  // }
 
   /**
    * Fetch DB for tiles and fill the grid
@@ -310,28 +312,31 @@ class ZooMap
   }
 
 
-  public function hasBuilding($buildingType)
-  {
-    return $this->getBuildingOfType($buildingType) !== null;
-  }
+  // unused
+  // public function hasBuilding($buildingType)
+  // {
+  //   return $this->getBuildingOfType($buildingType) !== null;
+  // }
 
-  protected function getBuildingsNeighbourCells()
-  {
-    $cells = [];
-    foreach (self::getListOfCells() as $cell) {
-      if (!is_null($this->getTileAtPos($cell))) {
-        $cells = array_merge($cells, $this->getNeighbours($cell));
-      }
-    }
-    return Utils::uniqueZones($cells);
-  }
+  // unused
+  // protected function getBuildingsNeighbourCells()
+  // {
+  //   $cells = [];
+  //   foreach (self::getListOfCells() as $cell) {
+  //     if (!is_null($this->getTileAtPos($cell))) {
+  //       $cells = array_merge($cells, $this->getNeighbours($cell));
+  //     }
+  //   }
+  //   return Utils::uniqueZones($cells);
+  // }
 
-  public function isTileAdjacentTo($tile, $cell)
-  {
-    $neighbours = [];
-    $neighbours = $this->getNeighbours($tile);
-    return !empty(Utils::intersectZones([$cell], $neighbours));
-  }
+  // unused
+  // public function isTileAdjacentTo($tile, $cell)
+  // {
+  //   $neighbours = [];
+  //   $neighbours = $this->getNeighbours($tile);
+  //   return !empty(Utils::intersectZones([$cell], $neighbours));
+  // }
 
   protected $checkingCells = null;
   protected $freeCells = null;
@@ -618,19 +623,21 @@ class ZooMap
     return $hex['x'] . '_' . $hex['y'];
   }
 
-  public static function getHexFromId($uid)
-  {
-    $coord = explode('_', $uid);
-    return ['x' => $coord[0], 'y' => $coord[1]];
-  }
+  // unused
+  // public static function getHexFromId($uid)
+  // {
+  //   $coord = explode('_', $uid);
+  //   return ['x' => $coord[0], 'y' => $coord[1]];
+  // }
 
-  public static function extractPos($building)
-  {
-    return [
-      'x' => $building['x'],
-      'y' => $building['y'],
-    ];
-  }
+  // unused
+  // public static function extractPos($building)
+  // {
+  //   return [
+  //     'x' => $building['x'],
+  //     'y' => $building['y'],
+  //   ];
+  // }
 
   public static function createGrid($defaultValue = null)
   {
@@ -683,22 +690,24 @@ class ZooMap
     return $cells;
   }
 
-  protected function isIntersectionNonEmpty($cells1, $cells2)
-  {
-    foreach ($cells1 as $cell1) {
-      foreach ($cells2 as $cell2) {
-        if (self::areSameCell($cell1, $cell2)) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
+  // unused
+  // protected function isIntersectionNonEmpty($cells1, $cells2)
+  // {
+  //   foreach ($cells1 as $cell1) {
+  //     foreach ($cells2 as $cell2) {
+  //       if (self::areSameCell($cell1, $cell2)) {
+  //         return true;
+  //       }
+  //     }
+  //   }
+  //   return false;
+  // }
 
-  protected function getDistance($hex1, $hex2)
-  {
-    $deltaX = abs($hex1['x'] - $hex2['x']);
-    $deltaY = abs($hex1['y'] - $hex2['y']);
-    return $deltaX + max(0, ($deltaY - $deltaX) / 2);
-  }
+  // unused
+  // protected function getDistance($hex1, $hex2)
+  // {
+  //   $deltaX = abs($hex1['x'] - $hex2['x']);
+  //   $deltaY = abs($hex1['y'] - $hex2['y']);
+  //   return $deltaX + max(0, ($deltaY - $deltaX) / 2);
+  // }
 }

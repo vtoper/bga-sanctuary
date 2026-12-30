@@ -14,7 +14,6 @@ class A030_AfricanBushElephant_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 10;
     $this->strength = 5;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::UNDEFINED, Icons::HERBIVORE];
     $this->continents = [Icons::AFRICA];
     $this->openAreas = ['NW', 'SW', 'SE'];

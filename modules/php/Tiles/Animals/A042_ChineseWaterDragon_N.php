@@ -14,7 +14,6 @@ class A042_ChineseWaterDragon_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '1 per connected ' . Icons::WATER;
     $this->strength = 2;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::WATER, Icons::REPTILE];
     $this->continents = [Icons::ASIA];
   }

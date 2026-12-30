@@ -15,7 +15,6 @@ class P075_Herpetologist_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '1 per ' . Icons::REPTILE;
     $this->strength = 4;
     $this->gender = 'N';
-    //effect = '####ongoingwhen you play a reptile, take 1 tile from the display';
     $this->categories = [Icons::REPTILE];
     $this->listeningIcon = Icons::REPTILE;
     $this->listeningBonuses = [[Effects::TAKE_TILE => 1]];

@@ -43,14 +43,15 @@ class Hunter extends ActionStateWithRevert
         $animals = $cards->filter(function ($card) {
             return $card->getType() == Tile::TILE_ANIMAL;
         });
-
         return [
             'n' => $this->getNodeArgs('n', 1),
             '_private' => [
                 'active' => [
-                    'cardIds' => $animals->getIds(),
+                    'validIds' => $animals->getIds(),
+                    'cardIds' => $cards->getIds(),
                 ],
             ],
+            'source' => $this->getSource()->getUiData()
         ];
     }
 

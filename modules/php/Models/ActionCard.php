@@ -5,7 +5,6 @@ namespace Bga\Games\sanctuary\Models;
 use Bga\Games\sanctuary\Managers\Players;
 use Bga\Games\sanctuary\Managers\Globals;
 use Bga\Games\sanctuary\Managers\Meeples;
-use Bga\Games\sanctuary\Managers\Actions;
 use Bga\Games\sanctuary\Framework\Engine\Utils;
 use Bga\Games\sanctuary\Game;
 
@@ -56,25 +55,26 @@ class ActionCard extends \Bga\Games\sanctuary\Framework\Db\DB_Model
     return $strength;
   }
 
-  public function getPlayableStrengths($player, $ignoreXTokens = false): array
-  {
-    $baseStrength = $this->getCurrentStrength();
-    $maxStrength = $ignoreXTokens ? 10 : $baseStrength;
-
-    $strengths = [];
-    for ($strength = $baseStrength; $strength <= $maxStrength; $strength++) {
-      // If the card strength reduce below 1 with constriction, cannot play this strength
-      if ($strength < 1) {
-        continue;
-      }
-
-      if ($this->canBePlayed($player, $strength)) {
-        $strengths[$strength] = $strength - $baseStrength;
-      }
-    }
-
-    return $strengths;
-  }
+  // unused
+  // public function getPlayableStrengths($player, $ignoreXTokens = false): array
+  // {
+  //   $baseStrength = $this->getCurrentStrength();
+  //   $maxStrength = $ignoreXTokens ? 10 : $baseStrength;
+  //
+  //   $strengths = [];
+  //   for ($strength = $baseStrength; $strength <= $maxStrength; $strength++) {
+  //     // If the card strength reduce below 1 with constriction, cannot play this strength
+  //     if ($strength < 1) {
+  //       continue;
+  //     }
+  //
+  //     if ($this->canBePlayed($player, $strength)) {
+  //       $strengths[$strength] = $strength - $baseStrength;
+  //     }
+  //   }
+  //
+  //   return $strengths;
+  // }
 
   public function canBePlayed($player, $strength = null)
   {

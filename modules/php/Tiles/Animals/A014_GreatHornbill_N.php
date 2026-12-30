@@ -14,7 +14,6 @@ class A014_GreatHornbill_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per connected ' . Icons::ASIA;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::FOREST, Icons::BIRD];
     $this->continents = [Icons::ASIA];
   }

@@ -14,7 +14,6 @@ class A016_TocoToucan_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per connected ' . Icons::AMERICAS;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::ROCK, Icons::BIRD];
     $this->continents = [Icons::AMERICAS];
   }

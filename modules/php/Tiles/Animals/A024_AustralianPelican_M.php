@@ -15,7 +15,6 @@ class A024_AustralianPelican_M extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 6;
     $this->strength = 4;
     $this->gender = 'M';
-    //effect = 'immediate place 1 open area from the pile in your zoo';
     $this->effect = [Effects::PLACE_OPEN_AREAS => 1];
     $this->categories = [Icons::WATER, Icons::BIRD];
     $this->continents = [Icons::AUSTRALIA];

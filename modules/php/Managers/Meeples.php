@@ -58,10 +58,11 @@ class Meeples extends CachedPieces
   }
 
 
-  public static function countMeeples(string|array $location, string|array $type): int
-  {
-    return self::getOfType($location, $type)->count();
-  }
+  // unused
+  // public static function countMeeples(string|array $location, string|array $type): int
+  // {
+  //   return self::getOfType($location, $type)->count();
+  // }
 
   public static function getOfType(string|array $location, string|array $type): Collection
   {

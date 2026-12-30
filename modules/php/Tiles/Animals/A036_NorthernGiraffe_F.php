@@ -16,7 +16,6 @@ class A036_NorthernGiraffe_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 7;
     $this->strength = 4;
     $this->gender = 'F';
-    //effect = 'immediate take 1 building from the display';
     $this->effect = [Effects::TAKE_TILE => Tile::TILE_BUILDING];
 
     $this->categories = [Icons::FOREST, Icons::HERBIVORE];

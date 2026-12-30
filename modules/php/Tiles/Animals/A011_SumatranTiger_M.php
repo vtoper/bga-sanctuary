@@ -15,7 +15,6 @@ class A011_SumatranTiger_M extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 8;
     $this->strength = 5;
     $this->gender = 'M';
-    //effect = 'immediate take 1 conservation token';
     $this->effect = [Effects::CONSERVATION => 1];
 
     $this->categories = [Icons::WATER, Icons::PREDATOR];

@@ -61,15 +61,16 @@ class Tile extends  \Bga\Games\sanctuary\Framework\Db\DB_Model
     return $this->implemented;
   }
 
-  public function getTypeStr()
-  {
-    return '';
-  }
+  // unused
+  // public function getTypeStr()
+  // {
+  //   return '';
+  // }
 
-  public function getUiData()
-  {
-    return $this->jsonSerialize(); // Static datas are already in js file
-  }
+  // public function getUiData()
+  // {
+  //   return $this->jsonSerialize(); // Static datas are already in js file
+  // }
 
   public function isPlayed()
   {
@@ -82,20 +83,23 @@ class Tile extends  \Bga\Games\sanctuary\Framework\Db\DB_Model
     return $t[0] == 'pool' ? ((int) $t[1]) : null;
   }
 
-  public function isInPool()
-  {
-    return !is_null($this->getPoolNumber());
-  }
+  // unused
+  // public function isInPool()
+  // {
+  //   return !is_null($this->getPoolNumber());
+  // }
 
-  public function getMark()
-  {
-    return $this->getTokensOnIt()->first();
-  }
+  // unused
+  // public function getMark()
+  // {
+  //   return $this->getTokensOnIt()->first();
+  // }
 
-  public function isMarked(): bool
-  {
-    return false;
-  }
+  // unused
+  // public function isMarked(): bool
+  // {
+  //   return false;
+  // }
 
   public function isOpenArea(): bool
   {
@@ -119,15 +123,16 @@ class Tile extends  \Bga\Games\sanctuary\Framework\Db\DB_Model
     return $this->getLocation() == 'hand' ? 0 : $this->getPoolNumber();
   }
 
-  public function getBuyCost($player)
-  {
-    $cost = $this->getCost() + $this->getFolder();
-    foreach ($this->getContinents() as $continent) {
-      $partnerZoo = $player->getPartnerZoos($continent);
-      $cost -= 3 * $partnerZoo->count();
-    }
-    return $cost;
-  }
+  // unused
+  // public function getBuyCost($player)
+  // {
+  //   $cost = $this->getCost() + $this->getFolder();
+  //   foreach ($this->getContinents() as $continent) {
+  //     $partnerZoo = $player->getPartnerZoos($continent);
+  //     $cost -= 3 * $partnerZoo->count();
+  //   }
+  //   return $cost;
+  // }
 
 
   // /**
@@ -253,10 +258,11 @@ class Tile extends  \Bga\Games\sanctuary\Framework\Db\DB_Model
     return ucfirst($target);
   }
 
-  public function getScoreBonus()
-  {
-    return null;
-  }
+  // unused
+  // public function getScoreBonus()
+  // {
+  //   return null;
+  // }
 
   /**
    * Event modifiers template

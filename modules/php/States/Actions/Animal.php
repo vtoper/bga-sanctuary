@@ -226,7 +226,6 @@ class Animal extends ActionStateWithRevert
         // If we placed an animal near it's pair,  player earn a conservation marker
         $map->addConservationMarker($playedAnimal);
 
-        // TODO
         // Effects of the played tile to insert
         $abilities = $playedAnimal->getEffect();
         if (!empty($abilities)) {
@@ -242,11 +241,11 @@ class Animal extends ActionStateWithRevert
 
 
         // Reactions to insert
-        // Check if we have reaction from listeners
-        $eventData = [
-            'animal' => $playedAnimal->getId(),
-        ];
-        $this->checkListeners('Animals', $player, $eventData);
+        // // Check if we have reaction from listeners
+        // $eventData = [
+        //     'animal' => $playedAnimal->getId(),
+        // ];
+        // $this->checkListeners('Animals', $player, $eventData);
         $this->checkIconsListeners($animal->getIcons(), $player);
 
         return $this->resolve(['tileId' => $tileId]);

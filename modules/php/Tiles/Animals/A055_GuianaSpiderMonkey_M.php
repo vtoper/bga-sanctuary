@@ -15,7 +15,6 @@ class A055_GuianaSpiderMonkey_M extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per tile in hand';
     $this->strength = 5;
     $this->gender = 'M';
-    //effect = 'immediate take 1 conservation token';
     $this->effect = [Effects::CONSERVATION => 1];
 
     $this->categories = [Icons::FOREST, Icons::PRIMATE];

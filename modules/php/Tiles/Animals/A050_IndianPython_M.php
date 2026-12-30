@@ -15,7 +15,6 @@ class A050_IndianPython_M extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = 4;
     $this->strength = 3;
     $this->gender = 'M';
-    //effect = 'immediate relocate 1 tile in your zoo';
     $this->effect = [Effects::RELOCATE => 1];
     $this->categories = [Icons::ROCK, Icons::REPTILE];
     $this->continents = [Icons::ASIA];

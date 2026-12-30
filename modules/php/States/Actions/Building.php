@@ -138,9 +138,9 @@ class Building extends ActionStateWithRevert
             throw new UserException('This location is not available for this building. Should not happen');
         }
 
-        $building = Tiles::get($tileId) ?? null;
+        //    $building = Tiles::get($tileId) ?? null;
 
-        $locationKey = $position['x'] . '_' . $position['y'];
+        // $locationKey = $position['x'] . '_' . $position['y'];
 
         $map = $player->map();
         [$playedBuilding, $bonuses] = $map->addTile($tileId, $position);
@@ -156,7 +156,6 @@ class Building extends ActionStateWithRevert
             'i18n' => ['building_name'],
         ]);
 
-        // TODO
         // Effects of the played tile to insert
         $abilities = $playedBuilding->getEffect();
         if (!empty($abilities)) {
@@ -165,10 +164,9 @@ class Building extends ActionStateWithRevert
             }
             $this->insertBonusesFlow($abilities, '', '', $playedBuilding->getId());
         }
-        // Bonuses to insert
         // Reactions to insert
-        //Tiles::applyEffects($player, 'AnimalPlayed', $effectArgs);
-        // 
+        $this->checkIconsListeners($playedBuilding->getIcons(), $player);
+
 
         return $this->resolve(['building', 'tileId' => $tileId]);
     }

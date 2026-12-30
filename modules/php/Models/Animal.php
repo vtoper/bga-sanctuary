@@ -49,10 +49,11 @@ class Animal extends Tile
   }
 
 
-  public function getContinent()
-  {
-    return $this->getContinents()[0] ?? null;
-  }
+  // unused
+  // public function getContinent()
+  // {
+  //   return $this->getContinents()[0] ?? null;
+  // }
 
   /**
    * Return the animal's habitat (one of Icons::HABITATS), or null if it has no habitat (undefined)

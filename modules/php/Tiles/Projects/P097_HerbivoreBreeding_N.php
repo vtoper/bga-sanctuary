@@ -14,7 +14,6 @@ class P097_HerbivoreBreeding_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '2 per connected ' . Icons::HERBIVORE;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::HERBIVORE];
   }
 }

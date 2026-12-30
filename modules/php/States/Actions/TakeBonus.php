@@ -5,7 +5,6 @@ namespace Bga\Games\Sanctuary\States\Actions;
 use Bga\Games\Sanctuary\Managers\Meeples;
 use Bga\Games\Sanctuary\Models\ZooMap;
 
-use Bga\Games\Sanctuary\Helpers\Utils;
 // use Bga\Games\Sanctuary\Models\Player;
 use Bga\Games\sanctuary\Framework\Models\Player;
 
@@ -45,7 +44,7 @@ class TakeBonus extends AutomaticActionState
   public function isIrreversible(?Player $player = null): bool
   {
     list($type, $n, $source) = $this->getBonus();
-    return $type == ZooMap::DRAW_TILE;
+    return $type == Effects::DRAW_TILE;
   }
 
   public function getFlow($player)

@@ -48,10 +48,11 @@ class Project extends Tile
 
 
 
-  public function countIcon($icon)
-  {
-    return $this->getPlayer()->countCardIcon($icon);
-  }
+  // unused
+  // public function countIcon($icon)
+  // {
+  //   return $this->getPlayer()->countCardIcon($icon);
+  // }
 
   public function matchesPlayConstraints(int $maxStrength, array $reduction = []): bool
   {
@@ -67,20 +68,21 @@ class Project extends Tile
     return true;
   }
 
-  public function getBonuses()
-  {
-    $bonuses = [];
-    if ($this->getAppeal() > 0) {
-      $bonuses[] = [APPEAL => $this->getAppeal()];
-    }
-    if ($this->getConservation() > 0) {
-      $bonuses[] = [CONSERVATION => $this->getConservation()];
-    }
-    if ($this->getReputation() > 0) {
-      $bonuses[] = [REPUTATION => $this->getReputation()];
-    }
-    return $bonuses;
-  }
+  // unused
+  // public function getBonuses()
+  // {
+  //   $bonuses = [];
+  //   if ($this->getAppeal() > 0) {
+  //     $bonuses[] = [APPEAL => $this->getAppeal()];
+  //   }
+  //   if ($this->getConservation() > 0) {
+  //     $bonuses[] = [CONSERVATION => $this->getConservation()];
+  //   }
+  //   if ($this->getReputation() > 0) {
+  //     $bonuses[] = [REPUTATION => $this->getReputation()];
+  //   }
+  //   return $bonuses;
+  // }
 
   public function getIcons()
   {
@@ -95,15 +97,17 @@ class Project extends Tile
     return null;
   }
 
-  public function getImmediate()
-  {
-    return null;
-  }
+  // unused
+  // public function getImmediate()
+  // {
+  //   return null;
+  // }
 
-  public function getPassive()
-  {
-    return [];
-  }
+  // unused
+  // public function getPassive()
+  // {
+  //   return [];
+  // }
 
 
   public function getIconsReaction($icons, $isOwnZoo)

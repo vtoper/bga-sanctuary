@@ -173,43 +173,44 @@ abstract class FlowConvertor
     die('TakeBonus : bonus type flow not found for ' . $type);
   }
 
-  /**
-   * Return the conservation bonuses rewarded at a given conservation
-   */
-  public static function getConservationBonusesXORNode($conservation)
-  {
-    // Any bonus here ?
-    $bonusMap = Globals::getBonusTiles();
-    $slot = $bonusMap[$conservation] ?? null;
-    if (is_null($slot)) {
-      return null;
-    }
-
-    // Compute node for each of them
-    $childs = [];
-    foreach ($slot as $i => $data) {
-      $bonus = $data['bonus'];
-      $type = array_keys($bonus)[0];
-      $childs[] = [
-        'action' => TAKE_BONUS,
-        'args' => [
-          'type' => $type,
-          'n' => $bonus[$type],
-          'remove' => $data['permanent'] ? '' : "$conservation-$i",
-          'income' => false,
-        ],
-      ];
-    }
-
-    return empty($childs)
-      ? null
-      : (count($childs) == 1
-        ? $childs[0]
-        : [
-          'type' => \NODE_XOR,
-          'childs' => $childs,
-        ]);
-  }
+  // unused
+  // /**
+  //  * Return the conservation bonuses rewarded at a given conservation
+  //  */
+  // public static function getConservationBonusesXORNode($conservation)
+  // {
+  //   // Any bonus here ?
+  //   $bonusMap = Globals::getBonusTiles();
+  //   $slot = $bonusMap[$conservation] ?? null;
+  //   if (is_null($slot)) {
+  //     return null;
+  //   }
+  //
+  //   // Compute node for each of them
+  //   $childs = [];
+  //   foreach ($slot as $i => $data) {
+  //     $bonus = $data['bonus'];
+  //     $type = array_keys($bonus)[0];
+  //     $childs[] = [
+  //       'action' => TAKE_BONUS,
+  //       'args' => [
+  //         'type' => $type,
+  //         'n' => $bonus[$type],
+  //         'remove' => $data['permanent'] ? '' : "$conservation-$i",
+  //         'income' => false,
+  //       ],
+  //     ];
+  //   }
+  //
+  //   return empty($childs)
+  //     ? null
+  //     : (count($childs) == 1
+  //       ? $childs[0]
+  //       : [
+  //         'type' => \NODE_XOR,
+  //         'childs' => $childs,
+  //       ]);
+  // }
 
   const effectClassMapping = [
     Effects::CONSERVATION => Gain::class,

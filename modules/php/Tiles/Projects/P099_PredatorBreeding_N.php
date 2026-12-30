@@ -14,7 +14,6 @@ class P099_PredatorBreeding_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = '2 per connected ' . Icons::PREDATOR;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::PREDATOR];
   }
 }

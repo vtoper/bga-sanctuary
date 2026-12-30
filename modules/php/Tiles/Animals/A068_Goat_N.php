@@ -14,7 +14,6 @@ class A068_Goat_N extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '3/9/18 for connected group of ' . Icons::PETTING_ZOO;
     $this->strength = 2;
     $this->gender = 'N';
-    //effect = '';
     $this->categories = [Icons::UNDEFINED, Icons::PETTING_ZOO];
   }
 }

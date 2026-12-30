@@ -15,7 +15,6 @@ class P081_PartnerZooAfrica_N extends \Bga\Games\Sanctuary\Models\Project
     $this->appeal = 0;
     $this->strength = 3;
     $this->gender = 'N';
-    //effect = 'immediate take 1 africa tile from the display####ongoingplay africa tile with 2 less action strength';
     $this->continents = [Icons::AFRICA];
     $this->effect = [Effects::TAKE_TILE => Icons::AFRICA];
     $this->reduction = [Icons::AFRICA => 2];

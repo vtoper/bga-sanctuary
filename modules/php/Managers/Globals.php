@@ -3,7 +3,6 @@
 namespace Bga\Games\sanctuary\Managers;
 
 use Bga\Games\sanctuary\Game;
-use Bga\Games\sanctuary\Models\Component;
 use Bga\Games\Sanctuary\Constants\Icons;
 
 class Globals extends \Bga\Games\sanctuary\Framework\Db\Globals
