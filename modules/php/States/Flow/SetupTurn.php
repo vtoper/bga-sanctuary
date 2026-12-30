@@ -34,8 +34,10 @@ class SetupTurn extends GameState
 
     function onEnteringState(int $activePlayerId)
     {
-        $this->notify->all('message', "New turn");
-        $this->game->giveExtraTime(Players::getActiveId());
+        $this->notify->all('newTurn', clienttranslate('New turn for ${player_name}'), [
+            'player' => Players::get($activePlayerId)
+        ]);
+        $this->game->giveExtraTime($activePlayerId);
         $newNode = [
             "type" => Engine::NODE_SEQUENTIAL,
             "children" => [

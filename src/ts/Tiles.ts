@@ -1,6 +1,7 @@
 import { addCustomTooltip, createDivElement, slide } from './framework/utils';
 import { onClick } from './framework/event';
 import { TILES_DATA } from './tileDatas';
+import { formatIcon } from './format';
 
 // Slots printed on img/market.jpg, locations `pool-1` … `pool-6` — see Tiles::fillPool
 const MARKET_SLOT_COUNT = 6;
@@ -31,7 +32,7 @@ export class Tiles {
     let slotsHtml = '';
     for (let i = 1; i <= MARKET_SLOT_COUNT; i++) {
       slotsHtml += `<div id="pool-slot-${i}" class="pool-slot" data-slot="${i}"></div>`;
-      slotsHtml += `<div class="pool-slot-strength" data-slot="${i}">${i}</div>`;
+      slotsHtml += `<div class="pool-slot-strength" data-slot="${i}">${formatIcon('strength', i)}</div>`;
     }
     poolNode.insertAdjacentHTML('beforeend', slotsHtml);
     poolWrapper.appendChild(poolNode);
