@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Sprite Preview</title>
+<style>
+
+    body {
+      font-family: sans-serif;
+      background: #f8f8f8;
+      color: #333;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 0.5rem;
+    }
+    .icon {
+      width: 100%;
+      max-width: 100px;
+      background-repeat: no-repeat;
+    }
+    .name {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      word-break: break-all;
+    }
+    
+.sprite-marker-upgrade-tiles {
+  background-image: url('../img/icons.png');
+  background-size: 146.892139% auto;
+  background-position: 0.000000% 0.000000%;
+  aspect-ratio: 1094/408;
+  background-repeat: no-repeat;
+}
+.sprite-marker-upgrade-projects {
+  background-image: url('../img/icons.png');
+  background-size: 146.892139% auto;
+  background-position: 0.000000% 33.333333%;
+  aspect-ratio: 1094/408;
+  background-repeat: no-repeat;
+}
+.sprite-marker-upgrade-objective {
+  background-image: url('../img/icons.png');
+  background-size: 146.892139% auto;
+  background-position: 0.000000% 66.666667%;
+  aspect-ratio: 1094/408;
+  background-repeat: no-repeat;
+}
+.sprite-marker-upgrade-animals {
+  background-image: url('../img/icons.png');
+  background-size: 146.892139% auto;
+  background-position: 0.000000% 100.000000%;
+  aspect-ratio: 1094/408;
+  background-repeat: no-repeat;
+}
+.sprite-draw-keep {
+  background-image: url('../img/icons.png');
+  background-size: 918.285714% auto;
+  background-position: 76.815642% 0.000000%;
+  aspect-ratio: 175/98;
+  background-repeat: no-repeat;
+}
+.sprite-small {
+  background-image: url('../img/icons.png');
+  background-size: 979.878049% auto;
+  background-position: 76.230076% 6.933333%;
+  aspect-ratio: 164/150;
+  background-repeat: no-repeat;
+}
+.sprite-large {
+  background-image: url('../img/icons.png');
+  background-size: 979.878049% auto;
+  background-position: 88.011088% 6.933333%;
+  aspect-ratio: 164/150;
+  background-repeat: no-repeat;
+}
+.sprite-building {
+  background-image: url('../img/icons.png');
+  background-size: 1245.736434% auto;
+  background-position: 97.428958% 6.762029%;
+  aspect-ratio: 129/112;
+  background-repeat: no-repeat;
+}
+.sprite-snap {
+  background-image: url('../img/icons.png');
+  background-size: 1245.736434% auto;
+  background-position: 74.424899% 16.905072%;
+  aspect-ratio: 129/112;
+  background-repeat: no-repeat;
+}
+.sprite-animal {
+  background-image: url('../img/icons.png');
+  background-size: 1245.736434% auto;
+  background-position: 83.558863% 16.905072%;
+  aspect-ratio: 129/112;
+  background-repeat: no-repeat;
+}
+.sprite-open-area {
+  background-image: url('../img/icons.png');
+  background-size: 1245.736434% auto;
+  background-position: 92.692828% 16.905072%;
+  aspect-ratio: 129/112;
+  background-repeat: no-repeat;
+}
+.sprite-draw-tiles {
+  background-image: url('../img/icons.png');
+  background-size: 1487.962963% auto;
+  background-position: 73.382255% 27.041150%;
+  aspect-ratio: 108/119;
+  background-repeat: no-repeat;
+}
+.sprite-appeal {
+  background-image: url('../img/icons.png');
+  background-size: 1765.934066% auto;
+  background-position: 80.079156% 27.023499%;
+  aspect-ratio: 91/118;
+  background-repeat: no-repeat;
+}
+.sprite-strength {
+  background-image: url('../img/icons.png');
+  background-size: 1361.864407% auto;
+  background-position: 88.045668% 27.023499%;
+  aspect-ratio: 118/118;
+  background-repeat: no-repeat;
+}
+.sprite-undefined {
+  background-image: url('../img/icons.png');
+  background-size: 1422.123894% auto;
+  background-position: 96.050870% 26.935589%;
+  aspect-ratio: 113/113;
+  background-repeat: no-repeat;
+}
+.sprite-clever {
+  background-image: url('../img/icons.png');
+  background-size: 1575.490196% auto;
+  background-position: 100.000000% 16.828479%;
+  aspect-ratio: 102/105;
+  background-repeat: no-repeat;
+}
+.sprite-conservation-marker {
+  background-image: url('../img/icons.png');
+  background-size: 2034.177215% auto;
+  background-position: 83.835079% 0.000000%;
+  aspect-ratio: 79/89;
+  background-repeat: no-repeat;
+}
+.sprite-immediate {
+  background-image: url('../img/icons.png');
+  background-size: 5356.666667% auto;
+  background-position: 86.620165% 0.000000%;
+  aspect-ratio: 30/68;
+  background-repeat: no-repeat;
+}
+.sprite-all-colors {
+  background-image: url('../img/icons.png');
+  background-size: 3279.591837% auto;
+  background-position: 89.987163% 0.000000%;
+  aspect-ratio: 49/49;
+  background-repeat: no-repeat;
+}
+</style>
+</head>
+<body>
+<h1>Sprite Preview</h1>
+<div class='grid'>
+<div class='tile'><div class='icon sprite-marker-upgrade-tiles'></div><div class='name'>marker-upgrade-tiles</div></div>
+<div class='tile'><div class='icon sprite-marker-upgrade-projects'></div><div class='name'>marker-upgrade-projects</div></div>
+<div class='tile'><div class='icon sprite-marker-upgrade-objective'></div><div class='name'>marker-upgrade-objective</div></div>
+<div class='tile'><div class='icon sprite-marker-upgrade-animals'></div><div class='name'>marker-upgrade-animals</div></div>
+<div class='tile'><div class='icon sprite-draw-keep'></div><div class='name'>draw-keep</div></div>
+<div class='tile'><div class='icon sprite-small'></div><div class='name'>small</div></div>
+<div class='tile'><div class='icon sprite-large'></div><div class='name'>large</div></div>
+<div class='tile'><div class='icon sprite-building'></div><div class='name'>building</div></div>
+<div class='tile'><div class='icon sprite-snap'></div><div class='name'>snap</div></div>
+<div class='tile'><div class='icon sprite-animal'></div><div class='name'>animal</div></div>
+<div class='tile'><div class='icon sprite-open-area'></div><div class='name'>open-area</div></div>
+<div class='tile'><div class='icon sprite-draw-tiles'></div><div class='name'>draw-tiles</div></div>
+<div class='tile'><div class='icon sprite-appeal'></div><div class='name'>appeal</div></div>
+<div class='tile'><div class='icon sprite-strength'></div><div class='name'>strength</div></div>
+<div class='tile'><div class='icon sprite-undefined'></div><div class='name'>undefined</div></div>
+<div class='tile'><div class='icon sprite-clever'></div><div class='name'>clever</div></div>
+<div class='tile'><div class='icon sprite-conservation-marker'></div><div class='name'>conservation-marker</div></div>
+<div class='tile'><div class='icon sprite-immediate'></div><div class='name'>immediate</div></div>
+<div class='tile'><div class='icon sprite-all-colors'></div><div class='name'>all-colors</div></div>
+</div>
+</body></html>

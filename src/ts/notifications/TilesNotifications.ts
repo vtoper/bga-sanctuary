@@ -24,20 +24,16 @@ export class TilesNotifications {
 
   // TakeTile::actTakeTile — tiles slide from their market slot into the player's hand
   async notif_takeTiles(args) {
-    await Tiles.takeTilesFromPool(
-      args.cards ?? [],
-      args.player_id,
-      `player_board_${args.player_id}`
-    );
+    await Tiles.takeTilesFromPool(args.cards ?? [], args.player_id, `player_board_${args.player_id}`);
   }
 
   // Tiles::draw, private part — the drawing player also gets the actual tiles
-  async notif_pDrawCards(args) {
+  async notif_pDrawTiles(args) {
     Tiles.addTilesToHand(args.player_id, args.cards ?? []);
   }
 
-  // Tiles::notificationDiscardCards, private part — the discarding player gets the actual tiles
-  async notif_pDiscardCards(args) {
+  // Tiles::notificationDiscardTiles, private part — the discarding player gets the actual tiles
+  async notif_pDiscardTiles(args) {
     const tileIds = (args.cards ?? []).map((tile) => tile.id);
     Tiles.removeHandTiles(args.player_id, tileIds);
   }
@@ -77,8 +73,7 @@ export class TilesNotifications {
 
   // Relocate::actRelocate — tile moved from one cell of the map to another
   async notif_tileRelocated(args) {
-    Tiles.clearMapCell(args.player_id, args.fromX, args.fromY);
-    Tiles.setTileOnBoard(args.player_id, args.tile);
+    Tiles.slideTileFromTopBar(args.player_id, args.tile);
   }
 
   // Pouch::actPouch — tiles spent from hand in exchange for pouch markers

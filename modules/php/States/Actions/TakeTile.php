@@ -120,11 +120,12 @@ class TakeTile extends ActionStateWithRevert
 
     public function onEnteringState(int $activePlayerId)
     {
-        $args = $this->getActionArgs($activePlayerId);
-        // Only one tile to take, do it automatically
-        if (count($args['cardIds']) > 0 && count($args['cardIds']) <= $this->getNodeArgs("max", 1)) {
-            return $this->actTakeTile($args['cardIds']);
-        }
+        // No automation for now
+        // $args = $this->getActionArgs($activePlayerId);
+        // // Only one tile to take, do it automatically
+        // if (count($args['cardIds']) > 0 && count($args['cardIds']) <= $this->getNodeArgs("max", 1)) {
+        //     return $this->actTakeTile($args['cardIds']);
+        // }
     }
 
     #[PossibleAction]
@@ -149,9 +150,9 @@ class TakeTile extends ActionStateWithRevert
             $tiles[] = $tile;
         }
 
-        $msg = clienttranslate('${player_name} takes ${card_names} in reputation range from the display');
+        $msg = clienttranslate('${player_name} takes ${tile_names} in reputation range from the display');
         if (!$args['inRange']) {
-            $msg = clienttranslate('${player_name} takes ${card_names} from the display');
+            $msg = clienttranslate('${player_name} takes ${tile_names} from the display');
         }
 
         $this->notify->all('takeTiles', $msg, [

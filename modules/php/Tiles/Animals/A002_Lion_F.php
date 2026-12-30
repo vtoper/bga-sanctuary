@@ -15,7 +15,6 @@ class A002_Lion_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '2 per ' . Icons::PREDATOR;
     $this->strength = 4;
     $this->gender = 'F';
-    $this->effect = [Effects::HUNTER => 2];
     $this->categories = [Icons::ROCK, Icons::PREDATOR];
     $this->continents = [Icons::AFRICA];
     $this->pair = 'A001_Lion_M';

@@ -73,7 +73,7 @@ class Administration extends ActionStateWithRevert
         }
 
         [$discarded] = Tiles::discard($cardIds);
-        $this->notify->all('discardTiles', clienttranslate('${player_name} discards ${card_names}'), [
+        $this->notify->all('discardTiles', clienttranslate('${player_name} discards ${tile_names}'), [
             'player' => $player,
             'cards' => $discarded,
         ]);

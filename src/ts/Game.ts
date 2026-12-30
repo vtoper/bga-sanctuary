@@ -165,7 +165,7 @@ export class Game {
     // Public/private pairs: the player concerned only handles the private notification,
     // which carries the actual tiles instead of a count.
     const notifqueue = (this.bga.gameui as any).notifqueue;
-    for (const publicNotif of ['drawTiles', 'discardCards']) {
+    for (const publicNotif of ['drawTiles', 'discardTiles']) {
       notifqueue.setIgnoreNotificationCheck(publicNotif, (notif) => notif.args.player_id == getCurrentPlayerId());
     }
   }

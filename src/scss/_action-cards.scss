@@ -1,5 +1,9 @@
 @use "_variables" as *;
 
+.log-action-card-name {
+  font-style: bold;
+}
+
 .action-card {
   position: relative;
   box-sizing: border-box;

@@ -15,7 +15,6 @@ class A004_AustralianDingo_F extends \Bga\Games\Sanctuary\Models\Animal
     $this->appeal = '1 per ' . Icons::PREDATOR;
     $this->strength = 2;
     $this->gender = 'F';
-    $this->effect = [Effects::HUNTER => 1];
     $this->categories = [Icons::ROCK, Icons::PREDATOR];
     $this->continents = [Icons::AUSTRALIA];
     $this->pair = 'A003_AustralianDingo_M';

@@ -67,7 +67,7 @@ class Building extends ActionStateWithRevert
             '_private' => [
                 $player->getId() => [
                     'playableTiles' => $playable,
-                    'playableCardsIds' => array_keys($playable)
+                    'playableTilesIds' => array_keys($playable)
                 ]
             ],
             '_merge_private' => true
@@ -193,7 +193,7 @@ class Building extends ActionStateWithRevert
 
         // Example of zombie level 1:
         $args = $this->getArgs($playerId);
-        $tileId = $this->getRandomZombieChoice($args['playableCardsIds']);
+        $tileId = $this->getRandomZombieChoice($args['playableTilesIds']);
         $location = $args['playableTiles'][$tileId][0];
         $locationKey = $location['x'] . '_' . $location['y'];
         $openAreas = [];

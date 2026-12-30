@@ -85,7 +85,7 @@ class Animal extends ActionStateWithRevert
                 $player->getId() => [
                     'playableTiles' => $playable[0],
                     'neededOpenAreas' => $playable[1],
-                    'playableCardsIds' => array_keys($playable[0])
+                    'playableTilesIds' => array_keys($playable[0])
                 ]
             ],
             '_merge_private' => true
@@ -306,7 +306,7 @@ class Animal extends ActionStateWithRevert
 
         // Example of zombie level 1:
         $args = $this->getArgs($playerId);
-        $tileId = $this->getRandomZombieChoice($args['playableCardsIds']);
+        $tileId = $this->getRandomZombieChoice($args['playableTilesIds']);
         $location = $args['playableTiles'][$tileId][0];
         $locationKey = $location['x'] . '_' . $location['y'];
         $openAreas = [];

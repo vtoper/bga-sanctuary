@@ -12,6 +12,7 @@ class ActionProject extends \Bga\Games\sanctuary\Models\ActionCard
   {
     parent::__construct($row);
     $this->actionType = 'Project';
+    $this->name = clienttranslate('Project');
     $this->descI = [clienttranslate('Tile Range'), clienttranslate('Project level'), clienttranslate('Play 1 project'), clienttranslate('Take any 1 tile from the display')];
     $this->descII = [clienttranslate('Tile Range'), clienttranslate('Project level'), clienttranslate('Play 1 project'), clienttranslate('Take any 2 tiles from the display')];
     $this->tooltip = [
@@ -52,5 +53,4 @@ class ActionProject extends \Bga\Games\sanctuary\Models\ActionCard
 
     return $animalNode;
   }
-
 }
